@@ -11,7 +11,7 @@ Index files: `sets.csv` lists every inference set; `slots.csv` labels each slot;
 | SK hynix customer A, FY2025 | 16,371 | 17 | NVIDIA 0.25, Wistron 0.08, Meta 0.08 |
 | Hanmi customer A, FY2025 | 178 | 6 | SK hynix, Micron, Samsung, Amkor, TSMC, Intel 0.15 each |
 | Hanmi customer B, FY2025 | 60 | 6 | same as A |
-| NVIDIA direct customer A, FY2026 | 47,506 | 12 | nine candidates tied at 0.14 |
+| NVIDIA direct customer A, FY2026 | 47,506 | 12 | Hon Hai 0.14, Amazon 0.14, Microsoft 0.14; Alphabet and Dell 0.11 (corrected 2026-12-08: this row first said nine candidates were tied at 0.14; the inference file was always as shown here) |
 | NVIDIA direct customer B, FY2026 | 30,231 | 12 | eight candidates tied at 0.10 |
 | NVIDIA FY2025 customers (12%, 11%, 11%) | 15,660; 14,355; 14,355 | 12 | Supermicro 0.12 on the two 11% slots; otherwise near-uniform |
 
