@@ -42,16 +42,33 @@ SELF = {'NVDA': 'NVIDIA', 'TSM': 'TSMC', 'MU': 'Micron', 'INTC': 'Intel', 'AMKR'
 PCT = re.compile(r'(\d{1,2}(?:\.\d)?)\s?%')
 
 
+CUE = {
+    'competitor': r'compet',
+    'customer': r'customers?\b|clients?\b|sales to|sold to|sell(?:s|ing)? to|revenue (?:from|derived)|accounted for|% of (?:our )?(?:total |net |consolidated )?(?:revenue|sales)|end users?|design wins?|shipments to|demand from',
+    'supplier': r'foundr(?:y|ies) (?:partners?|services?|such as|including|like)|(?:our|third[- ]party|external|independent) foundr|manufactured by|manufacture[sd]? (?:for us|our)|fabricat|subcontract|suppliers?\b|supply (?:us|our)|vendors?|sourc(?:e|ed|ing)|purchas|rely|relies|depend|outsourc|memory from|wafers? from|assembly(?:,| and) test|license[sd]? from',
+}
+
 def classify(sentence, term):
-    """Nearest keyword to the counterparty's mention decides the relation."""
-    spots = [m.start() for m in re.finditer(PAT[term], sentence)]
-    best, dist = 'other', 10 ** 9
-    for kind, p in KW.items():
-        for m in re.finditer(p, sentence, re.I):
-            d = min(abs(m.start() - s) for s in spots)
-            if kind == 'competitor': d -= 40          # a competitor list is decisive when present
-            if d < dist: best, dist = kind, d
-    return best if dist < 220 else 'other'
+    """Mask every company name first (TSMC's own name contains 'Manufacturing'), then take the cue that sits nearest
+    on the left of the counterparty's first mention; a competitor cue anywhere before it wins."""
+    masked = sentence
+    for p in PAT.values():
+        masked = re.sub(p, lambda m: 'X' * len(m.group(0)), masked)
+    first = re.search(PAT[term], sentence)
+    if not first: return 'other'
+    left = masked[max(0, first.start() - 260): first.start()]
+    right = masked[first.end(): first.end() + 160]
+    if re.search(CUE['competitor'], left, re.I) or re.search(r'^\W{0,3}(?:and|or)?[^.]{0,80}?compet', right, re.I):
+        return 'competitor'
+    best, pos = 'other', -1
+    for kind in ('customer', 'supplier'):
+        for m in re.finditer(CUE[kind], left, re.I):
+            if m.start() > pos: best, pos = kind, m.start()
+    if best == 'other':                       # nothing on the left: look a little to the right ("TSMC, our largest customer")
+        for kind in ('customer', 'supplier'):
+            m = re.search(CUE[kind], right[:90], re.I)
+            if m and (best == 'other' or m.start() < pos): best, pos = kind, m.start()
+    return best
 
 def shares(sentence, terms):
     """Revenue shares paired with names: 'A, B and C accounted for 18%, 17% and 13%' or 'A accounted for 19%'."""
@@ -76,11 +93,14 @@ def relations():
                          'counterparty': NAMES[t], 'term': t, 'relation': classify(r['sentence'], t), 'share': sh.get(t, np.nan),
                          'sentence': r['sentence'], 'url': r['url']})
     rel = pd.DataFrame(rows)
+    rel['override'] = ''
     ov = os.path.join(ROOT, 'links', 'overrides.csv')
     if os.path.exists(ov):
-        o = pd.read_csv(ov)                      # sid, counterparty, relation, share, note
+        o = pd.read_csv(ov, dtype={'filed_from': str, 'filed_to': str})
         for _, x in o.iterrows():
-            m = (rel['sid'] == x['sid']) & (rel['counterparty'] == x['counterparty'])
+            m = (rel['filer'] == x['filer']) & (rel['counterparty'] == x['counterparty'])
+            if isinstance(x['filed_from'], str) and x['filed_from']: m &= rel['filed'] >= x['filed_from']
+            if isinstance(x['filed_to'], str) and x['filed_to']: m &= rel['filed'] <= x['filed_to']
             rel.loc[m, 'relation'] = x['relation']
             if not pd.isna(x.get('share', np.nan)): rel.loc[m, 'share'] = x['share']
             rel.loc[m, 'override'] = x.get('note', 'reviewed')
