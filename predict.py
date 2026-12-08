@@ -33,6 +33,22 @@ def predict(inputs, coefs):
     return out
 
 
+def prospective(asof):
+    """Coefficients refit on training and holdout events; predicted CAR[0,+1] for a 1% hub abnormal return."""
+    allf = pd.concat([calibrate.load('train'), calibrate.load('holdout')], ignore_index=True)
+    co = coefficients(allf)
+    inp = pd.read_csv(os.path.join(ROOT, 'results', f'prospective_inputs_{asof}.csv'))
+    inp['S'] = 0.01
+    pr = predict(inp, co)
+    d = os.path.join(ROOT, 'prereg', 'prospective')
+    co.to_csv(os.path.join(d, f'coefficients_{asof}.csv'), index=False)
+    pr.to_csv(os.path.join(d, f'predictions_{asof}.csv'), index=False)
+    return co, pr
+
+
+if __name__ == '__main__' and len(os.sys.argv) > 2 and os.sys.argv[1] == 'prospective':
+    prospective(os.sys.argv[2]); raise SystemExit
+
 if __name__ == '__main__':
     train = calibrate.load('train')
     inp = pd.read_csv(os.path.join(ROOT, 'results', 'holdout_inputs.csv'))

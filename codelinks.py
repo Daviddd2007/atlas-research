@@ -11,7 +11,7 @@ names with percentages. Rule decisions can be overridden in links/overrides.csv 
 Step 2 (events): for each event, a filer's links come from its most recent annual report filed in the 365 days
 before day 0 (QL-WP-2026-03, Section 4.1); NVIDIA's named suppliers come from its most recent 10-K.
 """
-import os, re
+import os, sys, re
 import numpy as np
 import pandas as pd
 
@@ -223,6 +223,23 @@ def event_links(rel, events, universe, filings, nvidia_lists, ledger):
             else: continue
             out.append({'event': ev['event'], 'hub': hub, 'symbol': sym, 'role': r, 'w': ww, 'evidence': str(e)[:400]})
     return pd.DataFrame(out)
+
+def prospective_links(asof):
+    """Links as they stand on `asof` for the next NVIDIA and TSMC results (Section 7 of prereg/design.md)."""
+    rel = pd.read_csv(os.path.join(ROOT, 'links', 'relations.csv'))
+    uni = pd.read_csv(os.path.join(ROOT, 'universe.csv')); uni = uni[uni['market'] != 'INDEX']
+    fi = pd.read_csv(os.path.join(ROOT, 'links', 'filings.csv'))
+    nl = pd.read_csv(os.path.join(ROOT, 'links', 'nvidia_suppliers.csv'))
+    lg = pd.read_csv(os.path.join(ROOT, 'links', 'atlas_ledger_asia.csv'))
+    ev = pd.DataFrame([{'event': f'NV-P-{asof}', 'hub': 'NVDA', 'news_utc': f'{asof}T23:59:00Z'},
+                       {'event': f'TS-P-{asof}', 'hub': 'TSM', 'news_utc': f'{asof}T23:59:00Z'}])
+    out = event_links(rel, ev, uni, fi, nl, lg)
+    os.makedirs(os.path.join(ROOT, 'prereg', 'prospective'), exist_ok=True)
+    out.to_csv(os.path.join(ROOT, 'prereg', 'prospective', f'links_{asof}.csv'), index=False)
+    print(out.groupby(['hub', 'role']).size())
+
+if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'prospective':
+    prospective_links(sys.argv[2]); sys.exit()
 
 if __name__ == '__main__':
     rel = relations()

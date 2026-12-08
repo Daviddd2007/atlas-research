@@ -78,6 +78,29 @@ def holdout_inputs():
     pd.DataFrame(rows).to_csv(os.path.join(OUT, 'holdout_inputs.csv'), index=False)
     print('holdout inputs', len(rows))
 
+def prospective(asof):
+    """Inputs for the prospective record (Section 7 of prereg/design.md): each firm's co-movement gamma over the 221 trading
+    days up to `asof`, with links as of `asof`. Predictions are then made per 1% hub move, before the next results."""
+    uni, rets, idx, cals, src = load()
+    cut = pd.Timestamp(asof)
+    cals = {m: c[c <= cut] for m, c in cals.items()}
+    links = pd.read_csv(os.path.join(ROOT, 'prereg', 'prospective', f'links_{asof}.csv'))
+    rows = []
+    for hub, l in links[links['role'] != 'EXCL'].groupby('hub'):
+        hs, hm = HUB[hub]
+        hub_m = idx['^GSPC'] if hm == 'US' else idx['^TWII']
+        h0 = len(cals[hm]) + 29                      # as if day 0 were 30 sessions after the last one used
+        u_hub = engine.hub_residuals(rets[hs], hub_m, cals[hm], h0)
+        for _, x in l.iterrows():
+            s = x['symbol']
+            if s not in rets: continue
+            u = uni.loc[uni['symbol'] == s].iloc[0]; mkt = u['market']; cal = cals[mkt]
+            g = engine.co_movement(rets[s], idx[u['index']], u_hub, cal, len(cal) + 29, mkt)
+            rows.append({'asof': asof, 'event': x['event'], 'hub': hub, 'symbol': s, 'market': mkt, 'role': x['role'], 'w': x['w'],
+                         'gamma': g, 'last_session_used': cal[-1].date()})
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, f'prospective_inputs_{asof}.csv'), index=False)
+    print('prospective inputs', len(rows))
+
 def revenue():
     m = pd.read_csv(os.path.join(ROOT, 'data', 'revenue', 'mops_sii.csv'), dtype={'code': str})
     uni = pd.read_csv(os.path.join(ROOT, 'universe.csv'))
@@ -104,3 +127,4 @@ if __name__ == '__main__':
             sys.exit('Holdout returns are computed only after prereg/holdout_predictions.csv is committed.')
         run('holdout', placebo=True)
     elif phase == 'revenue': revenue()
+    elif phase == 'prospective': prospective(sys.argv[2])
