@@ -147,3 +147,45 @@ def loeo_cv(d):
                 row[m] = engine.demeaned_mse(te, X.values @ co['coef'].values)
             out.append(row)
     return pd.DataFrame(out)
+
+
+def revenue_response(split='train', horizon=6):
+    """Section 5, revenue channel: for Taiwan-listed firms, change in log year-on-year monthly revenue growth from the month
+    before the event to each of months +1..+6, regressed on S x role with event fixed effects (UNL is the base);
+    standard errors clustered by event."""
+    ev = pd.read_csv(os.path.join(ROOT, 'events', 'events.csv'))
+    ev = ev[ev['split'] == split]
+    links = pd.read_csv(os.path.join(ROOT, 'links', 'coded_links.csv'))
+    firm = pd.read_csv(os.path.join(RES, f'firm_events_{split}.csv'))[['event', 'symbol', 'S']]
+    S = firm.groupby('event')['S'].first()
+    rev = pd.read_csv(os.path.join(RES, 'tw_revenue_growth.csv'))
+    rev['ym'] = pd.PeriodIndex(rev['ym'], freq='M')
+    g = rev.set_index(['symbol', 'ym'])['yoy_log']
+    rows = []
+    for _, e in ev.iterrows():
+        if e['event'] not in S: continue
+        m0 = pd.Period(e['news_utc'][:7], freq='M')
+        for _, l in links[(links['event'] == e['event']) & links['symbol'].str.endswith('.TW') & (links['role'] != 'EXCL')].iterrows():
+            base = g.get((l['symbol'], m0 - 1))
+            if base is None or pd.isna(base): continue
+            for k in range(1, horizon + 1):
+                v = g.get((l['symbol'], m0 + k))
+                if v is None or pd.isna(v): continue
+                rows.append({'event': e['event'], 'hub': e['hub'], 'symbol': l['symbol'], 'role': l['role'], 'k': k,
+                             'S': S[e['event']], 'dy': v - base})
+    R = pd.DataFrame(rows)
+    out = []
+    for (hub, k), h in R.groupby(['hub', 'k']):
+        roles = [r for r in ['UP1', 'UP2', 'DOWN1', 'DOWN2', 'COMP', 'WEAK'] if (h['role'] == r).sum() >= 20]
+        X = pd.DataFrame({f'{r}_S': (h['role'] == r).astype(float) * h['S'] for r in roles}, index=h.index)
+        if X.empty: continue
+        Xd = X - X.groupby(h['event']).transform('mean'); yd = h['dy'] - h.groupby('event')['dy'].transform('mean')
+        b, *_ = np.linalg.lstsq(Xd.values, yd.values, rcond=None)
+        e_ = yd.values - Xd.values @ b
+        bread = np.linalg.pinv(Xd.values.T @ Xd.values)
+        meat = sum(np.outer(Xd.values[ix].T @ e_[ix], Xd.values[ix].T @ e_[ix]) for ix in h.groupby('event').indices.values())
+        G = h['event'].nunique(); V = bread @ meat @ bread * G / max(G - 1, 1)
+        for i, c in enumerate(X.columns):
+            out.append({'hub': hub, 'k': k, 'term': c, 'coef': b[i], 'se': np.sqrt(V[i, i]), 'n': len(h), 'events': G,
+                        'firms_in_role': int((h['role'] == c[:-2]).sum())})
+    return R, pd.DataFrame(out)
