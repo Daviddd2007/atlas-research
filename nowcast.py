@@ -101,7 +101,7 @@ def augment(panel):
     tsmc = ys.xs('2330.TW', level='symbol') if '2330.TW' in ys.index.get_level_values(0) else pd.Series(dtype=float)
     dg = {m: tsmc.get(m - 1, np.nan) - tsmc.get(m - 2, np.nan) for m in p['_m'].unique()}
     linked = (p['linked_hubs'].fillna('').astype(str).str.len() > 0) & (p['symbol'] != '2330.TW')
-    p['g'] = np.where(linked, p['_m'].map(dg), 0.0)
+    p['g'] = np.where(linked, p['_m'].map(dg).fillna(0.0), 0.0)        # not yet public counts as no news
     return p.drop(columns=['_m'])
 
 
@@ -184,11 +184,12 @@ def score_cmd():
             continue
         pr = pd.read_csv(f)
         pr['y'] = [y.get((s, m), np.nan) for s in pr['symbol']]
-        x = pr.dropna(subset=['y'])
+        models = [m_ for m_ in ('N0', 'P1', 'L1', 'N3', 'A1', 'L2') if f'pred_{m_}' in pr]
+        x = pr.dropna(subset=['y'] + [f'pred_{m_}' for m_ in models])     # every model scored on the same firms
         if len(x) < 0.9 * len(pr):
             print(month, 'waiting: revenue for', len(x), 'of', len(pr), 'firms'); continue
         row = {'month': month, 'firms': len(x), 'created_utc': pr['created_utc'].iloc[0], 'scored_utc': NOW.strftime('%Y-%m-%dT%H:%M:%SZ')}
-        for mdl in [m_ for m_ in ('N0', 'P1', 'L1', 'N3', 'A1', 'L2') if f'pred_{m_}' in x]:
+        for mdl in models:
             e = x[f'pred_{mdl}'] - x['y']
             row[f'mse_{mdl}'] = float((e ** 2).mean()); row[f'mae_{mdl}'] = float(e.abs().mean())
         x.to_csv(os.path.join(NDIR, f'score_{month}.csv'), index=False)
