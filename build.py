@@ -128,3 +128,5 @@ if __name__ == '__main__':
         run('holdout', placebo=True)
     elif phase == 'revenue': revenue()
     elif phase == 'prospective': prospective(sys.argv[2])
+    elif phase == 'nowcast-panel':
+        import nowcast; nowcast.panel_cmd()
