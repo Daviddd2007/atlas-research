@@ -44,7 +44,8 @@ def coef_table(d):
 
 
 def placebo_p(d, p, model='M1'):
-    """Two-sided calendar-placebo p for each coefficient: the share of pseudo-days whose |coef| is at least the real one."""
+    """Calendar placebo for each coefficient: two-sided p against zero (share of pseudo-days whose |coef| is at least the real one)
+    and against the pseudo-day mean, since co-movement and some links hold on ordinary days too."""
     out = []
     for hub in HUBS:
         real, _ = engine.fit(d[d['hub'] == hub], model)
@@ -61,7 +62,8 @@ def placebo_p(d, p, model='M1'):
             b = D[term].dropna() if term in D else pd.Series(dtype=float)
             pv = (1 + (b.abs() >= abs(real.loc[term, 'coef'])).sum()) / (1 + len(b)) if len(b) else np.nan
             out.append({'hub': hub, 'model': model, 'term': term, 'coef': real.loc[term, 'coef'],
-                        'placebo_sd': b.std(), 'placebo_draws': len(b), 'placebo_p': pv})
+                        'placebo_mean': b.mean(), 'placebo_sd': b.std(), 'placebo_draws': len(b), 'placebo_p': pv,
+                        'placebo_p_vs_mean': (1 + ((b - b.mean()).abs() >= abs(real.loc[term, 'coef'] - b.mean())).sum()) / (1 + len(b)) if len(b) else np.nan})
     return pd.DataFrame(out)
 
 
