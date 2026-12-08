@@ -6,7 +6,7 @@ on:
         description: 'Which collectors to run'
         default: 'events yahoo mops twse'
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -30,6 +30,15 @@ jobs:
           for s in ${{ github.event.inputs.steps }}; do
             echo "::group::$s"; python fetch.py "$s" || echo "::warning::$s failed"; echo "::endgroup::"
           done
+      # EDGAR filing dates are public-domain records: keep them in the repository.
+      - name: Commit event dates
+        if: always()
+        run: |
+          mkdir -p events && cp data/events/*.csv events/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events
+          git diff --cached --quiet || (git commit -m "Event dates from SEC EDGAR ($(date -u +%F))" && git pull -q --rebase && git push)
       - name: Save downloads for the next run
         if: always()
         uses: actions/cache/save@v4

@@ -177,15 +177,21 @@ def events():
     ts = submissions(1046179)
     ts = ts[(ts['form'] == '6-K') & (ts['filingDate'] >= '2018-01-01')].copy()
     ts['month'] = ts['filingDate'].str[5:7].astype(int); ts['day'] = ts['filingDate'].str[8:10].astype(int)
-    cand = ts[ts['month'].isin([1, 4, 7, 10]) & ts['day'].between(10, 25)]
-    keep = []
-    for _, r in cand.iterrows():
-        url = f"https://www.sec.gov/Archives/edgar/data/1046179/{r['accessionNumber'].replace('-', '')}/{r['primaryDocument']}"
-        g = get(url, headers=SEC_UA); time.sleep(0.25)
-        txt = re.sub(r'<[^>]+>', ' ', g.text) if g else ''
-        if re.search(r'(First|Second|Third|Fourth)\s+Quarter', txt, re.I) and re.search(r'\bEPS\b|earnings per', txt, re.I):
-            keep.append({**r[['filingDate', 'acceptanceDateTime', 'accessionNumber', 'primaryDocument']].to_dict(), 'url': url,
-                         'headline': re.sub(r'\s+', ' ', txt)[:200]})
+    cand = ts[ts['month'].isin([1, 4, 7, 10]) & ts['day'].between(8, 25)]
+    keep, done = [], set()
+    for _, r in cand.sort_values('filingDate').iterrows():
+        q = (r['filingDate'][:4], r['month'])
+        if q in done: continue
+        folder = f"https://www.sec.gov/Archives/edgar/data/1046179/{r['accessionNumber'].replace('-', '')}/"
+        idx = get(folder + 'index.json', headers=SEC_UA); time.sleep(0.2)
+        names = [x['name'] for x in (idx.json()['directory']['item'] if idx else []) if re.search(r'\.(htm|html|txt)$', x['name'], re.I) and not x['name'].endswith('-index.htm')]
+        for n in sorted(names, key=lambda x: x != r['primaryDocument']):
+            g = get(folder + n, headers=SEC_UA); time.sleep(0.2)
+            txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', g.text)) if g else ''
+            m = re.search(r'(TSMC|Taiwan Semiconductor)[^.]{0,80}?Reports?[^.]{0,80}?(First|Second|Third|Fourth|1Q|2Q|3Q|4Q)[^.]{0,40}?(Quarter|Q)[^.]{0,60}?(EPS|Earnings|Results)', txt, re.I)
+            if m:
+                keep.append({**r[['filingDate', 'acceptanceDateTime', 'accessionNumber']].to_dict(), 'document': n, 'url': folder + n, 'headline': m.group(0)[:200]})
+                done.add(q); break
     pd.DataFrame(keep).to_csv(os.path.join(base, 'tsmc_results_6k.csv'), index=False)
     print('tsmc results 6-Ks', len(keep))
 
