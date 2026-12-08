@@ -24,6 +24,8 @@ jobs:
           key: fetch-v1-${{ github.run_id }}
           restore-keys: fetch-v1-
       - run: python build.py ${{ github.event.inputs.phase }}
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"

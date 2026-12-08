@@ -1,0 +1,47 @@
+fact_id,company_id,supplier_id,customer_id,metric,value,unit,method,period_start,period_end,published_at
+d7bae68453d605bb255304fadff9fb51,,hanmi-semiconductor,hanmi-cust-a,sales_amount,253520.463,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-12
+72417f4a1a3cbb93b9601e305a613972,,hanmi-semiconductor,hanmi-cust-a,supplier_revenue_share,43.96,pct,disclosed,2025-01-01,2025-12-31,2026-03-12
+109cc02b2f97ecd0f97e6d6e26b5bee9,,hanmi-semiconductor,hanmi-cust-b,sales_amount,85489.272,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-12
+f101f46711e65d846b883385688718d0,,hanmi-semiconductor,hanmi-cust-b,supplier_revenue_share,14.82,pct,disclosed,2025-01-01,2025-12-31,2026-03-12
+dbc5f60c309c0f5636b65113afdd88c2,,nvidia,nv-a,sales_amount,47506.36,USD million,computed,2025-01-26,2026-01-25,2026-02-25
+126446afdc4d968c2bfe064101a06ed7,,nvidia,nv-a,supplier_revenue_share,22,pct,disclosed,2025-01-26,2026-01-25,2026-02-25
+a42473340026682c27e5cfc505f70483,,nvidia,nv-b,sales_amount,30231.32,USD million,computed,2025-01-26,2026-01-25,2026-02-25
+a0b38d28953002e6771ccf0a6f4d7ece,,nvidia,nv-b,supplier_revenue_share,14,pct,disclosed,2025-01-26,2026-01-25,2026-02-25
+948bd0ae31d3102337f497b394791390,,nvidia,nv-next25,sales_amount,14354.67,USD million,comparative,2024-01-27,2025-01-26,2026-02-25
+3a4fb3c0a9b9febbf9c973b4e919d669,,nvidia,nv-next25,supplier_revenue_share,11,pct,comparative,2024-01-27,2025-01-26,2026-02-25
+cacc5cb77432d6810b8daa269141386a,,nvidia,nv-third25,sales_amount,14354.67,USD million,comparative,2024-01-27,2025-01-26,2026-02-25
+a6235a504aba7105fb995f169f9a90b7,,nvidia,nv-third25,supplier_revenue_share,11,pct,comparative,2024-01-27,2025-01-26,2026-02-25
+53164e3c84930ae5a18f38442f853eec,,nvidia,nv-top25,sales_amount,15659.64,USD million,comparative,2024-01-27,2025-01-26,2026-02-25
+92d62b2c0bfaed1fb072738f5760cebb,,nvidia,nv-top25,supplier_revenue_share,12,pct,comparative,2024-01-27,2025-01-26,2026-02-25
+9988ee87304ba37d284d269706a5a066,,skhynix,skhynix-cust-a,sales_amount,23260076,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-17
+84e5a4ae8f399c5ec8ed88647fecf627,,skhynix,skhynix-cust-a,supplier_revenue_share,16.47,pct,comparative,2024-01-01,2024-12-31,2026-03-17
+90258bfb7de0fce3862888a318137ff4,,skhynix,skhynix-cust-a,supplier_revenue_share,23.94,pct,computed,2025-01-01,2025-12-31,2026-03-17
+c5d1f28ca4118c399a44dc222f676837,hanmi-semiconductor,,,capex,27531.41,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-14
+b30ee880590581fe852485af94030d92,hanmi-semiconductor,,,capex,53537.061,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-13
+ca670d47924d25cac30e3af0c05564eb,hanmi-semiconductor,,,capex,74621.167,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-12
+d5b66557a2158ff8e1751151ba58d2d9,hanmi-semiconductor,,,cost_of_revenue,79604.579,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-14
+11a50a173a67ad8af77bb37289efd6b2,hanmi-semiconductor,,,cost_of_revenue,244394.995,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-13
+40e83b993eb2dd4affc4197dbdfb6acf,hanmi-semiconductor,,,cost_of_revenue,244617.054,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-12
+1c710d3906dbdb886357a89469e68af9,hanmi-semiconductor,,,revenue,159008.528,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-14
+b5b37782a581474ab1352f9b173efc93,hanmi-semiconductor,,,revenue,558917.192,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-13
+9ef3805668085fa2011671cb4de28eb7,hanmi-semiconductor,,,revenue,576684.62,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-12
+eb469bb11ee927408d81322589d96ba6,samsung,,,capex,57611292,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-12
+a390231861fda599338d42027535e959,samsung,,,capex,51406355,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-11
+8bda1a692ac0306d60ab0143b4890640,samsung,,,capex,47522179,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-10
+5ee83b67196fbaf6f611546e0fb3ecb4,samsung,,,cost_of_revenue,180388580,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-12
+b1671c4e3765e7ef04c94e5a3c793a49,samsung,,,cost_of_revenue,186562268,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-11
+7fac60c52b4a47d58ba9838604272933,samsung,,,cost_of_revenue,202235513,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-10
+1924a62ac4b72bd4c8c585586173ff05,samsung,,,revenue,258935494,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-12
+2f2c43c67bbde252faa26b67c5a2dada,samsung,,,revenue,300870903,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-11
+6a9ad5a82970950083ac2eeee8db5e9a,samsung,,,revenue,333605938,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-10
+aa6e5134e8c1b51451ca1f8a82959477,skhynix,,,capex,8325138,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-19
+906ef28f05039ec08006a1ab72a04d4b,skhynix,,,capex,15945534,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-19
+e2693897fce0c9f30d1687cb8817208f,skhynix,,,capex,27518924,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-17
+4d85c786808fa9c9998443721bc5d94f,skhynix,,,cost_of_revenue,33299167,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-19
+d298d94f1882b7b0a940bd0b6d5cac03,skhynix,,,cost_of_revenue,34364814,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-19
+a6af944fc525de3242fc32079817bac9,skhynix,,,cost_of_revenue,38455885,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-17
+36ba028ed56d2f2c8f646136315ea2ba,skhynix,,,revenue,32765719,KRW million,disclosed,2023-01-01,2023-12-31,2024-03-19
+f11eebc5bb1fc2b23a1006fe52dbe48b,skhynix,,,revenue,66192960,KRW million,disclosed,2024-01-01,2024-12-31,2025-03-19
+838b5a94328da34755f0979fff4a94d6,skhynix,,,revenue,97146675,KRW million,disclosed,2025-01-01,2025-12-31,2026-03-17
+305ae2a3bc1802444ecef52fd53a4c40,tsmc,,,capex,956006.5,TWD million,disclosed,2024-01-01,2024-12-31,2025-04-17
+db5bd56e4b59191f75dfcc7e853550c8,tsmc,,,capex,1272410.5,TWD million,disclosed,2025-01-01,2025-12-31,2026-04-16

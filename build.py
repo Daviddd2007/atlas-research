@@ -128,5 +128,7 @@ if __name__ == '__main__':
         run('holdout', placebo=True)
     elif phase == 'revenue': revenue()
     elif phase == 'prospective': prospective(sys.argv[2])
+    elif phase == 'anon-data':
+        import runpy; runpy.run_path(os.path.join(ROOT, 'anon_data.py'), run_name='__main__')
     elif phase == 'nowcast-panel':
         import nowcast; nowcast.panel_cmd()
