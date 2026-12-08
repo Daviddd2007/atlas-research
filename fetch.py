@@ -134,17 +134,16 @@ def mops():
     for y, m in months():
         if (y, m) >= (TODAY.year, TODAY.month): break
         path = os.path.join(base, 'raw', f'sii_{y}{m:02d}.html')
-        if os.path.exists(path) and '公司代號' not in open(path, encoding='utf-8', errors='replace').read():
+        if os.path.exists(path) and '營業收入' not in open(path, encoding='utf-8', errors='replace').read():
             os.remove(path)                      # an earlier run stored a page that is not the revenue table
         if not os.path.exists(path):
             html = None
             for host in ('https://mopsov.twse.com.tw', 'https://mops.twse.com.tw'):
                 r = get(f'{host}/nas/t21/sii/t21sc03_{y - 1911}_{m}_0.html', pause=3)
                 if not r: continue
-                for enc in ('utf-8', 'cp950', 'big5hkscs'):
-                    try: text = r.content.decode(enc)
-                    except UnicodeDecodeError: continue
-                    if '公司代號' in text: html = text; break
+                for enc in ('utf-8', 'cp950'):
+                    text = r.content.decode(enc, errors='replace')
+                    if '營業收入' in text: html = text; break
                 if html: break
                 t = r.content[:4000].decode('utf-8', errors='replace')
                 print('  not a revenue table', host, y, m, len(r.content), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))[:160])
@@ -154,8 +153,9 @@ def mops():
             open(path, 'w', encoding='utf-8').write(html)
         html = open(path, encoding='utf-8').read()
         n0 = len(out)
-        for t in pd.read_html(io.StringIO(html)):
-            cols = [' '.join(str(x) for x in c) if isinstance(c, tuple) else str(c) for c in t.columns]
+        tables = pd.read_html(io.StringIO(html))
+        for t in tables:
+            cols = [re.sub(r'\s+', '', ''.join(str(x) for x in c) if isinstance(c, tuple) else str(c)) for c in t.columns]
             t.columns = cols
             code = next((c for c in cols if '公司代號' in c), None)
             cur = next((c for c in cols if '當月營收' in c), None)
@@ -167,6 +167,8 @@ def mops():
                 try: v = float(str(r[cur]).replace(',', ''))
                 except ValueError: continue
                 out.append((f'{y}-{m:02d}', cd, str(r[name]).strip() if name else '', v))
+        if len(out) == n0:
+            print('  no rows; table headers:', [list(t.columns)[:4] for t in tables[:3]])
         print('mops', y, m, len(out) - n0, 'companies')
     pd.DataFrame(out, columns=['ym', 'code', 'name', 'revenue_k']).drop_duplicates(['ym', 'code']).to_csv(os.path.join(base, 'mops_sii.csv'), index=False)
 
