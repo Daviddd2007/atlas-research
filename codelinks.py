@@ -158,8 +158,9 @@ EXPORT_EVENTS = {'NV-U-2022-08-31', 'NV-U-2023-10-17', 'NV-U-2025-04-15'}   # AM
 ORDER = {'UP1': 5, 'DOWN1': 5, 'COMP': 4, 'WEAK': 4, 'UP2': 3, 'DOWN2': 3}
 NV_UPSTREAM_OF = ['TSM', '005930.KS', '000660.KS', 'MU']                   # second-tier search names in QL-WP-2026-03
 
-def event_links(rel, events, universe, filings, nvidia_lists):
+def event_links(rel, events, universe, filings, nvidia_lists, ledger):
     """A firm is UNL only if it filed an annual report in the window and none of its sentences links it to the hub."""
+    atlas_sym = dict(zip(universe['atlas_id'], universe['symbol']))
     fl = filing_links(rel, filings)
     us = set(universe.loc[universe['market'] == 'US', 'symbol'])
     out = []
@@ -202,6 +203,16 @@ def event_links(rel, events, universe, filings, nvidia_lists):
                 latest = lists[lists['filed'] == lists['filed'].max()]
                 for _, x in latest[latest['role_in_filing'].str.contains('assembl|ODM|contract', case=False)].iterrows():
                     put(x['symbol'], 'DOWN2', np.nan, f"NVIDIA 10-K {x['filed']}: {x['role_in_filing']}")
+        # Asian suppliers' own disclosures in the Atlas point-in-time ledger, usable from the day after publication
+        hub_id = 'nvidia' if hub == 'NVDA' else 'tsmc'
+        lg = ledger[(ledger['customer_id'] == hub_id) & (ledger['published_at'] < d0)]
+        for sup, g in lg.groupby('supplier_id'):
+            sym = atlas_sym.get(sup)
+            if sym is None: continue
+            g = g.sort_values('period_end'); last = g.iloc[-1]
+            share = last['value'] if last['metric'] == 'supplier_revenue_share' else np.nan
+            put(sym, 'UP1', share, f"Atlas ledger {last['fact_id']} ({last['source']}, published {last['published_at']})")
+            if role.get(sym) == 'UP1' and pd.isna(w.get(sym)) and not pd.isna(share): w[sym] = share
         filed_in_window = set(win_f.index)
         for sym in universe['symbol']:
             if sym == hub or sym in DUPLICATE_LISTINGS: continue
@@ -220,6 +231,7 @@ if __name__ == '__main__':
     ev = pd.read_csv(os.path.join(ROOT, 'events', 'events.csv'))
     fi = pd.read_csv(os.path.join(ROOT, 'links', 'filings.csv'))
     nl = pd.read_csv(os.path.join(ROOT, 'links', 'nvidia_suppliers.csv'))
-    el = event_links(rel, ev, uni, fi, nl)
+    lg = pd.read_csv(os.path.join(ROOT, 'links', 'atlas_ledger_asia.csv'))
+    el = event_links(rel, ev, uni, fi, nl, lg)
     el.to_csv(os.path.join(ROOT, 'links', 'coded_links.csv'), index=False)
     print(el.groupby(['hub', 'role']).size())

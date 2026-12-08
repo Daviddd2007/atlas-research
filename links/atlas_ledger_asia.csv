@@ -1,0 +1,6 @@
+fact_id,supplier_id,customer_id,metric,value,method,period_end,published_at,source,url
+81b577663b97e961353ce46bff1735a6,ibiden,nvidia,supplier_revenue_share,20.3,comparative,2025-03-31,2026-06-18,edinet,https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YC4B
+ab5f8dfa6c4306f7fbdf8f40cc969140,ibiden,nvidia,supplier_revenue_share,29.4,disclosed,2026-03-31,2026-06-18,edinet,https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YC4B
+934619e28a7fc1a4ff760112781d8943,samsung-electromechanics,tsmc,named_customer,,disclosed,2025-12-31,2026-03-10,dart,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003071
+d93ecda022bc2e9ccd250559d6b2c7b1,tokyo-electron,tsmc,supplier_revenue_share,11.5,comparative,2025-03-31,2026-06-22,edinet,https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YEOO
+8b001152b7a6855f134ca6029b85abd6,tokyo-electron,tsmc,supplier_revenue_share,12.9,disclosed,2026-03-31,2026-06-22,edinet,https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YEOO
