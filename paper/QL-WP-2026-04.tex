@@ -1,0 +1,370 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in,headheight=18pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,array,multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{eso-pic}
+
+\definecolor{qnavy}{HTML}{14284B}
+\definecolor{qgold}{HTML}{C9A23F}
+\definecolor{qblue}{HTML}{3B5B92}
+\definecolor{qgrey}{HTML}{7A7A7A}
+\hypersetup{colorlinks=true,linkcolor=qblue,citecolor=qblue,urlcolor=qblue,
+  pdftitle={How Far and How Fast Do Shocks Travel Along Disclosed Supply-Chain Links?},
+  pdfauthor={Qinrong Tan},pdfsubject={Quantica Labs Working Paper QL-WP-2026-04},
+  pdfkeywords={production networks, supply chains, event study, pre-registration, out-of-sample test, semiconductors}}
+
+\titleformat{\section}{\large\bfseries}{\color{qblue}\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\color{qblue}\thesubsection}{0.8em}{}
+\captionsetup{font=small,labelfont={bf,color=qblue},labelsep=period,justification=raggedright,singlelinecheck=false}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{qgold}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\raisebox{-0.25ex}{\includegraphics[height=1.15em]{assets/mark.png}}\hspace{0.4em}{\footnotesize\color{qgrey}\textsc{Quantica Labs Working Paper QL-WP-2026-04}}}
+\fancyhead[R]{\footnotesize\color{qgrey}\textit{How Far and How Fast Do Shocks Travel?}}
+\fancyfoot[C]{\small\thepage}
+
+\makeatletter\let\tinput\@@input\makeatother
+\input{tables/holdout_p.tex}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% cover
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[qnavy] (current page.north west) rectangle ([yshift=-3.4in]current page.north east);
+  \fill[qgold] ([yshift=-3.4in]current page.north west) rectangle ([yshift=-3.46in]current page.north east);
+  \fill[qnavy] (current page.south west) rectangle ([yshift=1.25in]current page.south east);
+  \fill[qgold] ([yshift=1.25in]current page.south west) rectangle ([yshift=1.31in]current page.south east);
+  \begin{scope}\clip (current page.north west) rectangle ([yshift=-3.4in]current page.north east);
+  \begin{scope}[shift={([xshift=-2.35in,yshift=-1.75in]current page.north east)}]
+    \foreach \r in {0.25,0.55,0.95,1.4} \draw[qgold!45!qnavy,line width=0.5pt] (0,0) circle (\r in);
+    \foreach \a/\d in {20/0.95,75/1.05,140/0.9,200/1.0,250/0.85,310/1.1,5/1.55}{
+      \draw[qgold,line width=0.6pt] (0,0) -- (\a:\d in);
+      \fill[qgold] (\a:\d in) circle (2.2pt);}
+    \foreach \a/\d/\b/\e in {20/0.95/35/2.0,75/1.05/95/2.1,75/1.05/60/2.3,140/0.9/155/1.9,200/0.95/185/2.0,
+                             250/0.85/240/1.9,250/0.85/265/2.2,310/1.1/330/1.95,310/1.1/295/2.2,5/1.55/350/2.3,140/0.9/120/2.4}{
+      \draw[white!55!qnavy,line width=0.4pt] (\a:\d in) -- (\b:\e in);
+      \fill[white!70!qnavy] (\b:\e in) circle (1.5pt);}
+    \fill[qgold] (0,0) circle (4pt); \draw[white,line width=0.8pt] (0,0) circle (4pt);
+  \end{scope}\end{scope}
+  \node[anchor=north west] at ([xshift=0.95in,yshift=-0.7in]current page.north west) {\includegraphics[height=0.5in]{assets/quantica.png}};
+  \node[anchor=north west,text=white!75!qnavy] at ([xshift=0.95in,yshift=-1.3in]current page.north west) {\small\itshape Working Paper Series};
+  \node[anchor=south west,text=qgold] at ([xshift=0.95in,yshift=-2.75in]current page.north west) {\footnotesize\textsc{Working Paper No.}};
+  \node[anchor=north west,text=white] at ([xshift=0.95in,yshift=-2.75in]current page.north west) {\LARGE QL-WP-2026-04};
+  \node[anchor=west] at ([xshift=0.95in,yshift=0.62in]current page.south west) {\includegraphics[height=0.55in]{assets/atlas.png}};
+  \draw[white!60!qnavy,line width=0.5pt] ([xshift=2.45in,yshift=0.32in]current page.south west) -- ([xshift=2.45in,yshift=0.92in]current page.south west);
+  \node[anchor=west] at ([xshift=2.62in,yshift=0.62in]current page.south west) {\includegraphics[height=0.62in]{assets/axiom.png}};
+  \node[anchor=east,text=white] at ([xshift=-0.95in,yshift=0.75in]current page.south east) {\scriptsize\textsc{quanlab.ca}};
+  \node[anchor=east,text=white!70!qnavy] at ([xshift=-0.95in,yshift=0.5in]current page.south east) {\footnotesize Quantica Labs Working Papers};
+\end{tikzpicture}}
+\vspace*{3.05in}
+\noindent{\fontsize{26}{31}\selectfont\color{black!85} How Far and How Fast Do Shocks\\[2pt] Travel Along Disclosed\\[2pt] Supply-Chain Links?}\par\vspace{12pt}
+\noindent{\Large\itshape\color{qblue} A Pre-Registered Calibration and Out-of-Sample Test}\par\vspace{14pt}
+\noindent{\color{qgold}\rule{1.25in}{1pt}}\par\vspace{12pt}
+\noindent{\large\textsc{Qinrong Tan}}\par\vspace{2pt}
+\noindent{\color{qgrey}Principal Researcher, Quanlab AI (Quantica Labs)}\par\vspace{10pt}
+\noindent December 2026\par
+\noindent{\small\itshape\color{qgrey}Preliminary draft; comments welcome.}\par\vspace{0.42in}
+\noindent\begin{tabular}{@{}p{1.15in}@{}p{4.6in}@{}}
+\small\textcolor{qblue}{\textsc{Keywords}} & \small production networks; supply chains; event study; pre-registration; out-of-sample test; semiconductors\\[3pt]
+\small\textcolor{qblue}{\textsc{JEL codes}} & \small G14, L14, L63, C52
+\end{tabular}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% abstract page
+\begin{center}
+{\Large How Far and How Fast Do Shocks Travel Along Disclosed Supply-Chain Links?}\\[4pt]
+{\large\itshape\color{qblue} A Pre-Registered Calibration and Out-of-Sample Test}\\[10pt]
+{\large\textsc{Qinrong Tan}}\\[2pt]
+{\color{qgrey}Principal Researcher, Quanlab AI (Quantica Labs)}\\[2pt]
+December 2026 \quad$\cdot$\quad Preliminary draft; comments welcome.\\[6pt]
+{\color{qgold}\rule{1in}{0.8pt}}
+\end{center}
+
+\noindent{\color{qblue}\textsc{Abstract}}\par
+A companion paper, QL-WP-2026-03, asked whether supply-chain links disclosed in SEC filings order the stock-price response to four shocks. This paper asks how far and how fast shocks travel along those links. It calibrates a propagation model on past shocks and tests it on shocks the model has not seen. The design, the split of events and the success criterion were committed to a public repository before any firm's return was computed.
+
+The sample has 72 shocks to two hubs, NVIDIA and TSMC, from 2019 to 2026: every quarterly results release, three export-control disclosures, the DeepSeek shock and two Taiwan earthquakes. Links are rebuilt for each event from the annual reports filed in the year before it. In the 53 training events, NVIDIA's disclosed suppliers move 0.16 points beyond their normal co-movement with NVIDIA for each point of NVIDIA's abnormal return. U.S.-listed suppliers respond on the day and Asian-listed ones within three sessions. Suppliers of suppliers barely respond: the second-tier coefficient is 0.09 of the first. TSMC's equipment suppliers respond with a coefficient of 0.22.
+
+The pre-registered test failed. On 16 results releases and one earthquake in 2025 and 2026, the network model's mean squared error was 0.65\% higher than that of a benchmark that uses co-movement alone (permutation p = \pperm). The failure comes from the NVIDIA events. There, NVIDIA's own moves were smaller than in training, and the training estimate for NVIDIA's customers rested on a single firm. For TSMC events the model did slightly better than the benchmark, and the supplier coefficient held up out of sample (0.28). Monthly revenue of Taiwan-listed suppliers shows no detectable response. Predictions for the next NVIDIA and TSMC results are committed in advance and will be scored as the results arrive.
+
+\vspace{6pt}\noindent{\color{qblue}\textsc{Keywords:}} production networks; supply chains; event study; pre-registration; out-of-sample test; semiconductors\\
+{\color{qblue}\textsc{JEL codes:}} G14, L14, L63, C52
+
+\vfill
+\noindent{\footnotesize Code, link coding, derived data, the pre-registration and its amendments: \url{https://github.com/Daviddd2007/atlas-research}. The commit history is the record of what was fixed when (Appendix~A). Data collection code, analysis and drafting were done with the assistance of Claude (Anthropic); the author is responsible for all content and errors.}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 1
+\section{Introduction}
+
+QL-WP-2026-03 \citep{Tan2026} found that links disclosed in SEC filings carry some information about how shocks travel through the semiconductor network, though less than a reader of those filings might expect. Disclosed suppliers of NVIDIA trailed unlinked firms after two export-control shocks and after the DeepSeek shock. A network-distance ordering held in one event and in the pooled sample, but the first-tier gaps rarely stood out from the same contrast on ordinary days. With four events, the paper could say whether links matter, not how much.
+
+This paper asks the quantitative question: when a hub is hit, how much of the shock reaches a linked firm, how far down the chain it reaches, and how fast? It answers with a model calibrated on many shocks and then tested on shocks held out from calibration. A calibrated model is worth more than a single event study, but only if it predicts. Fitting a few role coefficients to past events is easy; the test is whether the same coefficients improve predictions on events chosen in advance. I therefore committed the design, the event split, the model and the success criterion to a public repository before computing any firm's return, and I report the result whichever way it came out.
+
+The setting has two hubs. NVIDIA designs most AI accelerators and buys wafers, memory, substrates and assembly from a small set of suppliers. TSMC makes most advanced logic chips and buys equipment and materials from a different set. Each hub generates regular, precisely timed news: NVIDIA's quarterly results (filed on Form 8-K after the U.S. close) and TSMC's quarterly results (filed on Form 6-K in the Taiwan afternoon). Together with three export-control disclosures, the DeepSeek shock and two earthquakes, this gives 72 events from 2019 to 2026. For each event I rebuild the network as a careful investor could have known it on that day, from annual reports filed in the previous year. I then measure each firm's market-model abnormal return and ask whether its role in the network predicts the part of its response that its ordinary co-movement with the hub does not.
+
+The findings come in two parts.
+
+\textbf{Calibration (53 training events, 2019--2024).} For each point of NVIDIA's abnormal return, NVIDIA's disclosed suppliers move 0.16 points beyond what their co-movement with NVIDIA predicts. U.S.-listed suppliers respond almost entirely on day 0. Asian-listed suppliers respond somewhat more and reach 90\% of their ten-day response by day 3. Suppliers of those suppliers barely move: their coefficient is 0.09 of the first tier's, with a wide interval. For TSMC, equipment and materials suppliers respond with a coefficient of 0.22 that builds over four sessions and then fades. Competitors move with the hub, not against it.
+
+\textbf{Out-of-sample test (17 holdout events, 2025--2026).} The pre-registered criterion was that the network model (M1) would have lower demeaned mean squared error than the co-movement benchmark (B1). It did not: M1's error was 0.65\% higher (permutation p = \pperm; calendar-placebo p = \pcal). Exploratory analysis locates the failure. On TSMC events M1 beat B1 in 5 of 9 cases, and the TSMC supplier coefficient re-estimated on the holdout (0.28) is close to its training value (0.22). On NVIDIA events, by contrast, every network coefficient shrank towards zero. Two features of the training estimate made it fragile. NVIDIA's moves on its 2025--26 results were smaller than in training (median absolute abnormal return 2.4\% against 4.0\%). And the largest training coefficient, for NVIDIA's disclosed customers, came from a single firm.
+
+The paper contributes in three ways. First, it puts a number on propagation along disclosed links and on its decay with network distance, using point-in-time links coded sentence by sentence. Earlier work on economic links documents that news about customers predicts suppliers' returns \citep{CohenFrazzini2008,MenzlyOzbas2010}, and that idiosyncratic shocks propagate along production networks \citep{Acemoglu2012,BarrotSauvagnat2016}. Second, it subjects a calibrated propagation model to a pre-registered out-of-sample test, a practice common in other empirical fields \citep{Nosek2018} but rare in event studies of networks. Third, it starts a prospective record: predictions for every future NVIDIA and TSMC results release are committed before the release and scored after it. The interface of a network product can be copied; a dated record of predictions that were made in advance cannot.
+
+Section~\ref{sec:design} describes the design and the pre-registration. Section~\ref{sec:data} describes events, links and data. Section~\ref{sec:model} gives the model. Section~\ref{sec:calib} reports the calibration, Section~\ref{sec:holdout} the holdout test, Section~\ref{sec:why} the exploratory analysis of why it failed, and Section~\ref{sec:prospective} the prospective record. Section~\ref{sec:limits} discusses limitations, and Section~\ref{sec:concl} concludes.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 2
+\section{Design and pre-registration}\label{sec:design}
+
+The study design (\texttt{prereg/design.md}) was committed before any data in the repository was analysed. It fixed the hubs and shocks, the split between training, holdout and seen events, the link rules, the four models, the measures of distance and speed, and the holdout success criteria. Two amendments followed, both before any abnormal return was computed:
+\begin{itemize}
+\item \textbf{Amendment 1.1} added two roles that QL-WP-2026-03 had used and that the link coding needed: WEAK (a patent licensor or an undescribed relationship) and, for TSMC events, DOWN2 (firms naming a TSMC customer as their supplier, plus NVIDIA's named assembly and contract-manufacturing partners when NVIDIA is the customer). It also replaced event fixed effects with event $\times$ listing-market fixed effects, because Asian and U.S. listings often diverge on event days for reasons unrelated to the network (QL-WP-2026-03, Sections 8 and 9).
+\item \textbf{Amendment 1.2} specified how Asian suppliers' own disclosures in the Atlas point-in-time ledger enter: a supplier that names the hub as a customer in a fact published before day 0 is UP1. Because the ledger began in 2026, this added links to five holdout events only (Ibiden for NVIDIA; Tokyo Electron and Samsung Electro-Mechanics for TSMC).
+\end{itemize}
+
+The holdout predictions and the coefficients behind them were committed before the holdout build computed any firm's event-window return. That build runs on GitHub's servers, whose run logs record when it started. Appendix~A lists the commits in order. Two caveats apply. All of the work, from the first design commit to the scored holdout, took place on one day (8 December 2026); the protection comes from the order of the commits, not from a long gap between them. And the public record of how NVIDIA's and TSMC's own shares moved on each holdout date was known when the design was written. The hubs' own moves enter the predictions by design; what was not computed in advance is how the other 70-odd firms moved.
+
+\textbf{Training, holdout and seen events.} Training events are those with day 0 on or before 31 December 2024. The holdout is every NVIDIA and TSMC results release from January 2025 to November 2026, plus the Chiayi earthquake of 21 January 2025. Two events from 2025, the DeepSeek shock and NVIDIA's H20 disclosure, were analysed in QL-WP-2026-03. They are reported separately and excluded from holdout scoring.
+
+\textbf{Success criterion.} The primary criterion is that M1's pooled demeaned mean squared error on the holdout is below B1's. Significance comes from permuting role labels within event $\times$ market cells (2,000 draws) and from a calendar placebo: the same comparison on 46 pseudo-event days, every fourth trading day from $-220$ to $-40$. Secondary measures are M2 against M1, the share of holdout events in which M1 beats B1, and the per-event Spearman correlation between predicted and realised responses.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 3
+\section{Events, links and data}\label{sec:data}
+
+\subsection{Events}
+Results dates and times come from EDGAR. For NVIDIA, the news time is the acceptance time of the 8-K that carries Item 2.02 (results), always after the U.S. close. For TSMC, it is the filing date of the 6-K whose exhibit is headed ``TSMC Reports \ldots\ Quarter EPS'', at 06:00 UTC (14:00 in Taiwan, after the Taiwan close and before the U.S. open). Two NVIDIA preliminary results warnings (January 2019 and August 2022) are treated as results. The unscheduled events are NVIDIA's export-licence disclosure (31 August 2022), the U.S. rule update of 17 October 2023, the Hualien earthquake (3 April 2024) in training; the Chiayi earthquake (21 January 2025) in the holdout; and the DeepSeek shock (27 January 2025) and the H20 disclosure (15 April 2025) as seen events. Day 0 for each firm is the first session on its own exchange still open at, or opening after, the news. Table~\ref{tab:sample} summarises the sample.
+
+\begin{table}[t]\centering\small
+\caption{Events and sample}\label{tab:sample}
+\begin{tabular}{llrrrrrrl}\toprule
+ & & \multicolumn{2}{c}{Events} & & & \multicolumn{2}{c}{$|S|$, \%} & \\\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+Split & Hub & Results & Other & Firm-events & Firms & Median & Max & Period\\\midrule
+\tinput{tables/tab_sample.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize $S$ is the hub's market-model abnormal return on its own day 0 (NVIDIA; for TSMC, its U.S. ADR). ``Other'' are unscheduled shocks. Eight results releases from 2018 are listed in the repository but fall before the design's 2019 start and are not used.
+\end{table}
+
+\subsection{Links}
+For U.S. filers, links come from the latest annual report (10-K, 20-F or 40-F) filed in the 365 days before day 0. A script extracts every sentence that names a hub or one of its known counterparties, and each sentence is classified as describing a supplier, a customer, a competitor or a weaker tie. The classifier masks company names and takes the nearest cue word to the left of the name, so that ``TSMC'' in ``Taiwan Semiconductor Manufacturing'' is not read as a manufacturing relationship. Rows of customer tables (``TSMC 11\% 12\% 12\%'') are kept, because that is where most revenue shares appear. Every classification was reviewed; about 70 pair-level overrides and five manual links are listed with reasons in the repository. NVIDIA's own supplier lists are coded by hand from each 10-K. They name 13 to 17 suppliers in the filings of 2019 to 2023 and 7 in those of 2024 to 2026.
+
+Roles are defined relative to the hub. For NVIDIA: UP1 are its suppliers, whether named in NVIDIA's 10-K or naming NVIDIA as a customer; UP2 are filers that name TSMC, Samsung, SK hynix or Micron as customers; DOWN1 are filers that name NVIDIA as a supplier; COMP are named competitors; WEAK are licensors and undescribed ties. For TSMC: DOWN1 are its customers; UP1 are its suppliers, with TSMC's share of their revenue where disclosed; UP2 are suppliers of UP1 firms; DOWN2 are suppliers' customers as in Amendment 1.1; Samsung is COMP. UNL are firms that filed an annual report in the window and are linked to neither hub, plus the Asian controls of QL-WP-2026-03. AMD and Intel, co-targets of the export rules, are excluded from those events.
+
+The coded links reproduce 151 of the 154 group assignments of QL-WP-2026-03's first three events. The three differences follow from applying its rules consistently (MKSI, STMicroelectronics and NXP become UP2).
+
+\subsection{Prices and revenue}
+Taiwan listings use official TWSE closes, with the exchange's ex-rights reference price on ex-dividend dates, and the TAIEX. Other listings use Yahoo Finance daily bars, as in QL-WP-2026-03, with the S\&P 500, KOSPI and Nikkei 225 as market indices. Monthly revenue of Taiwan-listed firms comes from MOPS; a month's revenue is public from the 11th of the following month. Prices and revenue are downloaded inside GitHub Actions and not committed; only derived values (abnormal returns, coefficients, predictions) are.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 4
+\section{Model}\label{sec:model}
+
+For firm $j$, event $e$ and listing market $m(j)$, let $\mathrm{CAR}_{je}$ be the cumulative market-model abnormal return over days 0 and +1, with the model estimated on days $-250$ to $-30$. The hub shock $S_e$ is the hub's own abnormal return on its day 0. The co-movement $\gamma_j$ is firm $j$'s loading on the hub's market-model residual over days $-250$ to $-30$, controlling for its own market index; Asian listings use the previous U.S. session's residual. The four models are
+\begin{align}
+\text{B0:}\quad & \mathrm{CAR}_{je} = \alpha_{e,m(j)} + \varepsilon_{je},\\
+\text{B1:}\quad & \mathrm{CAR}_{je} = \alpha_{e,m(j)} + \lambda\,\gamma_j S_e + \varepsilon_{je},\\
+\text{M1:}\quad & \mathrm{CAR}_{je} = \alpha_{e,m(j)} + \lambda\,\gamma_j S_e + S_e \textstyle\sum_r \beta_r D_{rje} + \varepsilon_{je},\\
+\text{M2:}\quad & \text{M1} + \beta_w\, S_e\, w_{je} + \beta_m\, S_e\, \mathbf{1}[w_{je}\ \text{missing},\ r\in\{\text{UP1},\text{DOWN1}\}],
+\end{align}
+where $D_{rje}$ marks role $r$ (UNL is the base) and $w_{je}$ is the disclosed share, as a fraction: the hub's share of an UP1 supplier's revenue. Each $\beta_r$ is the extra response of role $r$ per unit of hub shock, beyond what co-movement predicts. The models are fitted separately for each hub by OLS with event $\times$ market fixed effects $\alpha_{e,m}$, with standard errors clustered by event.
+
+B1 is the benchmark that matters. A firm that moves with NVIDIA on ordinary days will move with it on event days too, and that needs no supply-chain map. M1 adds the map. On the holdout, predictions and realised values are both demeaned within event $\times$ market, so the unknown $\alpha_{e,m}$ drops out, and models are scored by the mean squared error of the demeaned values.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 5
+\section{Calibration}\label{sec:calib}
+
+\subsection{Role coefficients}
+Table~\ref{tab:coef} reports the fitted models. Co-movement alone explains a good deal: $\lambda$ is 0.57 for NVIDIA events and 0.42 for TSMC events in B1. The network terms add to it.
+
+\begin{table}[t]\centering\small
+\caption{Training coefficients (53 events, 2019--2024)}\label{tab:coef}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{NVIDIA events} & \multicolumn{3}{c}{TSMC events}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & B1 & M1 & M2 & B1 & M1 & M2\\\midrule
+\tinput{tables/tab_coef.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize Dependent variable: CAR[0,+1]. Each coefficient is the extra response per unit of the hub's day-0 abnormal return; UNL is the base role. Event $\times$ market fixed effects; standard errors clustered by event in parentheses. Empty cells: role absent for that hub. In M2, ``Share $w$'' multiplies the disclosed share as a fraction, and ``Share missing'' marks UP1 and DOWN1 firms without one.
+\end{table}
+
+For NVIDIA events, disclosed suppliers (UP1) respond 0.16 points more per point of NVIDIA's abnormal return than their co-movement predicts ($t = 2.7$). Against the calendar placebo, which refits M1 on the 46 pseudo-event days, the UP1 coefficient is unusual (p = 0.04 against the placebo mean); no other role's coefficient is. Competitors (COMP) move \emph{with} NVIDIA, by 0.11: a strong NVIDIA result lifts AMD, Broadcom and Marvell beyond their usual co-movement, consistent with industry-wide demand news. The largest coefficient, 0.59 for DOWN1, needs a warning that Section~\ref{sec:why} makes central: in the training sample, the only firm that names NVIDIA as a supplier is Super Micro Computer. The coefficient is a property of one firm, not of a role.
+
+M2 adds disclosed shares. For NVIDIA, the share terms change the UP1 picture sharply. An UP1 supplier without a disclosed share responds by $0.51 - 0.36 = 0.15$, close to M1's average, while one with a share of $w$ responds by $0.51 - 0.25\,w$, or 0.42 to 0.48 at the shares Fabrinet reported (35.1\% and 12.5\%). Fabrinet, however, is the only NVIDIA supplier in the sample that reports NVIDIA's share of its revenue (9 firm-events), so this too is a firm effect. For TSMC, 78 of the 201 UP1 firm-events carry a share, and the share coefficient is negative and imprecise ($-1.58$, s.e.\ 1.03).
+
+For TSMC events, equipment and materials suppliers respond by 0.22 ($t = 3.2$). Second-tier suppliers respond by 0.20, but with a standard error of 0.13. TSMC's customers (DOWN1) do not respond beyond their co-movement (0.03).
+
+\subsection{How far: decay with distance}
+Table~\ref{tab:distance} reports the ratios that the design named as the measure of distance, with 90\% intervals from 1,000 bootstrap draws of events. For NVIDIA, the shock decays almost entirely after one tier: the second tier responds 0.09 as much as the first, with an interval that includes zero. For TSMC the second tier responds 0.89 as much as the first. The interval excludes zero, but only 25 second-tier firm-events exist in training. The ratio of DOWN1 to UP1 for NVIDIA (3.7) is again Super Micro's sensitivity divided by the suppliers'.
+
+\begin{table}[t]\centering\small
+\caption{Distance: ratios of M1 role coefficients}\label{tab:distance}
+\begin{tabular}{llrc}\toprule
+Hub & Ratio & Estimate & 90\% bootstrap interval\\\midrule
+\tinput{tables/tab_distance.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize Ratios of M1 coefficients from Table~\ref{tab:coef}. Intervals from 1,000 draws of training events with replacement.
+\end{table}
+
+\subsection{How fast: the daily path}
+Figure~\ref{fig:speed} and Table~\ref{tab:speed} trace each supplier role's cumulative response from day 0 to day 10. M1 is fitted to CAR[0,$t$] for each $t$, separately for U.S. and Asian listings. NVIDIA's U.S.-listed suppliers respond almost entirely on day 0 (0.11, then 0.13 by day 1); 90\% of the ten-day response is in by day 1. Asian-listed suppliers, whose day 0 is the Asian session that follows NVIDIA's after-hours release, respond somewhat more, and more slowly: 0.12 on day 0, 0.19 by day 1 and 0.24 by day 10, with 90\% in by day 3. NVIDIA's second tier drifts up from 0.03 to about 0.08 over the first week, a pattern consistent with slow diffusion to less visible links, though its interval includes zero for most days.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figures/fig1_speed.png}
+\caption{Cumulative response of supplier roles after hub shocks (training events). Each line is the M1 coefficient of a role when the dependent variable is the cumulative abnormal return from day 0 to day $t$: the extra cumulative return per unit of the hub's day-0 abnormal return, beyond co-movement. Bands are 95\% intervals from event-clustered standard errors. NVIDIA: 28 events, 1,249 U.S. and 732 Asian firm-events. TSMC: 25 events, 1,127 U.S. firm-events.}\label{fig:speed}
+\end{figure}
+
+For TSMC, the supplier response builds to about 0.30 by day 4 and then fades to 0.02 by day 10. The pre-registered speed measure, the day by which half and 90\% of the ten-day response has arrived, is not meaningful when the ten-day response is close to zero, so the arrival days for TSMC in Table~\ref{tab:speed} should not be read as fast diffusion. The path suggests overreaction and reversal, but the day-10 interval is wide.
+
+\begin{table}[t]\centering\small
+\caption{Speed: cumulative response by trading day (M1 coefficients)}\label{tab:speed}
+\begin{tabular}{lllccccrr}\toprule
+ & & & \multicolumn{4}{c}{Cumulative response by day} & \multicolumn{2}{c}{Day reached}\\\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Hub & Role & Listing & 0 & 1 & 5 & 10 & 50\% & 90\%\\\midrule
+\tinput{tables/tab_speed.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize Coefficients from M1 fitted to CAR[0,$t$], standard errors clustered by event in parentheses. ``Day reached'': first day on which the cumulative daily coefficients reach 50\% and 90\% of their day-10 value with the same sign, as pre-registered.
+\end{table}
+
+\subsection{Revenue}
+For Taiwan-listed firms, I regress the change in log year-on-year monthly revenue growth, from the month before the event to each of months +1 to +6, on the hub shock interacted with role, with event fixed effects. Only two roles have enough Taiwan-listed firms: NVIDIA's UP1 suppliers (Hon Hai, Wistron, Quanta, Unimicron, Kinsus and others) and, for TSMC events, DOWN2. No coefficient is distinguishable from zero (Table~\ref{tab:revenue}). The NVIDIA supplier coefficients are negative in all six months, but none reaches 1.5 standard errors. Monthly revenue is noisy and lumpy, and a stock-price shock on a results day is a weak proxy for news about orders; the revenue channel cannot be measured with this sample.
+
+\begin{table}[t]\centering\small
+\caption{Revenue: response of monthly revenue growth to the hub shock (Taiwan-listed firms)}\label{tab:revenue}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccccrr}\toprule
+ & & \multicolumn{6}{c}{Months after the event} & & Obs.\\\cmidrule(lr){3-8}
+Hub & Role & +1 & +2 & +3 & +4 & +5 & +6 & Events & in role\\\midrule
+\tinput{tables/tab_revenue.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright Dependent variable: change in log year-on-year revenue growth from the month before the event to month $+k$. Coefficient on $S_e \times$ role (UNL base), event fixed effects, standard errors clustered by event in parentheses. Training events only.
+\end{table}
+
+\subsection{A check within the training sample}
+Before the holdout, a leave-one-event-out exercise (not pre-registered) refits each model without one training event and predicts it. For NVIDIA events, M1 lowered pooled error by 2.4\% relative to B1 but won in only 13 of 28 events; for TSMC events, M1 raised it by 0.8\% and won in 11 of 25. By this check the NVIDIA model looked like the better bet. The holdout reversed that ranking.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 6
+\section{The holdout test}\label{sec:holdout}
+
+Table~\ref{tab:holdout} reports the pre-registered test and, below it, the same scores by hub. On the 17 holdout events (1,172 firm-events), M1's pooled demeaned mean squared error is 13.955 squared percentage points against 13.865 for B1: 0.65\% \emph{higher}. The primary criterion is not met. The permutation test, which reshuffles role labels within event $\times$ market cells, gives p = \pperm: random role labels do as well as the real ones 35\% of the time. The calendar placebo gives p = \pcal. M2 does slightly worse than M1. M1 beats B1 in 8 of 17 events, and the median within-event Spearman correlation between M1's predictions and realised CARs is 0.14.
+
+\begin{table}[t]\centering\small
+\caption{Holdout test (17 events, January 2025 to November 2026)}\label{tab:holdout}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+ & & & \multicolumn{3}{c}{MSE (\%$^2$)} & M1 vs B1 & M1 better & Median\\\cmidrule(lr){4-6}
+Sample & Events & Firm-ev. & B1 & M1 & M2 & (\%) & than B1 & $\rho$\\\midrule
+\tinput{tables/tab_holdout.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize MSE: mean squared error of predicted against realised CAR[0,+1], both demeaned within event $\times$ market, in squared percentage points. Predictions use the training coefficients of Table~\ref{tab:coef} and were committed before holdout returns were computed. Only the first row is the pre-registered test; the hub rows are exploratory. Permutation p = \pperm, calendar-placebo p = \pcal\ (first row).
+\end{table}
+
+The by-hub rows are where the result becomes informative. On TSMC events, M1 beats B1 by 0.31\% and wins in 5 of 9 events, with a median correlation of 0.18. On NVIDIA events, M1 loses by 1.52\% and wins in 3 of 8. Figure~\ref{fig:holdout}a shows the per-event differences. The largest loss is NVIDIA's August 2026 results, the one holdout event with a large NVIDIA move. NVIDIA's abnormal return was +7.4\%, but its disclosed suppliers and customers fell over the two days (on average $-2.8$\% and $-4.2$\%), so every network term pointed the wrong way.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figures/fig2_holdout.png}
+\caption{Holdout results. (a) For each holdout event, M1's mean squared error minus B1's, in units of $10^{-4}$ (squared percentage points), after demeaning within event $\times$ market; negative values favour the network model. (b) M1 coefficients fitted on the 53 training events (filled) and, for comparison only, refitted on the 17 holdout events (open), with 95\% intervals from event-clustered standard errors. The refit is descriptive; the holdout test uses the training coefficients alone. TSMC UP2, with 2 holdout firm-events, is not shown.}\label{fig:holdout}
+\end{figure}
+
+\subsection{Seen events}
+The two events that QL-WP-2026-03 analysed are scored with the same training coefficients but kept out of the test. On the DeepSeek shock, NVIDIA's abnormal return was $-13.0$\%. M1's error is 18.94 against 21.17 for B1 (10.5\% lower), and the correlation between predicted and realised responses is 0.44. On the H20 disclosure NVIDIA's market-model abnormal return was only $-0.4$\%, because the S\&P 500 fell with it; the models' predictions are then close to zero, and their errors are almost identical (3.96 against 3.93).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 7
+\section{Why the test failed: exploratory analysis}\label{sec:why}
+
+Nothing in this section was pre-registered. It decomposes the failure so that the next version of the model can be designed, and a reader should weigh it accordingly.
+
+\textbf{One role carried most of the loss.} Splitting M1's excess error by role, NVIDIA's DOWN1 firms account for 0.082 of the 0.091 squared-percentage-point gap, although they are only 16 of 1,172 firm-events. In training, DOWN1 for NVIDIA was Super Micro alone; in the holdout it is Super Micro and Hewlett Packard Enterprise. A coefficient of 0.59 estimated on one firm's 23 events extrapolated badly. On the other side, TSMC's UP1 firms reduce the gap by 0.050.
+
+\textbf{NVIDIA's network coefficients shrank; TSMC's held.} Figure~\ref{fig:holdout}b and Table~\ref{tab:drift} compare training coefficients with the same model refitted on the holdout. For TSMC, the supplier coefficient is 0.22 in training and 0.28 in the holdout. For NVIDIA, every coefficient moves towards zero, including co-movement itself (0.52 to 0.04): in 2025 and 2026, firms around NVIDIA did not follow its results-day moves the way they had. NVIDIA's results-day moves were also smaller (median $|S|$ of 2.4\% against 4.0\% in training; Table~\ref{tab:sample}). Because every network term is multiplied by $S$, small shocks leave the network little to explain, while a wrong coefficient still adds error.
+
+\begin{table}[t]\centering\small
+\caption{M1 coefficients in training and refitted on the holdout}\label{tab:drift}
+\begin{tabular}{llcc}\toprule
+Hub & Term & Training (53 events) & Holdout refit (17 events)\\\midrule
+\tinput{tables/tab_drift.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize Holdout refit: the same model fitted to holdout returns, for description only. Standard errors clustered by event in parentheses.
+\end{table}
+
+\textbf{What this suggests for the next model.} Three changes follow, and they will be fixed in writing before the prospective record is scored: pool or shrink any role with fewer than about five distinct firms towards the role's prior or towards zero; let coefficients vary with the size of the hub shock or estimate them on a rolling window, since the NVIDIA network of 2025--26 behaved differently from that of 2019--24; and extend Asian links beyond the U.S. filings, since the Atlas ledger now records Asian suppliers' own disclosures.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 8
+\section{The prospective record}\label{sec:prospective}
+
+The design commits the study to a forward record. On 8 December 2026 I committed, for each of 138 firm-hub pairs, the predicted CAR[0,+1] for a 1\% hub abnormal return under B1, M1 and M2, with coefficients refitted on all 70 training and holdout events, links as they stood on 7 December 2026, and co-movement estimated over the 221 sessions to that date (\texttt{prereg/prospective/}). They cover TSMC's results for the fourth quarter of 2026, expected in January 2027, and NVIDIA's results for its fiscal 2027 fourth quarter, expected in late February 2027. After each release the realised responses will be scored exactly as the holdout was, and the scores added to the record whatever they show. Each new set of predictions will be committed before the release it covers.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 9
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Few firms per role.} With about 70 firms per event, several roles contain one or two firms. The model as registered treats them like any other role, and the holdout shows the cost.
+\item \textbf{The hub is in the index.} NVIDIA is a large part of the S\&P 500 and the SOX, so the market model absorbs part of NVIDIA's own news when the whole market moves with it. On the H20 disclosure this left an abnormal return of only $-0.4$\%.
+\item \textbf{Links are U.S.-centric before 2026.} Most links come from SEC filings. Asian suppliers enter through NVIDIA's own lists, TSMC-related U.S. filings, or the Atlas ledger, which only began in 2026.
+\item \textbf{Shares are rare.} Only Fabrinet reports NVIDIA's share of its revenue. The exposure layer of the model (M2) rests on TSMC's equipment suppliers and one NVIDIA supplier.
+\item \textbf{Prices from Yahoo Finance.} Non-Taiwan prices come from Yahoo Finance and are not audited; Taiwan prices come from the exchange.
+\item \textbf{One day of design.} The pre-registration protects against choosing the analysis after seeing firm returns, not against design choices informed by what was publicly known about the hubs, and every commit was made on the same day.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 10
+\section{Conclusion}\label{sec:concl}
+
+Disclosed supply-chain links predict part of how a hub shock spreads. In six years of NVIDIA and TSMC news, first-tier suppliers moved more than their co-movement with the hub implied, U.S. listings within the day and Asian listings within three sessions, and the effect mostly stopped at the first tier. But a model calibrated on those years did not beat a co-movement benchmark on the next two years of shocks. The TSMC part of the model held; the NVIDIA part did not, because its largest coefficient rested on a single firm and because the market around NVIDIA behaved differently in 2025 and 2026. A propagation model built from disclosures is therefore not yet a forecasting tool. The prospective record will show whether a better-specified version becomes one; it is the part of this work that cannot be produced after the fact.
+
+
+\begin{thebibliography}{9}\small
+\bibitem[Acemoglu et~al.(2012)]{Acemoglu2012} Acemoglu, D., Carvalho, V.~M., Ozdaglar, A., and Tahbaz-Salehi, A. (2012). The network origins of aggregate fluctuations. \emph{Econometrica}, 80(5):1977--2016. \href{https://doi.org/10.3982/ECTA9623}{doi:10.3982/ECTA9623}.
+\bibitem[Barrot and Sauvagnat(2016)]{BarrotSauvagnat2016} Barrot, J.-N. and Sauvagnat, J. (2016). Input specificity and the propagation of idiosyncratic shocks in production networks. \emph{Quarterly Journal of Economics}, 131(3):1543--1592. \href{https://doi.org/10.1093/qje/qjw018}{doi:10.1093/qje/qjw018}.
+\bibitem[Cohen and Frazzini(2008)]{CohenFrazzini2008} Cohen, L. and Frazzini, A. (2008). Economic links and predictable returns. \emph{Journal of Finance}, 63(4):1977--2011. \href{https://doi.org/10.1111/j.1540-6261.2008.01379.x}{doi:10.1111/j.1540-6261.2008.01379.x}.
+\bibitem[Menzly and Ozbas(2010)]{MenzlyOzbas2010} Menzly, L. and Ozbas, O. (2010). Market segmentation and cross-predictability of returns. \emph{Journal of Finance}, 65(4):1555--1580. \href{https://doi.org/10.1111/j.1540-6261.2010.01578.x}{doi:10.1111/j.1540-6261.2010.01578.x}.
+\bibitem[Nosek et~al.(2018)]{Nosek2018} Nosek, B.~A., Ebersole, C.~R., DeHaven, A.~C., and Mellor, D.~T. (2018). The preregistration revolution. \emph{Proceedings of the National Academy of Sciences}, 115(11):2600--2606. \href{https://doi.org/10.1073/pnas.1708274114}{doi:10.1073/pnas.1708274114}.
+\bibitem[Tan(2026)]{Tan2026} Tan, Q. (2026). Do disclosed supply-chain links transmit shocks? Event-study evidence from the semiconductor network. Quantica Labs Working Paper QL-WP-2026-03.
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Order of commits}\label{app:commits}
+
+All commits are in \url{https://github.com/Daviddd2007/atlas-research} (times are Eastern; ``bot'' marks commits made by GitHub Actions runs, whose start and end times GitHub records).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llp{3.9in}}\toprule
+Commit & Time & What it fixed\\\midrule
+\texttt{3a6351b} & 11:13 & Pre-registration v1: design, split and success criteria\\
+\texttt{8efc009} & 11:27 & Event list with training, holdout and seen split\\
+\texttt{713963a} & 11:28 & Sample builder that refuses to compute holdout returns without committed predictions\\
+\texttt{dd69b34} & 12:53 & Point-in-time links for all events\\
+\texttt{3312947} & 12:53 & Amendment 1.1 (roles; event $\times$ market fixed effects)\\
+\texttt{7cacaea} & 13:06 & Amendment 1.2 (Atlas-ledger Asian links)\\
+\texttt{6bda5bf} & 13:15 & Holdout prediction and scoring code\\
+\texttt{6ce443e} (bot) & 14:29 & First abnormal returns: training events\\
+\texttt{ab8a2e2} & 14:33 & Training calibration\\
+\texttt{081a9e7} & 14:37 & Holdout coefficients and predictions\\
+\texttt{9b4a332} (bot) & 14:41 & Holdout abnormal returns\\
+\texttt{a501a08} & 14:46 & Holdout scored\\
+\texttt{e33936f} & 14:53 & First prospective predictions\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Holdout events}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llrrrrrr}\toprule
+Date & Event & Firms & $S$ (\%) & MSE B1 & MSE M1 & M1 $-$ B1 & Spearman\\\midrule
+\tinput{tables/tab_holdout_events.tex}
+\bottomrule\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize Date of the news (UTC). MSE in squared percentage points, demeaned within event $\times$ market. Spearman: within-event correlation of M1's demeaned predictions with realised CAR[0,+1].
+\end{table}
+
+\end{document}
