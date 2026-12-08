@@ -76,24 +76,31 @@ num = lambda s: None if s in ('', '--', '---', 'X0.00') or s is None else float(
 def twse():
     base = os.path.join(DATA, 'prices', 'twse'); os.makedirs(os.path.join(base, 'raw'), exist_ok=True)
     def cached(name, url, finished):
+        """`finished` is the date after which the period's data is final; a copy fetched before then is fetched again."""
         path = os.path.join(base, 'raw', name)
-        if finished and os.path.exists(path):
-            return json.load(open(path))
+        if os.path.exists(path):
+            j = json.load(open(path))
+            got = j.get('_fetched') or dt.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+            if finished and got > finished:
+                return j
         r = get(url, pause=3)
         time.sleep(2.2)                      # TWSE blocks clients that ask more than about three times in five seconds
         j = r.json() if r else {}
         if j.get('stat') == 'OK' or j.get('data') is not None:
+            j['_fetched'] = TODAY.isoformat()
             json.dump(j, open(path, 'w'))
         return j
+    def month_end(y, m):
+        return (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
     codes = [r['symbol'].split('.')[0] for r in universe() if r['market'] == 'TW']
     for y, m in months():
-        finished = (y, m) < (TODAY.year, TODAY.month)
+        finished = month_end(y, m) if (y, m) < (TODAY.year, TODAY.month) else None
         cached(f'TAIEX_{y}{m:02d}.json', f'{TWSE}/TAIEX/MI_5MINS_HIST?date={y}{m:02d}01&response=json', finished)
         for c in codes:
             cached(f'{c}_{y}{m:02d}.json', f'{TWSE}/afterTrading/STOCK_DAY?date={y}{m:02d}01&stockNo={c}&response=json', finished)
         print('twse month', y, m)
     for y in range(START.year, TODAY.year + 1):
-        cached(f'TWT49U_{y}.json', f'{TWSE}/exRight/TWT49U?startDate={y}0101&endDate={y}1231&response=json', y < TODAY.year)
+        cached(f'TWT49U_{y}.json', f'{TWSE}/exRight/TWT49U?startDate={y}0101&endDate={y}1231&response=json', f'{y}-12-31' if y < TODAY.year else None)
     # Assemble: daily close and return, using the ex-rights reference price on ex-dates.
     exr = {}
     for y in range(START.year, TODAY.year + 1):
@@ -134,8 +141,12 @@ def mops():
     for y, m in months():
         if (y, m) >= (TODAY.year, TODAY.month): break
         path = os.path.join(base, 'raw', f'sii_{y}{m:02d}.html')
-        if os.path.exists(path) and '營業收入' not in open(path, encoding='utf-8', errors='replace').read():
-            os.remove(path)                      # an earlier run stored a page that is not the revenue table
+        final_after = dt.date(y + (m == 12), m % 12 + 1, 15).isoformat()   # filing deadline is the 10th of the next month
+        if os.path.exists(path):
+            head = open(path, encoding='utf-8', errors='replace').read(200000)
+            got = (re.search(r'<!-- fetched (\d{4}-\d{2}-\d{2}) -->', head) or [None, dt.date.fromtimestamp(os.path.getmtime(path)).isoformat()])[1]
+            if '營業收入' not in head or got <= final_after:
+                os.remove(path)                  # not the revenue table, or fetched before every company had filed
         if not os.path.exists(path):
             html = None
             for host in ('https://mopsov.twse.com.tw', 'https://mops.twse.com.tw'):
@@ -150,7 +161,7 @@ def mops():
             time.sleep(1.5)
             if not html:
                 print('mops missing', y, m); continue
-            open(path, 'w', encoding='utf-8').write(html)
+            open(path, 'w', encoding='utf-8').write(f'<!-- fetched {TODAY.isoformat()} -->\n' + html)
         html = open(path, encoding='utf-8').read()
         n0 = len(out)
         tables = pd.read_html(io.StringIO(html))
@@ -191,7 +202,9 @@ def events():
     ts = ts[(ts['form'] == '6-K') & (ts['filingDate'] >= '2018-01-01')].copy()
     ts['month'] = ts['filingDate'].str[5:7].astype(int); ts['day'] = ts['filingDate'].str[8:10].astype(int)
     cand = ts[ts['month'].isin([1, 4, 7, 10]) & ts['day'].between(8, 25)]
-    keep, done = [], set()
+    old = os.path.join(ROOT, 'events', 'tsmc_results_6k.csv')
+    keep = pd.read_csv(old).to_dict('records') if os.path.exists(old) else []
+    done = {(r['filingDate'][:4], int(r['filingDate'][5:7])) for r in keep}
     for _, r in cand.sort_values('filingDate').iterrows():
         q = (r['filingDate'][:4], r['month'])
         if q in done: continue
@@ -205,7 +218,7 @@ def events():
             if m:
                 keep.append({**r[['filingDate', 'acceptanceDateTime', 'accessionNumber']].to_dict(), 'document': n, 'url': folder + n, 'headline': m.group(0)[:200]})
                 done.add(q); break
-    pd.DataFrame(keep).to_csv(os.path.join(base, 'tsmc_results_6k.csv'), index=False)
+    pd.DataFrame(keep).drop_duplicates('accessionNumber').sort_values('filingDate').to_csv(os.path.join(base, 'tsmc_results_6k.csv'), index=False)
     print('tsmc results 6-Ks', len(keep))
 
 if __name__ == '__main__':

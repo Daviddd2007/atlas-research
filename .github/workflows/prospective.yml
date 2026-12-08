@@ -1,0 +1,62 @@
+name: Prospective record
+on:
+  schedule:
+    - cron: '41 22 * * 1-5'      # weekdays after the U.S. close
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run, or selftest (scores the last holdout event in a temporary folder; commits nothing)'
+        default: 'run'
+permissions:
+  contents: write
+concurrency:
+  group: prospective
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas lxml
+      - name: Restore earlier downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: fetch-v1-${{ github.run_id }}
+          restore-keys: fetch-v1-
+      - name: Refresh results dates and prices
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          python fetch.py events || echo "::warning::events failed"
+          cp data/events/*.csv events/ 2>/dev/null || true
+          python fetch.py yahoo || echo "::warning::yahoo failed"
+          python fetch.py twse || echo "::warning::twse failed"
+      - name: Refresh links from new annual reports (Mondays)
+        if: github.event.inputs.mode != 'selftest'
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python links.py && python codelinks.py relations || echo "::warning::link refresh failed"
+          fi
+      - name: Score releases and make the next set
+        run: python prospective_run.py ${{ github.event.inputs.mode == 'selftest' && 'selftest' || '' }}
+      - name: Commit
+        if: github.event.inputs.mode != 'selftest'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events links prereg/prospective results prospective_log.txt
+          git diff --cached --quiet || git commit -m "Prospective record ($(date -u +%F))" -m "$(cat prospective_log.txt)"
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
+      - name: Save downloads for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: fetch-v1-${{ github.run_id }}

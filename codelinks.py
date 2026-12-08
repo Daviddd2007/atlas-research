@@ -238,6 +238,9 @@ def prospective_links(asof):
     out.to_csv(os.path.join(ROOT, 'prereg', 'prospective', f'links_{asof}.csv'), index=False)
     print(out.groupby(['hub', 'role']).size())
 
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'relations':
+    relations().to_csv(os.path.join(ROOT, 'links', 'relations.csv'), index=False); sys.exit()
+
 if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'prospective':
     prospective_links(sys.argv[2]); sys.exit()
 
