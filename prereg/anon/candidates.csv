@@ -1,0 +1,90 @@
+slot,candidate,base,reason
+skhynix-cust-a,nvidia,cost_of_revenue,GPUs with HBM
+skhynix-cust-a,amd,cost_of_revenue,GPUs with HBM; CPUs
+skhynix-cust-a,broadcom,cost_of_revenue,custom accelerators with HBM
+skhynix-cust-a,apple,cost_of_revenue,DRAM and NAND in devices
+skhynix-cust-a,intel,cost_of_revenue,accelerators and systems
+skhynix-cust-a,marvell,cost_of_revenue,custom accelerators
+skhynix-cust-a,dell,cost_of_revenue,servers and PCs
+skhynix-cust-a,supermicro,cost_of_revenue,servers
+skhynix-cust-a,alphabet,capex,data-centre memory
+skhynix-cust-a,amazon,capex,data-centre memory
+skhynix-cust-a,meta,capex,data-centre memory
+skhynix-cust-a,microsoft,capex,data-centre memory
+skhynix-cust-a,oracle,capex,data-centre memory
+skhynix-cust-a,foxconn,revenue,server and device assembly
+skhynix-cust-a,qct,revenue,server assembly (Quanta)
+skhynix-cust-a,wistron,revenue,server assembly
+skhynix-cust-a,wiwynn,revenue,server assembly
+hanmi-cust-a,skhynix,capex,HBM maker
+hanmi-cust-a,micron,capex,HBM maker
+hanmi-cust-a,samsung,capex,HBM maker
+hanmi-cust-a,amkor,capex,advanced packaging
+hanmi-cust-a,tsmc,capex,advanced packaging
+hanmi-cust-a,intel,capex,advanced packaging
+hanmi-cust-b,skhynix,capex,HBM maker
+hanmi-cust-b,micron,capex,HBM maker
+hanmi-cust-b,samsung,capex,HBM maker
+hanmi-cust-b,amkor,capex,advanced packaging
+hanmi-cust-b,tsmc,capex,advanced packaging
+hanmi-cust-b,intel,capex,advanced packaging
+nv-a,foxconn,revenue,ODM building NVIDIA systems
+nv-a,qct,revenue,ODM (Quanta)
+nv-a,wistron,revenue,ODM
+nv-a,wiwynn,revenue,ODM
+nv-a,dell,cost_of_revenue,OEM
+nv-a,supermicro,cost_of_revenue,OEM
+nv-a,microsoft,capex,cloud provider
+nv-a,meta,capex,cloud provider
+nv-a,amazon,capex,cloud provider
+nv-a,alphabet,capex,cloud provider
+nv-a,oracle,capex,cloud provider
+nv-a,coreweave,capex,cloud provider
+nv-b,foxconn,revenue,ODM building NVIDIA systems
+nv-b,qct,revenue,ODM (Quanta)
+nv-b,wistron,revenue,ODM
+nv-b,wiwynn,revenue,ODM
+nv-b,dell,cost_of_revenue,OEM
+nv-b,supermicro,cost_of_revenue,OEM
+nv-b,microsoft,capex,cloud provider
+nv-b,meta,capex,cloud provider
+nv-b,amazon,capex,cloud provider
+nv-b,alphabet,capex,cloud provider
+nv-b,oracle,capex,cloud provider
+nv-b,coreweave,capex,cloud provider
+nv-top25,foxconn,revenue,ODM building NVIDIA systems
+nv-top25,qct,revenue,ODM (Quanta)
+nv-top25,wistron,revenue,ODM
+nv-top25,wiwynn,revenue,ODM
+nv-top25,dell,cost_of_revenue,OEM
+nv-top25,supermicro,cost_of_revenue,OEM
+nv-top25,microsoft,capex,cloud provider
+nv-top25,meta,capex,cloud provider
+nv-top25,amazon,capex,cloud provider
+nv-top25,alphabet,capex,cloud provider
+nv-top25,oracle,capex,cloud provider
+nv-top25,coreweave,capex,cloud provider
+nv-next25,foxconn,revenue,ODM building NVIDIA systems
+nv-next25,qct,revenue,ODM (Quanta)
+nv-next25,wistron,revenue,ODM
+nv-next25,wiwynn,revenue,ODM
+nv-next25,dell,cost_of_revenue,OEM
+nv-next25,supermicro,cost_of_revenue,OEM
+nv-next25,microsoft,capex,cloud provider
+nv-next25,meta,capex,cloud provider
+nv-next25,amazon,capex,cloud provider
+nv-next25,alphabet,capex,cloud provider
+nv-next25,oracle,capex,cloud provider
+nv-next25,coreweave,capex,cloud provider
+nv-third25,foxconn,revenue,ODM building NVIDIA systems
+nv-third25,qct,revenue,ODM (Quanta)
+nv-third25,wistron,revenue,ODM
+nv-third25,wiwynn,revenue,ODM
+nv-third25,dell,cost_of_revenue,OEM
+nv-third25,supermicro,cost_of_revenue,OEM
+nv-third25,microsoft,capex,cloud provider
+nv-third25,meta,capex,cloud provider
+nv-third25,amazon,capex,cloud provider
+nv-third25,alphabet,capex,cloud provider
+nv-third25,oracle,capex,cloud provider
+nv-third25,coreweave,capex,cloud provider
