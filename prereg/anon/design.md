@@ -50,3 +50,9 @@ All amounts are converted to U.S. dollars at the Bank of Canada average rate ove
 ## 6. Later versions
 
 Taiwan financial-statement notes (客戶甲、乙、丙), more U.S. 10-K customer slots and named contract filings (DART 단일판매·공급계약체결) will be added. Each addition is registered before its inferences are computed.
+
+## Clarifications (written with the code, before any inference was computed)
+
+1. Financials for U.S. filers and TSMC's earlier years come straight from SEC XBRL company facts, and Taiwan contract manufacturers' revenue is summed from MOPS monthly revenue (`anon_data.py`). These are the sources the Atlas ledger itself uses. Korean firms' figures and TSMC's FY2025 capex come from the ledger (`anon/ledger_extract.csv`, whose values match the ledger by fact id and checksum).
+2. A named candidate whose cost base is not available for the earlier year gets L = 0.5 on E2, as **other** does.
+3. A fiscal year counts as overlapping only if it shares more than 180 days with the slot's period.
