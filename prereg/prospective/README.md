@@ -17,7 +17,8 @@ Links refresh on Mondays from new annual reports (`links.py`, then `codelinks.py
 
 ## Record
 
-MSE in squared percentage points, demeaned within event × market. No release has been scored yet.
+MSE in squared percentage points, demeaned within event × market.
 
 <!-- record:start -->
+No release has been scored yet.
 <!-- record:end -->
