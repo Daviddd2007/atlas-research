@@ -1,0 +1,77 @@
+filer,counterparty,filed_from,filed_to,relation,share,note
+AMD,NVDA,,,competitor,,names NVIDIA as a competitor in every 10-K
+AVGO,NVDA,,,competitor,,NVIDIA in competitor lists
+INTC,NVDA,,,competitor,,competitor lists; 18A/RAMP-C and 2025 equity sale are not supply links
+MRVL,NVDA,,,competitor,,"""Companies that compete directly with our businesses include..."""
+QCOM,NVDA,,,competitor,,QCT competitor lists
+NXPI,NVDA,,,competitor,,competitor list
+AMBA,NVDA,,,competitor,,competitor lists
+HPE,NVDA,,,supplier,,NVIDIA named as single-source GPU supplier
+SMCI,NVDA,,,supplier,,NVIDIA named as key component supplier
+COHR,NVDA,2026-01-01,,customer,,multi-year supply agreement with NVIDIA for lasers and optical networking products
+FN,NVDA,,,customer,,NVIDIA share of Fabrinet revenue disclosed
+RMBS,NVDA,,,weak,,patent licensee; QL-WP-2026-03 codes this as a weak link
+ASX,NVDA,,,other,,M&A examples
+SWKS,NVDA,,,other,,peer-group change
+TSM,NVDA,,,customer,,NVIDIA listed among TSMC customers
+AMKR,TSM,,,competitor,,foundries named as competitors (QL-WP-2026-03 codes Amkor COMP)
+UMC,TSM,,,competitor,,primary competitor in foundry
+GFS,TSM,,,competitor,,key competitor
+INTC,TSM,,,competitor,,primary competitor in leading-edge process (also buys from TSMC; coded COMP as in QL-WP-2026-03)
+ASX,TSM,,,supplier,,strategic alliance; preferred packaging provider for TSMC-made chips (coded D1 in QL-WP-2026-03)
+ADI,TSM,,,supplier,,sources wafers from TSMC
+ALGM,TSM,,,supplier,,fab partner TSMC
+AVGO,TSM,,,supplier,,wafers outsourced to TSMC
+CRUS,TSM,,,supplier,,wafers made by TSMC
+LSCC,TSM,,,supplier,,foundry partner TSMC
+MXL,TSM,,,supplier,,key foundry partner TSMC
+QCOM,TSM,,,supplier,,primary foundry supplier TSMC
+SLAB,TSM,,,supplier,,products fabricated by TSMC
+AMD,TSM,,,supplier,,TSMC foundry arrangements
+NXPI,TSM,,,supplier,,SSMC wafer fab jointly owned with TSMC
+AMBA,TSM,,2019-12-31,supplier,,wafers used by GUC manufactured by TSMC
+AMBA,TSM,2020-01-01,,other,,TSMC mentioned only as an available advanced-node foundry
+ON,TSM,,2018-12-31,supplier,,TSMC among contract manufacturers
+STM,TSM,,,other,,collaboration announcements
+SMCI,TSM,,,other,,executive biography
+AMAT,TSM,,,customer,,TSMC row in 10% customer table
+KLAC,TSM,,,customer,,TSMC row in 10% customer table
+LRCX,TSM,,,customer,,TSMC among most significant customers
+ENTG,TSM,,,customer,,TSMC 10% customer
+FORM,TSM,,,customer,,TSMC row in 10% customer table
+ONTO,TSM,,,customer,,TSMC major customer
+TER,TSM,,,customer,,TSMC 10% customer
+ASML,TSM,,,customer,,TSMC key customer
+ACLS,TSM,,,customer,,TSMC 10% customer in 2019
+AMAT,TSM,2019-12-13,2019-12-13,customer,14,FY2019
+AMAT,TSM,2020-12-11,2020-12-11,customer,18,FY2020
+AMAT,TSM,2021-12-17,2021-12-17,customer,15,FY2021
+AMAT,TSM,2022-12-16,2022-12-16,customer,20,FY2022
+AMAT,TSM,2023-12-15,2023-12-15,customer,19,FY2023
+AMAT,TSM,2024-12-13,2024-12-13,customer,11,FY2024
+ENTG,TSM,2018-02-15,2018-02-15,customer,13,FY2017
+ENTG,TSM,2019-02-11,2019-02-11,customer,10,FY2018
+ENTG,TSM,2020-02-07,2020-02-07,customer,12,FY2019
+ENTG,TSM,2021-02-05,2021-02-05,customer,11,FY2020
+ENTG,TSM,2022-02-04,2022-02-04,customer,12,FY2021
+ENTG,TSM,2026-02-11,2026-02-11,customer,16,FY2025
+ONTO,TSM,2020-02-25,2020-02-25,customer,13.4,FY2019
+TER,TSM,2018-03-01,2018-03-01,customer,13,FY2017
+TER,TSM,2021-02-22,2021-02-22,customer,15,FY2020
+TER,TSM,2022-02-23,2022-02-23,customer,12,FY2021
+KLAC,005930.KS,,,customer,,Samsung row in 10% customer table
+ACLS,005930.KS,,,customer,,Samsung 10% customer
+GFS,005930.KS,,,competitor,,foundry competitor
+ON,005930.KS,,,competitor,,image-sensor competitor
+MCHP,MU,,,other,,China restriction example
+SMCI,MU,,,other,,lawsuit
+QCOM,MU,,,supplier,,buys memory from Micron
+QCOM,005930.KS,,,customer,,Samsung a large handset customer
+SWKS,005930.KS,2020-01-01,,other,,Samsung no longer named as a 10% customer
+AMKR,005930.KS,,,competitor,,foundry competitor
+FN,NVDA,2023-08-22,2023-08-22,customer,12.5,FY2023
+FN,NVDA,2024-08-20,2024-08-20,customer,35.1,FY2024
+FN,NVDA,2025-08-19,2025-08-19,customer,27.6,FY2025
+FN,NVDA,2026-08-18,2026-08-18,customer,16.3,FY2026
+NVDA,TSM,,,supplier,,"foundry named in every 10-K (hand-coded list, links/nvidia_suppliers.csv)"
+NVDA,005930.KS,,,supplier,,foundry and memory supplier (hand-coded list)

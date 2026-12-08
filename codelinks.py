@@ -93,6 +93,11 @@ def relations():
                          'counterparty': NAMES[t], 'term': t, 'relation': classify(r['sentence'], t), 'share': sh.get(t, np.nan),
                          'sentence': r['sentence'], 'url': r['url']})
     rel = pd.DataFrame(rows)
+    man = os.path.join(ROOT, 'links', 'manual_links.csv')
+    if os.path.exists(man):
+        m = pd.read_csv(man)
+        rel = pd.concat([rel, pd.DataFrame({'sid': -1, 'filer': m['filer'], 'filed': m['filed'], 'form': 'manual', 'accession': 'manual-' + m['filer'] + '-' + m['filed'],
+            'counterparty': m['counterparty'], 'term': '', 'relation': m['relation'], 'share': m['share'], 'sentence': m['evidence'], 'url': ''})], ignore_index=True)
     rel['override'] = ''
     ov = os.path.join(ROOT, 'links', 'overrides.csv')
     if os.path.exists(ov):
@@ -106,57 +111,87 @@ def relations():
             rel.loc[m, 'override'] = x.get('note', 'reviewed')
     return rel
 
-def filing_links(rel):
-    """One row per filing and counterparty: the strongest relation the filing states (customer or supplier beats competitor beats other)."""
-    rank = {'customer': 3, 'supplier': 3, 'competitor': 2, 'other': 1}
-    rel = rel.assign(rank=rel['relation'].map(rank))
-    g = rel.sort_values(['rank', 'share'], ascending=[False, False]).groupby(['filer', 'accession', 'counterparty', 'relation'], as_index=False).agg(
+def filing_links(rel, filings):
+    """One row per filing, counterparty and relation. A customer relation stated in a filing is carried into the filer's next
+    annual report when that report has no sentence about the counterparty at all (an extraction gap, not a stated change);
+    it is never carried backwards."""
+    g = rel.groupby(['filer', 'accession', 'counterparty', 'relation'], as_index=False).agg(
         filed=('filed', 'first'), share=('share', 'max'), n=('sid', 'size'), evidence=('sentence', 'first'), url=('url', 'first'))
-    return g
+    g['carried'] = False
+    add = []
+    fl = filings.sort_values('filed')
+    for filer, fs in fl.groupby('symbol'):
+        accs = fs[['accession', 'filed']].drop_duplicates('accession').values.tolist()
+        for (a0, f0), (a1, f1) in zip(accs, accs[1:]):
+            cur = g[(g.filer == filer) & (g.accession == a0) & g.relation.isin(['customer', 'weak'])]
+            nxt = set(g.loc[(g.filer == filer) & (g.accession == a1), 'counterparty'])
+            for _, x in cur.iterrows():
+                if x['counterparty'] not in nxt:
+                    add.append({**x.to_dict(), 'accession': a1, 'filed': f1, 'share': np.nan, 'carried': True})
+    return pd.concat([g, pd.DataFrame(add)], ignore_index=True) if add else g
 
 ASIA_CTRL = ['2408.TW', '2344.TW', '2337.TW', '2379.TW', '3034.TW', '000990.KS', '6723.T', '6963.T', '6770.TW', '2327.TW', '3008.TW',
              '6981.T', '6762.T', '6971.T', '011070.KS', '009150.KS', '066570.KS', '034220.KS', '6758.T']   # QL-WP-2026-03, Section 9
 ASIA_CTRL_UNTIL = {'2408.TW': '2026-01-01', '009150.KS': '2026-10-01', '6770.TW': '2024-03-01'}     # later reported NVIDIA ties (Section 9.1)
 DUPLICATE_LISTINGS = {'2330.TW', '2303.TW', '3711.TW'}       # TSMC, UMC and ASE enter through their U.S. ADRs
 
-def event_links(rel, events, universe, filings):
+EXPORT_EVENTS = {'NV-U-2022-08-31', 'NV-U-2023-10-17', 'NV-U-2025-04-15'}   # AMD and Intel were co-targets (QL-WP-2026-03, Sec. 4.1)
+ORDER = {'UP1': 5, 'DOWN1': 5, 'COMP': 4, 'WEAK': 4, 'UP2': 3, 'DOWN2': 3}
+NV_UPSTREAM_OF = ['TSM', '005930.KS', '000660.KS', 'MU']                   # second-tier search names in QL-WP-2026-03
+
+def event_links(rel, events, universe, filings, nvidia_lists):
     """A firm is UNL only if it filed an annual report in the window and none of its sentences links it to the hub."""
-    fl = filing_links(rel)
+    fl = filing_links(rel, filings)
     us = set(universe.loc[universe['market'] == 'US', 'symbol'])
     out = []
     for _, ev in events.iterrows():
         d0 = ev['news_utc'][:10]
         lo = (pd.Timestamp(d0) - pd.Timedelta(days=365)).date().isoformat()
-        win = fl[(fl['filed'] < d0) & (fl['filed'] >= lo)]
-        latest = win.sort_values('filed').groupby('filer')['accession'].last()
-        win = win[win['accession'].isin(latest.values)]
+        win_f = filings[(filings['filed'] < d0) & (filings['filed'] >= lo)].sort_values('filed').groupby('symbol')['accession'].last()
+        win = fl[fl['accession'].isin(set(win_f.values)) | fl['accession'].str.startswith('manual-') & (fl['filed'] < d0) & (fl['filed'] >= lo)]
         hub = ev['hub']
         role, w, evid = {}, {}, {}
         def put(sym, r, share=np.nan, e=''):
-            order = {'UP1': 4, 'DOWN1': 4, 'UP2': 3, 'NEWS': 2, 'COMP': 1}
-            if sym in role and order[role[sym]] >= order[r]: return
+            if sym == hub: return
+            if sym in role and ORDER[role[sym]] >= ORDER[r]: return
             role[sym], w[sym], evid[sym] = r, share, e
-        # the hub's own report: counterparties it names as suppliers
-        own = win[(win['filer'] == hub) & (win['relation'] == 'supplier')]
-        for _, x in own.iterrows(): put(x['counterparty'], 'UP1', np.nan, x['evidence'])
-        # other filers about the hub
-        about = win[win['counterparty'] == hub]
-        for _, x in about.iterrows():
-            if x['relation'] == 'customer': put(x['filer'], 'UP1', x['share'], x['evidence'])       # the filer sells to the hub
-            elif x['relation'] == 'supplier': put(x['filer'], 'DOWN1', np.nan, x['evidence'])       # the hub supplies the filer
-            elif x['relation'] == 'competitor': put(x['filer'], 'COMP', np.nan, x['evidence'])
-        up1 = {k for k, v in role.items() if v == 'UP1'}
-        for _, x in win[win['counterparty'].isin(up1) & (win['relation'] == 'customer')].iterrows():
-            put(x['filer'], 'UP2', np.nan, x['evidence'])
-        filed_in_window = set(filings.loc[(filings['filed'] < d0) & (filings['filed'] >= lo), 'symbol'])
-        rows = {}
+        rel_to = lambda cp, kind: win[(win['counterparty'] == cp) & (win['relation'] == kind)]
+        if hub == 'NVDA':
+            lists = nvidia_lists[nvidia_lists['filed'] < d0]
+            latest = lists[lists['filed'] == lists['filed'].max()]
+            for _, x in latest.iterrows(): put(x['symbol'], 'UP1', np.nan, f"NVIDIA 10-K {x['filed']}: {x['role_in_filing']}")
+            for _, x in rel_to('NVDA', 'customer').iterrows(): put(x['filer'], 'UP1', x['share'], x['evidence'])
+            for _, x in rel_to('NVDA', 'supplier').iterrows(): put(x['filer'], 'DOWN1', np.nan, x['evidence'])
+            for _, x in rel_to('NVDA', 'competitor').iterrows(): put(x['filer'], 'COMP', np.nan, x['evidence'])
+            for _, x in rel_to('NVDA', 'weak').iterrows(): put(x['filer'], 'WEAK', np.nan, x['evidence'])
+            for _, x in win[win['counterparty'].isin(NV_UPSTREAM_OF) & (win['relation'] == 'customer')].iterrows():
+                put(x['filer'], 'UP2', np.nan, x['evidence'])
+            # the shares of an UP1 firm that the hub's own list put there come from the firm's own filing
+            for _, x in rel_to('NVDA', 'customer').iterrows():
+                if role.get(x['filer']) == 'UP1' and not pd.isna(x['share']): w[x['filer']] = x['share']
+        else:  # TSMC
+            for _, x in rel_to('TSM', 'supplier').iterrows(): put(x['filer'], 'DOWN1', np.nan, x['evidence'])
+            for _, x in rel_to('TSM', 'customer').iterrows(): put(x['filer'], 'UP1', x['share'], x['evidence'])
+            for _, x in rel_to('TSM', 'competitor').iterrows(): put(x['filer'], 'COMP', np.nan, x['evidence'])
+            put('005930.KS', 'COMP', np.nan, 'Samsung Foundry named alongside TSMC as a competing foundry (QL-WP-2026-03, E1)')
+            up1 = [k for k, v in role.items() if v == 'UP1']
+            for _, x in win[win['counterparty'].isin(up1) & (win['relation'] == 'customer')].iterrows(): put(x['filer'], 'UP2', np.nan, x['evidence'])
+            down1 = [k for k, v in role.items() if v == 'DOWN1' and k != 'ASX']   # packaging partner is not a chip supplier to its customers' customers
+            for _, x in win[win['counterparty'].isin(down1) & (win['relation'] == 'supplier')].iterrows(): put(x['filer'], 'DOWN2', np.nan, x['evidence'])
+            if role.get('NVDA') == 'DOWN1':          # NVIDIA's assembly, test and contract-manufacturing partners
+                lists = nvidia_lists[nvidia_lists['filed'] < d0]
+                latest = lists[lists['filed'] == lists['filed'].max()]
+                for _, x in latest[latest['role_in_filing'].str.contains('assembl|ODM|contract', case=False)].iterrows():
+                    put(x['symbol'], 'DOWN2', np.nan, f"NVIDIA 10-K {x['filed']}: {x['role_in_filing']}")
+        filed_in_window = set(win_f.index)
         for sym in universe['symbol']:
             if sym == hub or sym in DUPLICATE_LISTINGS: continue
-            if sym in role: rows[sym] = (role[sym], w[sym], evid[sym])
-            elif sym in us and sym in filed_in_window: rows[sym] = ('UNL', np.nan, '')
-            elif sym in ASIA_CTRL and d0 < ASIA_CTRL_UNTIL.get(sym, '9999'): rows[sym] = ('UNL', np.nan, 'Asian control (QL-WP-2026-03, Sec. 9)')
-        for sym, (r, ww, e) in rows.items():
-            out.append({'event': ev['event'], 'hub': hub, 'symbol': sym, 'role': r, 'w': ww, 'evidence': e[:400]})
+            if ev['event'] in EXPORT_EVENTS and sym in ('AMD', 'INTC'): r, ww, e = 'EXCL', np.nan, 'co-target of the export rule'
+            elif sym in role: r, ww, e = role[sym], w[sym], evid[sym]
+            elif sym in us and sym in filed_in_window: r, ww, e = 'UNL', np.nan, ''
+            elif sym in ASIA_CTRL and d0 < ASIA_CTRL_UNTIL.get(sym, '9999'): r, ww, e = 'UNL', np.nan, 'Asian control (QL-WP-2026-03, Sec. 9)'
+            else: continue
+            out.append({'event': ev['event'], 'hub': hub, 'symbol': sym, 'role': r, 'w': ww, 'evidence': str(e)[:400]})
     return pd.DataFrame(out)
 
 if __name__ == '__main__':
@@ -165,6 +200,7 @@ if __name__ == '__main__':
     uni = pd.read_csv(os.path.join(ROOT, 'universe.csv')); uni = uni[uni['market'] != 'INDEX']
     ev = pd.read_csv(os.path.join(ROOT, 'events', 'events.csv'))
     fi = pd.read_csv(os.path.join(ROOT, 'links', 'filings.csv'))
-    el = event_links(rel, ev, uni, fi)
+    nl = pd.read_csv(os.path.join(ROOT, 'links', 'nvidia_suppliers.csv'))
+    el = event_links(rel, ev, uni, fi, nl)
     el.to_csv(os.path.join(ROOT, 'links', 'coded_links.csv'), index=False)
     print(el.groupby(['hub', 'role']).size())

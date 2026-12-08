@@ -38,7 +38,7 @@ TERMS = {
     'Lam Research': r'\bLam Research\b',
     'KLA': r'\bKLA\b|KLA-Tencor',
 }
-CONTEXT = re.compile(r'supplier|supply|vendor|foundr|manufactur|assembl|packag|test|substrate|customer|revenue|net sales|sales to|purchase|competit|compet', re.I)
+CONTEXT = re.compile(r'supplier|supply|vendor|foundr|manufactur|assembl|packag|test|substrate|customer|revenue|net sales|sales to|purchase|competit|compet|licens|partner|co-engineer|collaborat', re.I)
 
 def get(url, tries=4):
     for i in range(tries):
@@ -93,7 +93,7 @@ def main():
                 hits = [k for k, p in TERMS.items() if re.search(p, s)]
                 if not hits: continue
                 own = sym in ('NVDA', 'TSM')
-                if not CONTEXT.search(s) and not own: continue
+                if not CONTEXT.search(s) and not own and not re.search(r'\d\s?%|percent', s): continue   # keep customer-table rows such as 'TSMC 11% 12% 12%'
                 out.append({'symbol': sym, 'cik': cik, 'form': f['form'], 'filed': f['filingDate'], 'period': f.get('reportDate', ''),
                             'accession': f['accessionNumber'], 'url': url, 'terms': ';'.join(hits), 'sentence': s})
                 n += 1
