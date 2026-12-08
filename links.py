@@ -24,6 +24,16 @@ TERMS = {
     'Apple': r'\bApple\b',
     'Amkor': r'\bAmkor\b',
     'ASE': r'\bASE\b|Advanced Semiconductor Engineering|Siliconware|\bSPIL\b',
+    'Flex': r'\bFlex Ltd\b|\bFlextronics\b',
+    'Jabil': r'\bJabil\b',
+    'King Yuan': r'King Yuan|\bKYEC\b',
+    'Ibiden': r'\bIbiden\b',
+    'Kinsus': r'\bKinsus\b',
+    'Unimicron': r'\bUnimicron\b',
+    'Advantest': r'\bAdvantest\b',
+    'Chroma': r'\bChroma ATE\b',
+    'Quanta': r'Quanta Computer',
+    'Wiwynn': r'\bWiwynn\b',
 }
 CONTEXT = re.compile(r'supplier|supply|vendor|foundr|manufactur|assembl|packag|test|substrate|customer|revenue|net sales|sales to|purchase|competit|compet', re.I)
 
@@ -42,12 +52,17 @@ def text_of(raw):
     raw = re.sub(r'(?i)<br\s*/?>|</(p|div|tr|li|h\d)>', '\n', raw)
     return re.sub(r'[ \t\xa0]+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', raw)))
 
+ABBR = re.compile(r'\b(Co|Ltd|Inc|Corp|Corporation|Ltda|L\.P|N\.V|S\.A|plc|No|Nos|approx|e\.g|i\.e|U\.S|Mr|Ms|Dr|St|vs|Jr)\.', re.I)
+
 def sentences(txt):
+    """Sentences, without splitting at company-name abbreviations such as Co., Ltd. or Inc."""
     for para in re.split(r'\n\s*\n|\n', txt):
         para = para.strip()
         if len(para) < 40: continue
-        for s in re.split(r'(?<=[.;])\s+(?=[A-Z(“"])', para):
-            if 40 <= len(s) <= 1500: yield s.strip()
+        prot = ABBR.sub(lambda m: m.group(0).replace('.', '\u2024'), para)
+        for s in re.split(r'(?<=[.;])\s+(?=[A-Z(“"])', prot):
+            s = s.replace('\u2024', '.').strip()
+            if 40 <= len(s) <= 2500: yield s
 
 def main():
     tick = get('https://www.sec.gov/files/company_tickers.json').json()
@@ -73,7 +88,7 @@ def main():
             for s in sentences(text_of(r.text)):
                 hits = [k for k, p in TERMS.items() if re.search(p, s)]
                 if not hits: continue
-                own = (sym == 'NVDA' and hits == ['NVIDIA']) or (sym == 'TSM' and hits == ['TSMC'])
+                own = sym in ('NVDA', 'TSM')
                 if not CONTEXT.search(s) and not own: continue
                 out.append({'symbol': sym, 'cik': cik, 'form': f['form'], 'filed': f['filingDate'], 'period': f.get('reportDate', ''),
                             'accession': f['accessionNumber'], 'url': url, 'terms': ';'.join(hits), 'sentence': s})
