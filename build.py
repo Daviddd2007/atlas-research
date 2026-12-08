@@ -1,7 +1,7 @@
 """Build firm-event samples from prices (runs in GitHub Actions; prices are never committed).
 
     python build.py train          firm rows for training events, plus calendar-placebo rows
-    python build.py hub-holdout    only the hubs' own abnormal returns on holdout events (needed for predictions)
+    python build.py holdout-inputs hubs' own day-0 abnormal returns and firms' pre-event gamma for holdout events
     python build.py holdout        firm rows for holdout events; refuses to run until prereg/holdout_predictions.csv exists
     python build.py seen           firm rows for the two events already analysed in QL-WP-2026-03
     python build.py revenue        Taiwan monthly revenue panel (log year-on-year growth) from MOPS
@@ -51,18 +51,32 @@ def run(split, placebo=False):
         pd.concat(prow, ignore_index=True).to_csv(os.path.join(OUT, f'placebo_{split}.csv'), index=False)
     print(split, len(out), 'firm-events')
 
-def hub_holdout():
+def holdout_inputs():
+    """What the holdout predictions need and nothing more: each hub's own abnormal return S on day 0, and each firm's
+    co-movement gamma estimated on days -250 to -30. No firm's event-window return is computed here."""
     uni, rets, idx, cals, src = load()
     events = pd.read_csv(os.path.join(ROOT, 'events', 'events.csv'))
+    links = pd.read_csv(os.path.join(ROOT, 'links', 'coded_links.csv'))
     rows = []
     for _, ev in events[events['split'] == 'holdout'].iterrows():
         hs, hm = HUB[ev['hub']]
         news = pd.Timestamp(ev['news_utc']).to_pydatetime()
-        cal = cals[hm]; i0 = engine.day0(cal, hm, news)
-        r = engine.firm_event(rets[hs], idx['^GSPC'], cal, i0)
-        if r: rows.append({'event': ev['event'], 'hub': ev['hub'], 'day0': r['day0'], 'S': r['ar0'], 'S01': r['car0_1']})
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, 'hub_shocks_holdout.csv'), index=False)
-    print('hub shocks', len(rows))
+        hub_cal = cals[hm]; h0 = engine.day0(hub_cal, hm, news)
+        hub = engine.firm_event(rets[hs], idx['^GSPC'], hub_cal, h0)
+        if hub is None: print('no hub return', ev['event']); continue
+        u_hub = engine.hub_residuals(rets[hs], idx['^GSPC'], hub_cal, h0)
+        for _, l in links_for(ev, links).iterrows():
+            s = l['symbol']
+            if s not in rets: continue
+            u = uni.loc[uni['symbol'] == s].iloc[0]; mkt = u['market']; cal = cals[mkt]
+            i0 = engine.day0(cal, mkt, news)
+            if i0 is None: continue
+            g = engine.co_movement(rets[s], idx[u['index']], u_hub, cal, i0, mkt)
+            rows.append({'event': ev['event'], 'hub': ev['hub'], 'symbol': s, 'market': mkt, 'role': l['role'], 'w': l['w'],
+                         'gamma': g, 'S': hub['ar0'], 'hub_day0': hub['day0']})
+        print(ev['event'], 'S=%.4f' % hub['ar0'])
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, 'holdout_inputs.csv'), index=False)
+    print('holdout inputs', len(rows))
 
 def revenue():
     m = pd.read_csv(os.path.join(ROOT, 'data', 'revenue', 'mops_sii.csv'), dtype={'code': str})
@@ -84,7 +98,7 @@ if __name__ == '__main__':
     phase = sys.argv[1]
     if phase == 'train': run('train', placebo=True)
     elif phase == 'seen': run('seen')
-    elif phase == 'hub-holdout': hub_holdout()
+    elif phase == 'holdout-inputs': holdout_inputs()
     elif phase == 'holdout':
         if not os.path.exists(os.path.join(ROOT, 'prereg', 'holdout_predictions.csv')):
             sys.exit('Holdout returns are computed only after prereg/holdout_predictions.csv is committed.')

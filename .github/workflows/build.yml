@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: 'train, hub-holdout, holdout, seen or revenue'
+        description: 'train, holdout-inputs, holdout, seen or revenue'
         required: true
 permissions:
   contents: write
