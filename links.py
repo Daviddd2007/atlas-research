@@ -74,7 +74,7 @@ def main():
     firms = [(s, cik_of[s]) for s in uni.loc[uni['market'] == 'US', 'symbol'] if s in cik_of]
     print('SEC filers', len(firms), 'missing', sorted(set(uni.loc[uni['market'] == 'US', 'symbol']) - {f[0] for f in firms}))
     os.makedirs(os.path.join(ROOT, 'links'), exist_ok=True)
-    out = []
+    out, filings = [], []
     for sym, cik in firms:
         j = get(f'https://data.sec.gov/submissions/CIK{cik:010d}.json').json()
         frames = [pd.DataFrame(j['filings']['recent'])]
@@ -84,6 +84,7 @@ def main():
         fl = pd.concat(frames, ignore_index=True)
         fl = fl[fl['form'].isin(['10-K', '20-F', '40-F', '10-K/A', '20-F/A']) & (fl['filingDate'] >= SINCE)]
         for _, f in fl.iterrows():
+            filings.append({'symbol': sym, 'cik': cik, 'form': f['form'], 'filed': f['filingDate'], 'accession': f['accessionNumber']})
             url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{f['accessionNumber'].replace('-', '')}/{f['primaryDocument']}"
             r = get(url); time.sleep(0.25)
             if not r: continue
@@ -98,7 +99,8 @@ def main():
                 n += 1
             print(sym, f['form'], f['filingDate'], n)
     pd.DataFrame(out).drop_duplicates(['accession', 'sentence']).to_csv(os.path.join(ROOT, 'links', 'snippets.csv'), index=False, quoting=csv.QUOTE_MINIMAL)
-    print('sentences', len(out))
+    pd.DataFrame(filings).to_csv(os.path.join(ROOT, 'links', 'filings.csv'), index=False)
+    print('sentences', len(out), 'filings', len(filings))
 
 if __name__ == '__main__':
     main()
