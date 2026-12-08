@@ -1,6 +1,6 @@
 # Prospective record (Section 7 of `../design.md`; Section 3 of `../design_v2.md`)
 
-Each set of predictions is committed before the NVIDIA and TSMC results it covers and scored after them. The workflow `.github/workflows/prospective.yml` runs every weekday after the U.S. close: it looks for new results on EDGAR, scores each release once ten sessions of prices are in, and makes the next set after every release.
+Each set of predictions is committed before the NVIDIA and TSMC results it covers and scored after them. The record is also shown at https://atlas.quanlab.ca/record, which reads these files. The workflow `.github/workflows/prospective.yml` runs every weekday after the U.S. close: it looks for new results on EDGAR, scores each release once ten sessions of prices are in, and makes the next set after every release.
 
 Files in a set dated `<date>` (the last complete session used):
 
