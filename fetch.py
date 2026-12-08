@@ -134,17 +134,26 @@ def mops():
     for y, m in months():
         if (y, m) >= (TODAY.year, TODAY.month): break
         path = os.path.join(base, 'raw', f'sii_{y}{m:02d}.html')
+        if os.path.exists(path) and '公司代號' not in open(path, encoding='utf-8', errors='replace').read():
+            os.remove(path)                      # an earlier run stored a page that is not the revenue table
         if not os.path.exists(path):
             html = None
             for host in ('https://mopsov.twse.com.tw', 'https://mops.twse.com.tw'):
                 r = get(f'{host}/nas/t21/sii/t21sc03_{y - 1911}_{m}_0.html', pause=3)
-                if r and len(r.content) > 5000:
-                    html = r.content.decode('cp950', errors='replace'); break
+                if not r: continue
+                for enc in ('utf-8', 'cp950', 'big5hkscs'):
+                    try: text = r.content.decode(enc)
+                    except UnicodeDecodeError: continue
+                    if '公司代號' in text: html = text; break
+                if html: break
+                t = r.content[:4000].decode('utf-8', errors='replace')
+                print('  not a revenue table', host, y, m, len(r.content), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))[:160])
             time.sleep(1.5)
             if not html:
                 print('mops missing', y, m); continue
             open(path, 'w', encoding='utf-8').write(html)
         html = open(path, encoding='utf-8').read()
+        n0 = len(out)
         for t in pd.read_html(io.StringIO(html)):
             cols = [' '.join(str(x) for x in c) if isinstance(c, tuple) else str(c) for c in t.columns]
             t.columns = cols
@@ -158,7 +167,7 @@ def mops():
                 try: v = float(str(r[cur]).replace(',', ''))
                 except ValueError: continue
                 out.append((f'{y}-{m:02d}', cd, str(r[name]).strip() if name else '', v))
-        print('mops', y, m)
+        print('mops', y, m, len(out) - n0, 'companies')
     pd.DataFrame(out, columns=['ym', 'code', 'name', 'revenue_k']).drop_duplicates(['ym', 'code']).to_csv(os.path.join(base, 'mops_sii.csv'), index=False)
 
 # ---------- Event dates from EDGAR ----------
