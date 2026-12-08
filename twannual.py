@@ -15,7 +15,7 @@ DATA = os.path.join(ROOT, 'data', 'tw_annual')
 TEXT = os.path.join(ROOT, 'data', 'tw_annual_text')
 DOC = 'https://doc.twse.com.tw/server-java/t57sb01'
 UA = {'User-Agent': 'Mozilla/5.0 (Quantica Labs research; +https://atlas.quanlab.ca)', 'Referer': 'https://doc.twse.com.tw/'}
-KEYS = ['主要進銷貨客戶名單', '進銷貨客戶名單', '主要銷貨客戶', '主要進貨廠商', '主要進貨供應商', '銷貨客戶名單', '進貨廠商名單', '進貨供應商名單']
+KEYS = ['進銷貨客戶名單', '主要銷貨客戶', '主要進貨廠商', '主要進貨供應商', '百分之十以上之客戶', '百分之十以上之供應商', '占進貨總額百分之十', '占銷貨總額百分之十', '銷貨客戶名單', '進貨廠商名單', '進貨供應商名單']
 
 
 def codes():
@@ -90,24 +90,33 @@ def download(code, name):
 
 
 def extract(path):
-    """Pages that carry the major customer/supplier lists: their text and the tables pdfplumber finds on them."""
+    """Pages that carry the major customer/supplier lists: their text and the tables pdfplumber finds on them.
+    pypdf finds the pages quickly; pdfplumber reads only those. Table-of-contents pages are skipped."""
     import pdfplumber
+    from pypdf import PdfReader
+    reader = PdfReader(path)
+    hits = []
+    for i, page in enumerate(reader.pages):
+        try:
+            flat = re.sub(r'\s+', '', page.extract_text() or '')
+        except Exception:
+            continue
+        if any(k in flat for k in KEYS) and '目錄' not in flat[:200] and not re.search(r'[.．…]{6,}', flat):
+            hits.append(i)
+    if not hits:                                      # some reports only extract cleanly with pdfminer
+        with pdfplumber.open(path) as pdf:
+            for i, page in enumerate(pdf.pages):
+                flat = re.sub(r'\s+', '', page.extract_text() or '')
+                if any(k in flat for k in KEYS) and '目錄' not in flat[:200] and not re.search(r'[.．…]{6,}', flat):
+                    hits.append(i)
+    want = sorted({j for i in hits[:4] for j in (i, i + 1)})
     out = []
     with pdfplumber.open(path) as pdf:
-        for i, page in enumerate(pdf.pages):
-            text = page.extract_text() or ''
-            flat = re.sub(r'\s+', '', text)
-            if not any(k in flat for k in KEYS):
+        for j in want:
+            if j >= len(pdf.pages):
                 continue
-            # the list usually runs over the next page or two
-            for j in range(i, min(i + 3, len(pdf.pages))):
-                p = pdf.pages[j]
-                t = p.extract_text() or ''
-                if j > i and not re.search(r'%|比率|名稱', t):
-                    break
-                out.append({'page': j + 1, 'text': t, 'tables': p.extract_tables()})
-            if len(out) >= 6:
-                break
+            p = pdf.pages[j]
+            out.append({'page': j + 1, 'hit': j in hits, 'text': p.extract_text() or '', 'tables': p.extract_tables()})
     return out
 
 
