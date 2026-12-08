@@ -83,7 +83,7 @@ def score(ev, asof, data):
     for m in MODELS:
         row[f'mse_{m}'] = float(((y - demeaned(x, f'pred_{m}')) ** 2).mean())
     for m in ('M1', 'M3'):
-        row[f'spearman_{m}'] = float(pd.Series(demeaned(x, f'pred_{m}')).corr(y, method='spearman'))
+        row[f'spearman_{m}'] = float(demeaned(x, f'pred_{m}').rank().corr(y.rank()))   # Spearman as Pearson on ranks
     return row, d
 
 

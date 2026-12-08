@@ -100,7 +100,7 @@ A companion paper, QL-WP-2026-03, asked whether supply-chain links disclosed in 
 
 The sample has 72 shocks to two hubs, NVIDIA and TSMC, from 2019 to 2026: every quarterly results release, three export-control disclosures, the DeepSeek shock and two Taiwan earthquakes. Links are rebuilt for each event from the annual reports filed in the year before it. In the 53 training events, NVIDIA's disclosed suppliers move 0.16 points beyond their normal co-movement with NVIDIA for each point of NVIDIA's abnormal return. U.S.-listed suppliers respond on the day and Asian-listed ones within three sessions. Suppliers of suppliers barely respond: the second-tier coefficient is 0.09 of the first. TSMC's equipment suppliers respond with a coefficient of 0.22.
 
-The pre-registered test failed. On 16 results releases and one earthquake in 2025 and 2026, the network model's mean squared error was 0.65\% higher than that of a benchmark that uses co-movement alone (permutation p = \pperm). The failure comes from the NVIDIA events. There, NVIDIA's own moves were smaller than in training, and the training estimate for NVIDIA's customers rested on a single firm. For TSMC events the model did slightly better than the benchmark, and the supplier coefficient held up out of sample (0.28). Monthly revenue of Taiwan-listed suppliers shows no detectable response. Predictions for the next NVIDIA and TSMC results are committed in advance and will be scored as the results arrive.
+The pre-registered test failed. On 16 results releases and one earthquake in 2025 and 2026, the network model's mean squared error was 0.65\% higher than that of a benchmark that uses co-movement alone (permutation p = \pperm). The failure comes from the NVIDIA events. There, NVIDIA's own moves were smaller than in training, and the training estimate for NVIDIA's customers rested on a single firm. For TSMC events the model did slightly better than the benchmark, and the supplier coefficient held up out of sample (0.28). Monthly revenue of Taiwan-listed suppliers shows no detectable response. Predictions for the next NVIDIA and TSMC results, including those of a revised model fixed in a second pre-registration, are committed in advance and scored automatically as the results arrive.
 
 \vspace{6pt}\noindent{\color{qblue}\textsc{Keywords:}} production networks; supply chains; event study; pre-registration; out-of-sample test; semiconductors\\
 {\color{qblue}\textsc{JEL codes:}} G14, L14, L63, C52
@@ -298,12 +298,16 @@ Hub & Term & Training (53 events) & Holdout refit (17 events)\\\midrule
 \par\vspace{3pt}\raggedright\footnotesize Holdout refit: the same model fitted to holdout returns, for description only. Standard errors clustered by event in parentheses.
 \end{table}
 
-\textbf{What this suggests for the next model.} Three changes follow, and they will be fixed in writing before the prospective record is scored: pool or shrink any role with fewer than about five distinct firms towards the role's prior or towards zero; let coefficients vary with the size of the hub shock or estimate them on a rolling window, since the NVIDIA network of 2025--26 behaved differently from that of 2019--24; and extend Asian links beyond the U.S. filings, since the Atlas ledger now records Asian suppliers' own disclosures.
+\textbf{What this suggests for the next model.} Two changes follow directly: drop or shrink any role with only a handful of distinct firms, and estimate coefficients on a rolling window, since the NVIDIA network of 2025--26 behaved differently from that of 2019--24. A third, extending Asian links beyond the U.S. filings, proceeds as the Atlas ledger records more Asian suppliers' own disclosures. The first two were fixed in writing as a revised model before any prospective event (Section~\ref{sec:prospective}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 8
 \section{The prospective record}\label{sec:prospective}
 
-The design commits the study to a forward record. On 8 December 2026 I committed, for each of 138 firm-hub pairs, the predicted CAR[0,+1] for a 1\% hub abnormal return under B1, M1 and M2, with coefficients refitted on all 70 training and holdout events, links as they stood on 7 December 2026, and co-movement estimated over the 221 sessions to that date (\texttt{prereg/prospective/}). They cover TSMC's results for the fourth quarter of 2026, expected in January 2027, and NVIDIA's results for its fiscal 2027 fourth quarter, expected in late February 2027. After each release the realised responses will be scored exactly as the holdout was, and the scores added to the record whatever they show. Each new set of predictions will be committed before the release it covers.
+The design commits the study to a forward record. On 8 December 2026 I committed, for each of 138 firm-hub pairs, the predicted CAR[0,+1] for a 1\% hub abnormal return under B1, M1 and M2, with coefficients refitted on all 70 training and holdout events, links as they stood on 7 December 2026, and co-movement estimated over the 221 sessions to that date (\texttt{prereg/prospective/}). They cover TSMC's results for the fourth quarter of 2026, expected in January 2027, and NVIDIA's results for its fiscal 2027 fourth quarter, expected in late February 2027. After each release the realised responses are scored exactly as the holdout was, and the scores are added to the record whatever they show.
+
+\textbf{A revised model, registered in advance.} The analysis of Section~\ref{sec:why} led to one revised model, M3, fixed in a second pre-registration (\texttt{prereg/design\_v2.md}) before the first prospective event and before it was run on any past event. M3 is M1 estimated on each hub's 12 most recent events; any role with fewer than five distinct firms in that window gets a coefficient of zero, and the remaining role coefficients are shrunk towards zero by the factor $\max(0, 1 - 1/t^2)$, where $t$ is the coefficient's t-statistic. Its benchmark, B1r, is B1 on the same window. M3's predictions are part of the first prospective set, and M3 will be judged against B1r after eight prospective events, about a year. Replayed on the 2025--26 holdout, with each event predicted only from the events before it, M3's error was 0.07\% above B1r's and it beat B1r in 5 of 17 events. On NVIDIA events alone it was 0.10\% below. Because M3 was designed after the holdout was seen, the replay describes the revision rather than testing it: it removes the large NVIDIA loss but does not yet add predictive power over co-movement.
+
+\textbf{Automation.} A GitHub Actions workflow runs every weekday after the U.S. close. It checks EDGAR for new NVIDIA and TSMC results, scores each release once ten sessions of prices are available, against the latest set committed before the release, and then commits a new set. Every set, score and cumulative total is a commit in the public repository, so the record cannot be assembled after the fact.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 9
 \section{Limitations}\label{sec:limits}
@@ -353,7 +357,9 @@ Commit & Time & What it fixed\\\midrule
 \texttt{081a9e7} & 14:37 & Holdout coefficients and predictions\\
 \texttt{9b4a332} (bot) & 14:41 & Holdout abnormal returns\\
 \texttt{a501a08} & 14:46 & Holdout scored\\
-\texttt{e33936f} & 14:53 & First prospective predictions\\
+\texttt{e33936f} & 14:53 & First prospective predictions (B1, M1, M2)\\
+\texttt{be7741f} & 15:11 & Pre-registration v2: revised model M3 and benchmark B1r\\
+\texttt{0f5c33e} & 15:12 & M3 and B1r prospective predictions, then the replay on the holdout\\
 \bottomrule\end{tabular}
 \end{table}
 
