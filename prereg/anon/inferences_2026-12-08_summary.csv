@@ -1,0 +1,9 @@
+slot,top3,slot_usd_m,named_candidates,max_posterior
+hanmi-cust-a,"skhynix 0.15, micron 0.15, samsung 0.15",178,6,0.152
+hanmi-cust-b,"skhynix 0.15, micron 0.15, samsung 0.15",60,6,0.152
+nv-a,"foxconn 0.14, amazon 0.14, microsoft 0.14",47506,12,0.143
+nv-b,"dell 0.10, alphabet 0.10, wistron 0.10",30231,12,0.1
+nv-next25,"supermicro 0.12, meta 0.10, microsoft 0.10",14355,12,0.122
+nv-third25,"supermicro 0.12, meta 0.10, microsoft 0.10",14355,12,0.122
+nv-top25,"microsoft 0.10, amazon 0.10, alphabet 0.10",15660,12,0.101
+skhynix-cust-a,"nvidia 0.25, wistron 0.08, meta 0.08",16371,17,0.252
