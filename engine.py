@@ -186,7 +186,7 @@ def jonckheere_share(groups):
 
 
 # ---------- propagation model ----------
-ROLES = ['UP1', 'UP2', 'DOWN1', 'COMP']
+ROLES = ['UP1', 'UP2', 'DOWN1', 'DOWN2', 'COMP', 'WEAK']
 
 def design(df, model):
     """Columns for B1, M1 or M2. Every network term is interacted with the hub shock S, so the model is a response per 1 unit of S."""
@@ -203,11 +203,12 @@ def design(df, model):
     return pd.DataFrame(cols, index=df.index)
 
 def fit(df, model, y='car0_1'):
-    """OLS with event fixed effects (by within-event demeaning) and standard errors clustered by event."""
+    """OLS with event x listing-market fixed effects (by within-cell demeaning) and standard errors clustered by event."""
     d = df.dropna(subset=[y]).copy()
+    fe = d['event'] + '|' + d['market']
     X = design(d, model)
-    Xd = X - X.groupby(d['event']).transform('mean')
-    yd = d[y] - d.groupby('event')[y].transform('mean')
+    Xd = X - X.groupby(fe).transform('mean')
+    yd = d[y] - d.groupby(fe)[y].transform('mean')
     keep = Xd.columns[(Xd.abs().sum() > 0)]
     Xd = Xd[keep]
     A = Xd.values; b, *_ = np.linalg.lstsq(A, yd.values, rcond=None)
@@ -217,7 +218,7 @@ def fit(df, model, y='car0_1'):
     for _, ix in d.groupby('event').indices.items():
         g = A[ix].T @ e[ix]; meat += np.outer(g, g)
     G, n, k = d['event'].nunique(), len(d), A.shape[1]
-    V = bread @ meat @ bread * (G / (G - 1)) * ((n - 1) / (n - k - d['event'].nunique()))
+    V = bread @ meat @ bread * (G / (G - 1)) * ((n - 1) / max(n - k - fe.nunique(), 1))
     se = np.sqrt(np.clip(np.diag(V), 0, None))
     return pd.DataFrame({'coef': b, 'se': se, 't': b / se}, index=keep), {'n': n, 'events': G}
 
@@ -229,6 +230,7 @@ def predict(df, model, coefs):
 def demeaned_mse(df, pred, y='car0_1'):
     """Holdout score: within-event deviations of prediction and outcome, so the unknown event mean drops out."""
     d = df.assign(pred=pred).dropna(subset=[y])
-    yd = d[y] - d.groupby('event')[y].transform('mean')
-    pd_ = d['pred'] - d.groupby('event')['pred'].transform('mean')
+    fe = d['event'] + '|' + d['market']
+    yd = d[y] - d.groupby(fe)[y].transform('mean')
+    pd_ = d['pred'] - d.groupby(fe)['pred'].transform('mean')
     return float(((yd - pd_) ** 2).mean())

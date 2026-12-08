@@ -60,3 +60,9 @@ After the holdout test, each firm's predicted response per 1% hub move is commit
 ## 8. Data
 
 Taiwan listings: official TWSE closes, ex-rights reference prices and TAIEX. Other listings: Yahoo Finance daily bars, as in QL-WP-2026-03. Monthly revenue: MOPS. Filings: SEC EDGAR, EDINET, DART. Prices and revenue are fetched by the workflow and not committed.
+
+## Amendment 1.1 (written after the links were coded and before any abnormal return was computed)
+
+1. **Roles.** Two roles used in QL-WP-2026-03 are added: WEAK (patent licensor or undescribed relationship, as D1_WEAK there) and, for TSMC events, DOWN2 (firms that name a DOWN1 firm as a supplier, and NVIDIA's named assembly and contract-manufacturing partners when NVIDIA is DOWN1; as D2 in E1 there). UP2 for TSMC events is a firm that names an UP1 firm as a customer. When a firm qualifies for several roles, a direct relation with the hub (UP1, DOWN1, then COMP or WEAK) takes precedence over a second-tier one (UP2, DOWN2), as in QL-WP-2026-03. AMD and Intel are excluded from the three export-control events, where they were co-targets.
+2. **Fixed effects.** Event fixed effects become event × listing-market fixed effects (U.S., Taiwan, Korea, Japan) in B0, B1, M1 and M2, and the holdout score demeans within event × market. Sections 8 and 9 of QL-WP-2026-03 found that Asian and U.S. listings often diverge on event days for reasons unrelated to the network; these effects absorb that.
+3. **Link coding check.** The coded links reproduce 151 of the 154 group assignments of QL-WP-2026-03's E1 to E3 (`links/check_against_qlwp202603.csv`); the three differences follow from applying its rules consistently.
