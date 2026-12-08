@@ -68,7 +68,8 @@ def yahoo():
 # ---------- TWSE (official) ----------
 TWSE = 'https://www.twse.com.tw/rwd/zh'
 def roc(s):
-    y, m, d = (int(x) for x in s.strip().split('/'))
+    """ROC calendar date, written either 113/01/02 (daily quotes) or 113年01月02日 (ex-rights table)."""
+    y, m, d = (int(x) for x in re.findall(r'\d+', str(s))[:3])
     return dt.date(y + 1911, m, d).isoformat()
 num = lambda s: None if s in ('', '--', '---', 'X0.00') or s is None else float(str(s).replace(',', '').replace('X', ''))
 
@@ -103,6 +104,7 @@ def twse():
             d = dict(zip(f, r))
             try: exr[(d['股票代號'].strip(), roc(d['資料日期']))] = num(d['除權息參考價'])
             except Exception: pass
+    print('twse ex-rights rows', len(exr))
     rows_idx = []
     for y, m in months():
         p = os.path.join(base, 'raw', f'TAIEX_{y}{m:02d}.json')
