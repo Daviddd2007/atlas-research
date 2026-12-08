@@ -2,6 +2,8 @@
 
 Rules: `design.md` (committed before the first inference). Candidates: `candidates.csv`. Code: `anon.py`; inputs `anon/ledger_extract.csv` (Atlas ledger facts by id), `results/anon_financials.csv` and `results/fx_daily.csv` (`anon_data.py`).
 
+Index files: `sets.csv` lists every inference set; `slots.csv` labels each slot; `verifications.csv` records an identity once the company itself or another disclosure names it (date and source). A slot is scored by the probability its set gave the revealed identity. These three files describe the record; they never change an inference already committed. The record is shown at https://atlas.quanlab.ca/record.
+
 ## Set 2026-12-08 (version 1 rules)
 
 | Slot | Purchase (US$ m) | Named candidates | Highest posteriors |

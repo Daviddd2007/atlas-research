@@ -1,0 +1,9 @@
+slot,supplier,label_zh,label_en
+skhynix-cust-a,skhynix,SK 海力士 · 客户 A · 2025 财年,SK hynix · customer A · FY2025
+hanmi-cust-a,hanmi-semiconductor,韩美半导体 · 客户 A · 2025 财年,Hanmi Semiconductor · customer A · FY2025
+hanmi-cust-b,hanmi-semiconductor,韩美半导体 · 客户 B · 2025 财年,Hanmi Semiconductor · customer B · FY2025
+nv-a,nvidia,英伟达 · 直接客户 A · 2026 财年,NVIDIA · direct customer A · FY2026
+nv-b,nvidia,英伟达 · 直接客户 B · 2026 财年,NVIDIA · direct customer B · FY2026
+nv-top25,nvidia,英伟达 · 占 12% 的直接客户 · 2025 财年,NVIDIA · 12% direct customer · FY2025
+nv-next25,nvidia,英伟达 · 占 11% 的直接客户（其一）· 2025 财年,NVIDIA · 11% direct customer (first) · FY2025
+nv-third25,nvidia,英伟达 · 占 11% 的直接客户（其二）· 2025 财年,NVIDIA · 11% direct customer (second) · FY2025
