@@ -1,0 +1,92 @@
+"""Build firm-event samples from prices (runs in GitHub Actions; prices are never committed).
+
+    python build.py train          firm rows for training events, plus calendar-placebo rows
+    python build.py hub-holdout    only the hubs' own abnormal returns on holdout events (needed for predictions)
+    python build.py holdout        firm rows for holdout events; refuses to run until prereg/holdout_predictions.csv exists
+    python build.py seen           firm rows for the two events already analysed in QL-WP-2026-03
+    python build.py revenue        Taiwan monthly revenue panel (log year-on-year growth) from MOPS
+
+Outputs go to results/ and are committed: abnormal returns and derived growth rates, not prices.
+"""
+import os, sys
+import numpy as np
+import pandas as pd
+import engine
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, 'results'); os.makedirs(OUT, exist_ok=True)
+HUB = {'NVDA': ('NVDA', 'US'), 'TSM': ('TSM', 'US')}
+
+def load():
+    uni, _ = engine.load_universe(ROOT)
+    rets, idx, src = engine.load_returns(ROOT, uni)
+    return uni, rets, idx, engine.calendars(idx), src
+
+def links_for(ev, links):
+    l = links[links['event'] == ev['event']]
+    return l[l['role'] != 'EXCL']
+
+def run(split, placebo=False):
+    uni, rets, idx, cals, src = load()
+    events = pd.read_csv(os.path.join(ROOT, 'events', 'events.csv'))
+    links = pd.read_csv(os.path.join(ROOT, 'links', 'coded_links.csv'))
+    rows, prow = [], []
+    for _, ev in events[events['split'] == split].iterrows():
+        l = links_for(ev, links)
+        if l.empty: print('no links', ev['event']); continue
+        hs, hm = HUB[ev['hub']]
+        d = engine.build_event(ev, l, uni, rets, idx, cals, hs, hm)
+        if d is None or d.empty: print('skipped', ev['event']); continue
+        d['hub'] = ev['hub']; d['kind'] = ev['kind']; rows.append(d)
+        print(ev['event'], len(d), 'S=%.4f' % d['S'].iloc[0])
+        if placebo:
+            for k in engine.PLACEBO:
+                p = engine.build_event(ev, l, uni, rets, idx, cals, hs, hm, offset=k, gamma=False)
+                if p is not None and not p.empty:
+                    prow.append(p.assign(offset=k, hub=ev['hub'])[['event', 'offset', 'hub', 'symbol', 'role', 'w', 'car0_1', 'S']])
+    out = pd.concat(rows, ignore_index=True)
+    out['price_source'] = out['symbol'].map(src)
+    out.to_csv(os.path.join(OUT, f'firm_events_{split}.csv'), index=False)
+    if prow:
+        pd.concat(prow, ignore_index=True).to_csv(os.path.join(OUT, f'placebo_{split}.csv'), index=False)
+    print(split, len(out), 'firm-events')
+
+def hub_holdout():
+    uni, rets, idx, cals, src = load()
+    events = pd.read_csv(os.path.join(ROOT, 'events', 'events.csv'))
+    rows = []
+    for _, ev in events[events['split'] == 'holdout'].iterrows():
+        hs, hm = HUB[ev['hub']]
+        news = pd.Timestamp(ev['news_utc']).to_pydatetime()
+        cal = cals[hm]; i0 = engine.day0(cal, hm, news)
+        r = engine.firm_event(rets[hs], idx['^GSPC'], cal, i0)
+        if r: rows.append({'event': ev['event'], 'hub': ev['hub'], 'day0': r['day0'], 'S': r['ar0'], 'S01': r['car0_1']})
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, 'hub_shocks_holdout.csv'), index=False)
+    print('hub shocks', len(rows))
+
+def revenue():
+    m = pd.read_csv(os.path.join(ROOT, 'data', 'revenue', 'mops_sii.csv'), dtype={'code': str})
+    uni = pd.read_csv(os.path.join(ROOT, 'universe.csv'))
+    codes = {s.split('.')[0]: s for s in uni.loc[uni['market'] == 'TW', 'symbol']}
+    m = m[m['code'].isin(codes)].copy()
+    m['symbol'] = m['code'].map(codes)
+    m['date'] = pd.to_datetime(m['ym'] + '-01')
+    m = m.sort_values(['symbol', 'date'])
+    m['log_rev'] = np.log(m['revenue_k'].where(m['revenue_k'] > 0))
+    prev = m.assign(date=m['date'] + pd.DateOffset(years=1))[['symbol', 'date', 'log_rev']].rename(columns={'log_rev': 'log_rev_ly'})
+    m = m.merge(prev, on=['symbol', 'date'], how='left')
+    m['yoy_log'] = m['log_rev'] - m['log_rev_ly']
+    m['public_from'] = (m['date'] + pd.DateOffset(months=1) + pd.DateOffset(days=10)).dt.date   # deadline is the 10th of the next month
+    m[['symbol', 'ym', 'yoy_log', 'public_from']].dropna().to_csv(os.path.join(OUT, 'tw_revenue_growth.csv'), index=False)
+    print('revenue rows', len(m))
+
+if __name__ == '__main__':
+    phase = sys.argv[1]
+    if phase == 'train': run('train', placebo=True)
+    elif phase == 'seen': run('seen')
+    elif phase == 'hub-holdout': hub_holdout()
+    elif phase == 'holdout':
+        if not os.path.exists(os.path.join(ROOT, 'prereg', 'holdout_predictions.csv')):
+            sys.exit('Holdout returns are computed only after prereg/holdout_predictions.csv is committed.')
+        run('holdout', placebo=True)
+    elif phase == 'revenue': revenue()
