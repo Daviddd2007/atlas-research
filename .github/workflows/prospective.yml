@@ -2,6 +2,7 @@ name: Prospective record
 on:
   schedule:
     - cron: '41 22 * * 1-5'      # weekdays after the U.S. close
+    - cron: '17 23 * * 1-5'      # second chance; every step is idempotent
   workflow_dispatch:
     inputs:
       mode:
@@ -36,6 +37,7 @@ jobs:
           cp data/events/*.csv events/ 2>/dev/null || true
           python fetch.py yahoo || echo "::warning::yahoo failed"
           python fetch.py twse || echo "::warning::twse failed"
+          python fetch.py mops || echo "::warning::mops failed"
       - name: Refresh links from new annual reports (Mondays)
         if: github.event.inputs.mode != 'selftest'
         env:
@@ -46,6 +48,15 @@ jobs:
           fi
       - name: Score releases and make the next set
         run: python prospective_run.py ${{ github.event.inputs.mode == 'selftest' && 'selftest' || '' }}
+      - name: Monthly revenue nowcast (predict on the last weekday, score after the 15th)
+        run: |
+          python nowcast.py panel
+          if [ "${{ github.event.inputs.mode }}" = "selftest" ]; then
+            python nowcast.py predict --force --dry
+          else
+            python nowcast.py predict && python nowcast.py score
+          fi
+          git checkout -- results/nowcast_panel.csv 2>/dev/null || true
       - name: Commit
         if: github.event.inputs.mode != 'selftest'
         run: |

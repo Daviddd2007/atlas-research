@@ -144,13 +144,13 @@ def panel_cmd():
     print('panel', len(p), 'rows', p['month'].min(), 'to', p['month'].max())
 
 
-def predict_cmd(force=False):
+def predict_cmd(force=False, dry=False):
     today = NOW.tz_localize(None).normalize()
     m = today.to_period('M')
     if not force and today != last_weekday(m):
         print('not the last weekday of the month'); return
     path = os.path.join(NDIR, f'predictions_{m}.csv')
-    if os.path.exists(path):
+    if os.path.exists(path) and not dry:
         print('already committed', m); return
     hist = pd.read_csv(os.path.join(RES, 'nowcast_panel.csv'))
     hist = hist[pd.PeriodIndex(hist['month'], freq='M') < m]
@@ -164,6 +164,8 @@ def predict_cmd(force=False):
     pr['created_utc'] = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
     for k, v in c.items():
         if k != 'month': pr[f'coef_{k}'] = v
+    if dry:
+        print(pr[['symbol', 'y_lag', 'r', 'h', 'g', 'pred_N0', 'pred_A1', 'pred_L2']].round(3).to_string(index=False)); print(c); return
     os.makedirs(NDIR, exist_ok=True)
     pr.to_csv(path, index=False)
     print('predictions for', m, len(pr), 'firms', c)
@@ -198,4 +200,4 @@ def score_cmd():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
-    {'panel': panel_cmd, 'predict': lambda: predict_cmd('--force' in sys.argv), 'score': score_cmd}[cmd]()
+    {'panel': panel_cmd, 'predict': lambda: predict_cmd('--force' in sys.argv, '--dry' in sys.argv), 'score': score_cmd}[cmd]()
