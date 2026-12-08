@@ -91,6 +91,20 @@ def build_panel(months, pred_dates):
     return pd.DataFrame(rows)
 
 
+def augment(panel):
+    """Adds y_lag2, y_lag3 (from the panel's own y) and g, the change in TSMC's revenue growth, for linked firms."""
+    p = panel.copy()
+    p['_m'] = pd.PeriodIndex(p['month'], freq='M')
+    ys = p.set_index(['symbol', '_m'])['y']
+    p['y_lag2'] = [ys.get((s, m - 2), np.nan) for s, m in zip(p['symbol'], p['_m'])]
+    p['y_lag3'] = [ys.get((s, m - 3), np.nan) for s, m in zip(p['symbol'], p['_m'])]
+    tsmc = ys.xs('2330.TW', level='symbol') if '2330.TW' in ys.index.get_level_values(0) else pd.Series(dtype=float)
+    dg = {m: tsmc.get(m - 1, np.nan) - tsmc.get(m - 2, np.nan) for m in p['_m'].unique()}
+    linked = (p['linked_hubs'].fillna('').astype(str).str.len() > 0) & (p['symbol'] != '2330.TW')
+    p['g'] = np.where(linked, p['_m'].map(dg), 0.0)
+    return p.drop(columns=['_m'])
+
+
 def fit(panel, month):
     """Rolling 36-month pooled OLS without intercept of y - y_lag on r (P1) and on r, h (L1)."""
     m = pd.Period(month, 'M')
@@ -99,8 +113,14 @@ def fit(panel, month):
     d = (t['y'] - t['y_lag']).values
     bp = float(np.linalg.lstsq(t[['r']].values, d, rcond=None)[0][0])
     bl = np.linalg.lstsq(t[['r', 'h']].values, d, rcond=None)[0]
-    return {'month': month, 'b_P': bp, 'b_P_L1': float(bl[0]), 'b_L': float(bl[1]), 'n': len(t),
-            'from': str(m - WINDOW), 'to': str(m - 1)}
+    out = {'month': month, 'b_P': bp, 'b_P_L1': float(bl[0]), 'b_L': float(bl[1]), 'n': len(t), 'from': str(m - WINDOW), 'to': str(m - 1)}
+    if 'y_lag3' in p:                                      # amendment 1.1: A1 and L2
+        a = p[(p['_m'] >= m - WINDOW) & (p['_m'] <= m - 1)].dropna(subset=['y', 'y_lag', 'y_lag2', 'y_lag3', 'g'])
+        X = np.column_stack([a['y_lag'] - a['y_lag2'], a['y_lag2'] - a['y_lag3']]); da = (a['y'] - a['y_lag']).values
+        ph = np.linalg.lstsq(X, da, rcond=None)[0]
+        ph2 = np.linalg.lstsq(np.column_stack([X, a['g']]), da, rcond=None)[0]
+        out.update({'phi1': float(ph[0]), 'phi2': float(ph[1]), 'phi1_L2': float(ph2[0]), 'phi2_L2': float(ph2[1]), 'c_L2': float(ph2[2]), 'n_A1': len(a)})
+    return out
 
 
 def predict_rows(rows, c):
@@ -108,6 +128,11 @@ def predict_rows(rows, c):
     out['pred_N0'] = out['y_lag']
     out['pred_P1'] = out['y_lag'] + c['b_P'] * out['r']
     out['pred_L1'] = out['y_lag'] + c['b_P_L1'] * out['r'] + c['b_L'] * out['h']
+    if 'phi1' in c and 'y_lag3' in out:
+        d1, d2 = out['y_lag'] - out['y_lag2'], out['y_lag2'] - out['y_lag3']
+        out['pred_N3'] = (out['y_lag'] + out['y_lag2'] + out['y_lag3']) / 3
+        out['pred_A1'] = out['y_lag'] + c['phi1'] * d1 + c['phi2'] * d2
+        out['pred_L2'] = out['y_lag'] + c['phi1_L2'] * d1 + c['phi2_L2'] * d2 + c['c_L2'] * out['g']
     return out
 
 
@@ -132,7 +157,9 @@ def predict_cmd(force=False):
     cur = build_panel([m], [today])
     lagged = revenue()
     cur['y_lag'] = [lagged.get((s, m - 1), np.nan) for s in cur['symbol']]
-    c = fit(pd.concat([hist, cur], ignore_index=True), str(m))
+    both = augment(pd.concat([hist, cur], ignore_index=True))
+    c = fit(both, str(m))
+    cur = both[both['month'] == str(m)]
     pr = predict_rows(cur.drop(columns=['y']), c).dropna(subset=['pred_N0'])
     pr['created_utc'] = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
     for k, v in c.items():
@@ -159,7 +186,7 @@ def score_cmd():
         if len(x) < 0.9 * len(pr):
             print(month, 'waiting: revenue for', len(x), 'of', len(pr), 'firms'); continue
         row = {'month': month, 'firms': len(x), 'created_utc': pr['created_utc'].iloc[0], 'scored_utc': NOW.strftime('%Y-%m-%dT%H:%M:%SZ')}
-        for mdl in ('N0', 'P1', 'L1'):
+        for mdl in [m_ for m_ in ('N0', 'P1', 'L1', 'N3', 'A1', 'L2') if f'pred_{m_}' in x]:
             e = x[f'pred_{mdl}'] - x['y']
             row[f'mse_{mdl}'] = float((e ** 2).mean()); row[f'mae_{mdl}'] = float(e.abs().mean())
         x.to_csv(os.path.join(NDIR, f'score_{month}.csv'), index=False)

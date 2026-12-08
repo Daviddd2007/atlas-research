@@ -39,3 +39,12 @@ From December 2026, the workflow `.github/workflows/prospective.yml` commits pre
 ## 6. Limits known in advance
 
 Links for Taiwan firms come mostly from NVIDIA's 10-K supplier lists. Few firms have a hub link in recent years, so H2 rests on a handful of firms; it will widen as Atlas records Asian suppliers' own disclosures.
+
+## Amendment 1.1 (after the retrospective test, before the first prospective month)
+
+The retrospective test (2024-01 to 2026-10) supported neither hypothesis: within-month stock moves added nothing to last month's growth (`results/nowcast_retro_tests.csv`). Three models are added. They are judged only on prospective months, read after 12 months, and their replay on 2024-01 to 2026-10 is reported as a description, not a test.
+
+- **N3:** ŷ = mean of y_{i,m−1}, y_{i,m−2}, y_{i,m−3}.
+- **A1:** ŷ = y_{i,m−1} + φ1·(y_{i,m−1} − y_{i,m−2}) + φ2·(y_{i,m−2} − y_{i,m−3}), with φ by rolling 36-month pooled OLS without intercept, as for P1.
+- **L2:** A1 + c·g_{i,m}, where g_{i,m} = y_{TSMC,m−1} − y_{TSMC,m−2} (the change in TSMC's revenue growth, public by the 10th of month m) for firms with a hub role in {UP1, UP2, DOWN1, DOWN2}, and 0 otherwise; TSMC itself gets 0. Estimated like A1.
+- **Prospective hypotheses (Holm-adjusted, after 12 months):** A1 below N0; L2 below A1.
