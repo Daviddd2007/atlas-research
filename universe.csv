@@ -1,0 +1,104 @@
+symbol,name,market,index,atlas_id
+NVDA,NVIDIA,US,^GSPC,nvidia
+AMD,AMD,US,^GSPC,amd
+INTC,Intel,US,^GSPC,intel
+TSM,TSMC ADR,US,^GSPC,tsmc
+AVGO,Broadcom,US,^GSPC,broadcom
+QCOM,Qualcomm,US,^GSPC,qualcomm
+MRVL,Marvell,US,^GSPC,marvell
+MU,Micron,US,^GSPC,micron
+ADI,Analog Devices,US,^GSPC,
+NXPI,NXP,US,^GSPC,
+TXN,Texas Instruments,US,^GSPC,
+MCHP,Microchip,US,^GSPC,
+ON,onsemi,US,^GSPC,
+SWKS,Skyworks,US,^GSPC,
+SLAB,Silicon Labs,US,^GSPC,
+CRUS,Cirrus Logic,US,^GSPC,
+LSCC,Lattice,US,^GSPC,
+ALGM,Allegro,US,^GSPC,
+MXL,MaxLinear,US,^GSPC,
+SYNA,Synaptics,US,^GSPC,
+POWI,Power Integrations,US,^GSPC,
+MPWR,Monolithic Power,US,^GSPC,
+RMBS,Rambus,US,^GSPC,
+MTSI,MACOM,US,^GSPC,
+SMTC,Semtech,US,^GSPC,
+AMBA,Ambarella,US,^GSPC,
+ARM,Arm,US,^GSPC,
+STM,STMicroelectronics,US,^GSPC,
+UMC,UMC ADR,US,^GSPC,
+GFS,GlobalFoundries,US,^GSPC,globalfoundries
+ASX,ASE ADR,US,^GSPC,spil
+AMKR,Amkor,US,^GSPC,amkor
+FN,Fabrinet,US,^GSPC,fabrinet
+COHR,Coherent,US,^GSPC,coherent
+FLEX,Flex,US,^GSPC,
+JBL,Jabil,US,^GSPC,
+SMCI,Super Micro,US,^GSPC,supermicro
+DELL,Dell,US,^GSPC,dell
+HPE,HPE,US,^GSPC,
+AMAT,Applied Materials,US,^GSPC,applied-materials
+LRCX,Lam Research,US,^GSPC,lam
+KLAC,KLA,US,^GSPC,kla
+ASML,ASML ADR,US,^GSPC,asml
+TER,Teradyne,US,^GSPC,
+ONTO,Onto Innovation,US,^GSPC,
+FORM,FormFactor,US,^GSPC,
+ENTG,Entegris,US,^GSPC,
+ACLS,Axcelis,US,^GSPC,
+MKSI,MKS,US,^GSPC,
+2330.TW,TSMC,TW,^TWII,tsmc
+2317.TW,Hon Hai,TW,^TWII,foxconn
+3231.TW,Wistron,TW,^TWII,wistron
+2382.TW,Quanta,TW,^TWII,qct
+6669.TW,Wiwynn,TW,^TWII,wiwynn
+4938.TW,Pegatron,TW,^TWII,
+2356.TW,Inventec,TW,^TWII,
+2324.TW,Compal,TW,^TWII,
+2308.TW,Delta Electronics,TW,^TWII,delta-electronics
+2301.TW,Lite-On,TW,^TWII,lite-on
+3711.TW,ASE Technology,TW,^TWII,spil
+2449.TW,King Yuan,TW,^TWII,kyec
+2360.TW,Chroma,TW,^TWII,
+3037.TW,Unimicron,TW,^TWII,unimicron
+3189.TW,Kinsus,TW,^TWII,kinsus
+2408.TW,Nanya,TW,^TWII,
+2344.TW,Winbond,TW,^TWII,
+2337.TW,Macronix,TW,^TWII,
+2379.TW,Realtek,TW,^TWII,
+3034.TW,Novatek,TW,^TWII,
+2454.TW,MediaTek,TW,^TWII,
+6770.TW,Powerchip,TW,^TWII,
+2327.TW,Yageo,TW,^TWII,
+3008.TW,Largan,TW,^TWII,
+2303.TW,UMC,TW,^TWII,
+2357.TW,ASUS,TW,^TWII,
+2353.TW,Acer,TW,^TWII,
+005930.KS,Samsung Electronics,KR,^KS11,samsung
+000660.KS,SK hynix,KR,^KS11,skhynix
+009150.KS,Samsung Electro-Mechanics,KR,^KS11,samsung-electromechanics
+042700.KS,Hanmi Semiconductor,KR,^KS11,hanmi-semiconductor
+011070.KS,LG Innotek,KR,^KS11,
+000990.KS,DB HiTek,KR,^KS11,
+034220.KS,LG Display,KR,^KS11,
+066570.KS,LG Electronics,KR,^KS11,
+8035.T,Tokyo Electron,JP,^N225,tokyo-electron
+6857.T,Advantest,JP,^N225,advantest
+4062.T,Ibiden,JP,^N225,ibiden
+7735.T,Screen,JP,^N225,
+6920.T,Lasertec,JP,^N225,
+6146.T,Disco,JP,^N225,
+4063.T,Shin-Etsu,JP,^N225,
+3436.T,SUMCO,JP,^N225,
+6723.T,Renesas,JP,^N225,
+6963.T,Rohm,JP,^N225,
+6971.T,Kyocera,JP,^N225,
+6762.T,TDK,JP,^N225,
+6981.T,Murata,JP,^N225,
+6758.T,Sony,JP,^N225,
+^GSPC,S&P 500,INDEX,,
+^SOX,PHLX Semiconductor,INDEX,,
+^TWII,TAIEX,INDEX,,
+^KS11,KOSPI,INDEX,,
+^N225,Nikkei 225,INDEX,,

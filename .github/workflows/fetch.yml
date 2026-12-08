@@ -1,0 +1,49 @@
+name: Fetch data
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: 'Which collectors to run'
+        default: 'events yahoo mops twse'
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas lxml
+      - name: Restore earlier downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: fetch-v1-${{ github.run_id }}
+          restore-keys: fetch-v1-
+      - name: Collect
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          for s in ${{ github.event.inputs.steps }}; do
+            echo "::group::$s"; python fetch.py "$s" || echo "::warning::$s failed"; echo "::endgroup::"
+          done
+      - name: Save downloads for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: fetch-v1-${{ github.run_id }}
+      # Prices and revenue stay out of the public history; analysis downloads this artifact.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: data
+          retention-days: 14
+          path: |
+            data/prices/yahoo/*.csv
+            data/prices/twse/*.csv
+            data/revenue/mops_sii.csv
+            data/events/*.csv
