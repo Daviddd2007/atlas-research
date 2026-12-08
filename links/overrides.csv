@@ -75,3 +75,8 @@ FN,NVDA,2025-08-19,2025-08-19,customer,27.6,FY2025
 FN,NVDA,2026-08-18,2026-08-18,customer,16.3,FY2026
 NVDA,TSM,,,supplier,,"foundry named in every 10-K (hand-coded list, links/nvidia_suppliers.csv)"
 NVDA,005930.KS,,,supplier,,foundry and memory supplier (hand-coded list)
+FORM,TSM,,,customer,,customer table mixes years and receivables; share not used
+FORM,005930.KS,,,customer,,customer table mixes years and receivables; share not used
+FORM,000660.KS,,,customer,,customer table mixes years and receivables; share not used
+FORM,MU,,,customer,,customer table mixes years and receivables; share not used
+FORM,INTC,,,customer,,customer table mixes years and receivables; share not used

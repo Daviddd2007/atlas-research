@@ -48,9 +48,21 @@ CUE = {
     'supplier': r'foundr(?:y|ies) (?:partners?|services?|such as|including|like)|(?:our|third[- ]party|external|independent) foundr|manufactured by|manufacture[sd]? (?:for us|our)|fabricat|subcontract|suppliers?\b|supply (?:us|our)|vendors?|sourc(?:e|ed|ing)|purchas|rely|relies|depend|outsourc|memory from|wafers? from|assembly(?:,| and) test|license[sd]? from',
 }
 
+FILLER = re.compile(r'\b(?:Limited|Ltd|Company|Co|Inc|Incorporated|Corporation|Corp|Electronics|Semiconductor|Manufacturing|Technology|Technologies|Taiwan|LLC|PLC|N\.V)\b\.?', re.I)
+
+def table_row(sentence):
+    """A customer-concentration table row: company names followed only by percentages or '*' (below 10%)."""
+    rest = sentence
+    for p in PAT.values():
+        rest = re.sub(p, ' ', rest)
+    rest = FILLER.sub(' ', rest)
+    rest = re.sub(r'[\d.,%*()“”"\-–—\s]', '', rest)
+    return len(rest) <= 6 and re.search(r'\d\s?%|\*', sentence) is not None
+
 def classify(sentence, term):
     """Mask every company name first (TSMC's own name contains 'Manufacturing'), then take the cue that sits nearest
     on the left of the counterparty's first mention; a competitor cue anywhere before it wins."""
+    if table_row(sentence): return 'customer'
     masked = sentence
     for p in PAT.values():
         masked = re.sub(p, lambda m: 'X' * len(m.group(0)), masked)
@@ -73,6 +85,9 @@ def classify(sentence, term):
 def shares(sentence, terms):
     """Revenue shares paired with names: 'A, B and C accounted for 18%, 17% and 13%' or 'A accounted for 19%'."""
     names = sorted(((m.start(), t) for t in terms for m in [re.search(PAT[t], sentence)] if m), key=lambda x: x[0])
+    if table_row(sentence) and len(names) == 1:     # first column is the latest fiscal year; '*' means below 10%
+        first = re.search(r'(\d{1,2}(?:\.\d)?)\s?%|\*', sentence[names[0][0]:])
+        return {names[0][1]: float(first.group(1))} if first and first.group(1) else {}
     pcts = [float(x) for x in PCT.findall(sentence)]
     if not names or not pcts or not re.search(KW['customer'], sentence, re.I): return {}
     if len(names) > 1 and len(pcts) == len(names):
@@ -96,7 +111,10 @@ def relations():
     man = os.path.join(ROOT, 'links', 'manual_links.csv')
     if os.path.exists(man):
         m = pd.read_csv(man)
-        rel = pd.concat([rel, pd.DataFrame({'sid': -1, 'filer': m['filer'], 'filed': m['filed'], 'form': 'manual', 'accession': 'manual-' + m['filer'] + '-' + m['filed'],
+        fi = pd.read_csv(os.path.join(ROOT, 'links', 'filings.csv')).drop_duplicates(['symbol', 'filed'])
+        acc = {(r.symbol, r.filed): r.accession for r in fi.itertuples()}
+        m['accession'] = [acc.get((f, d), f'manual-{f}-{d}') for f, d in zip(m['filer'], m['filed'])]
+        rel = pd.concat([rel, pd.DataFrame({'sid': -1, 'filer': m['filer'], 'filed': m['filed'], 'form': 'manual', 'accession': m['accession'],
             'counterparty': m['counterparty'], 'term': '', 'relation': m['relation'], 'share': m['share'], 'sentence': m['evidence'], 'url': ''})], ignore_index=True)
     rel['override'] = ''
     ov = os.path.join(ROOT, 'links', 'overrides.csv')
@@ -108,6 +126,7 @@ def relations():
             if isinstance(x['filed_to'], str) and x['filed_to']: m &= rel['filed'] <= x['filed_to']
             rel.loc[m, 'relation'] = x['relation']
             if not pd.isna(x.get('share', np.nan)): rel.loc[m, 'share'] = x['share']
+            if 'share not used' in str(x.get('note', '')): rel.loc[m, 'share'] = np.nan
             rel.loc[m, 'override'] = x.get('note', 'reviewed')
     return rel
 
