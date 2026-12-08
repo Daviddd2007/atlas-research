@@ -34,6 +34,9 @@ TERMS = {
     'Chroma': r'\bChroma ATE\b',
     'Quanta': r'Quanta Computer',
     'Wiwynn': r'\bWiwynn\b',
+    'Applied Materials': r'Applied Materials',
+    'Lam Research': r'\bLam Research\b',
+    'KLA': r'\bKLA\b|KLA-Tencor',
 }
 CONTEXT = re.compile(r'supplier|supply|vendor|foundr|manufactur|assembl|packag|test|substrate|customer|revenue|net sales|sales to|purchase|competit|compet', re.I)
 
