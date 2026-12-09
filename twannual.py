@@ -63,7 +63,7 @@ def find_reports(code):
             continue
         html = decode(r)
         found = re.findall(r'(\d{4}_' + code + r'_\d{8}F04\.pdf)', html)
-        print(f'{code} {roc}: listing {len(html)} chars, F04 files {sorted(set(found))}', flush=True)
+        print(f'{code} {roc}: listing {len(html)} chars, F04 files {sorted(set(found))}; all files {sorted(set(re.findall(r"\d{4}_" + code + r"_\d{8}[A-Z]\d{2}\.pdf", html)))}', flush=True)
         if not found:
             print('  sample:', re.sub(r'\s+', ' ', html)[:400], flush=True)
         names.update(found)
@@ -125,7 +125,7 @@ def extract(path):
         for j in want:
             if j >= len(pdf.pages):
                 continue
-            p = pdf.pages[j]
+            p = pdf.pages[j].dedupe_chars()           # some reports draw bold text twice ("A公公司司")
             out.append({'page': j + 1, 'hit': j in hits, 'text': p.extract_text() or '', 'tables': p.extract_tables()})
     return out
 
@@ -156,9 +156,157 @@ def fetch():
         print(' ', *s)
 
 
+# ---------- parse ----------
+
+SKIP = re.compile(r'^(其他|其它|他|合計|總計|淨額|小計|營業收入|-)$|^(銷貨|進貨)|成本$|淨額$|利額$|總額$')
+ANON = re.compile(r'^([A-Za-z]{1,3}|[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]{1,2}|\d{3,8}|[A-Za-z甲乙丙丁戊己庚辛壬癸]{1,2}\s*(公司|客戶|廠商|供應商|集團)|(公司|客戶|廠商|供應商|Customer|Supplier|Company)\s*[A-Za-z甲乙丙丁戊己庚辛壬癸\d]{1,3}|[A-Za-z]{1,2}\d{0,2}\s*(公司|客戶|廠商|集團))$', re.I)
+clean = lambda x: re.sub(r'\s+', '', str(x or ''))
+
+
+def year_of(label):
+    """'113年' -> ('FY', 2024); '115年度截至第一季止' -> ('Q1', 2026); None if not a year."""
+    t = clean(label)
+    m = re.search(r'(\d{3})年', t)
+    if not m:
+        return None
+    y = int(m.group(1)) + 1911
+    return ('YTD', y) if re.search(r'截至|季', t) else ('FY', y)
+
+
+def parse_table(tab, context):
+    """Rows of one 主要進銷貨 table. Header: a row of year labels over groups of columns, then a row naming the columns."""
+    rows = [[clean(c) for c in r] for r in tab if r]
+    hdr = next((i for i, r in enumerate(rows) if sum('名稱' in c for c in r) >= 1 and any('比率' in c or '%' in c for c in r)), None)
+    if hdr is None:
+        return []
+    cols = rows[hdr]
+    starts = [j for j, c in enumerate(cols) if '名稱' in c]
+    years = None
+    for i in range(hdr - 1, -1, -1):             # the year row is above the column row (cells may be merged)
+        ys = [(j, year_of(c)) for j, c in enumerate(rows[i]) if year_of(c)]
+        if ys:
+            years = ys
+            break
+    if not years:
+        return []
+    head_text = ''.join(cols) + context
+    side = 'customer' if '銷貨' in ''.join(cols) else 'supplier' if '進貨' in ''.join(cols) else ('customer' if '銷貨' in context[-200:] else 'supplier' if '進貨' in context[-200:] else None)
+    out = []
+    for g, st in enumerate(starts):
+        end = starts[g + 1] if g + 1 < len(starts) else len(cols)
+        yr = min(years, key=lambda y: abs(y[0] - st) if y[0] <= st + 1 else 99)[1]
+        pct_col = next((j for j in range(st, end) if '比率' in cols[j] or '%' in cols[j]), None)
+        amt_col = next((j for j in range(st, end) if '金額' in cols[j]), None)
+        if pct_col is None:
+            continue
+        rank = 0
+        for r in rows[hdr + 1:]:
+            if len(r) <= pct_col:
+                continue
+            name = re.sub(r'^非關係人|[（(]註\s*\d*[)）]$', '', r[st])
+            pct = re.sub(r'[%％〔〕()]', '', r[pct_col])
+            if not name or SKIP.match(name) or not re.fullmatch(r'\d+(\.\d+)?', pct):
+                continue
+            rank += 1
+            amt = re.sub(r'[,，]', '', r[amt_col]) if amt_col is not None and amt_col < len(r) else ''
+            out.append({'side': side, 'period_kind': yr[0], 'year': yr[1], 'rank': rank, 'label': name, 'anonymous': bool(ANON.match(name)),
+                        'share_pct': float(pct), 'amount': amt if re.fullmatch(r'-?\d+', amt or '') else '', 'relation': r[end - 1] if end - 1 < len(r) and end - 1 not in (st, pct_col, amt_col) else ''})
+    return out
+
+
+GROUP = re.compile(r'(?P<name>[^\s\d][^\s]*?(?:\s[A-Za-z][^\s]*?)*)\s+(?P<amt>-?\d{1,3}(?:,\d{3})+|-?\d{4,})\s+(?P<pct>\d{1,3}(?:\.\d+)?)\s*[%％]?(?=\s|$)')
+
+
+def parse_text(text):
+    """Fallback for pages whose table pdfplumber cannot see: sections by 銷貨/進貨 headings, periods from the year line,
+    and rows of (name, amount, share) groups, one group per period."""
+    out, side, periods = [], None, []
+    for line in text.split('\n'):
+        flat = clean(line)
+        if re.search(r'(銷貨客戶|銷貨總額|主要銷貨|銷貨資料)', flat) and not re.search(r'\d{1,3},\d{3}', line):
+            side, periods = 'customer', []
+            continue
+        if re.search(r'(供應商|進貨廠商|進貨客戶|進貨總額|主要進貨|進貨資料)', flat) and not re.search(r'\d{1,3},\d{3}', line):
+            side, periods = 'supplier', []
+            continue
+        ys = re.findall(r'(\d{3})\s*年(度)?(截至[^\s]*)?', line)
+        if side and len(ys) >= 2 and not re.search(r'\d{1,3},\d{3}', line):
+            periods = [(('YTD' if c else 'FY'), int(y) + 1911) for y, _, c in ys]
+            continue
+        if not side or not periods:
+            continue
+        body = re.sub(r'^\s*\d{1,2}\s+', '', line)
+        groups = list(GROUP.finditer(body))
+        if not groups or len(groups) != len([p for p in periods]) and len(groups) != len([p for p in periods if p[0] == 'FY']):
+            continue
+        for k, g in enumerate(groups):
+            name = re.sub(r'^非關係人|[（(]註\s*\d*[)）]$', '', re.sub(r'^(無|－|-|—|註\d*)+', '', clean(g.group('name'))))
+            if not name or SKIP.match(name):
+                continue
+            kind, yr = periods[k]
+            out.append({'side': side, 'period_kind': kind, 'year': yr, 'rank': None, 'label': name, 'anonymous': bool(ANON.match(name)),
+                        'share_pct': float(g.group('pct')), 'amount': g.group('amt').replace(',', ''), 'relation': ''})
+    for key in {(r['side'], r['period_kind'], r['year']) for r in out}:          # rank within each list
+        for i, r in enumerate([r for r in out if (r['side'], r['period_kind'], r['year']) == key]):
+            r['rank'] = i + 1
+    return out
+
+
+def unit_of(text):
+    m = re.search(r'單\s*位\s*[:：]\s*(新台幣|新臺幣)?\s*(仟元|千元|佰萬元|百萬元|億元|元)', text)
+    return {'仟元': 'TWD thousand', '千元': 'TWD thousand', '佰萬元': 'TWD million', '百萬元': 'TWD million', '億元': 'TWD 100 million', '元': 'TWD'}[m.group(2)] if m else ''
+
+
+def parse(text_dir=None, full_out=None, public_out=None):
+    text_dir = text_dir or TEXT
+    rows, coverage = [], []
+    for f in sorted(glob.glob(os.path.join(text_dir, '*.json'))):
+        d = json.load(open(f))
+        got = []
+        for p in d['pages']:
+            unit = unit_of(p['text'])
+            for k, tab in enumerate(p['tables'] or []):
+                for r in parse_table(tab, p['text'][:2000]):
+                    got.append({'code': d['code'], 'report': d['file'], 'report_fy': d['fiscal_year'], 'page': p['page'], 'unit': unit, 'via': 'table', **r})
+        for side in ('customer', 'supplier'):            # text fallback, per side, only where the tables gave nothing
+            if any(r['side'] == side for r in got):
+                continue
+            for p in d['pages']:
+                got += [{'code': d['code'], 'report': d['file'], 'report_fy': d['fiscal_year'], 'page': p['page'], 'unit': unit_of(p['text']), 'via': 'text', **r}
+                        for r in parse_text(p['text']) if r['side'] == side]
+        none = {side: bool(re.search(('銷貨' if side == 'customer' else '進貨') + r'[^。]{0,40}(並無|均未達|未達|無任一|無單一)|(並無|均未達|未達|無任一|無單一)[^。]{0,40}' + ('銷貨' if side == 'customer' else '進貨'),
+                                    ''.join(clean(p['text']) for p in d['pages']))) for side in ('customer', 'supplier')}
+        # a text-read row that repeats a table row of the other list was read under the wrong heading: drop it
+        tabkeys = {(r['label'], r['share_pct'], r['year']) for r in got if r['via'] == 'table'}
+        got = [r for r in got if r['via'] == 'table' or (r['label'], r['share_pct'], r['year']) not in tabkeys]
+        # the same table can be read from two overlapping pages; keep the first copy
+        seen, uniq = set(), []
+        for r in got:
+            k = (r['side'], r['period_kind'], r['year'], r['label'], r['share_pct'])
+            if k not in seen:
+                seen.add(k); uniq.append(r)
+        rows += uniq
+        coverage.append((d['code'], d['fiscal_year'], len(uniq), sum(1 for r in uniq if r['side'] == 'customer'), sum(1 for r in uniq if r['anonymous']),
+                         'none>10%' if none['customer'] and not any(r['side'] == 'customer' for r in uniq) else ''))
+    cols = ['code', 'report', 'report_fy', 'page', 'via', 'side', 'period_kind', 'year', 'rank', 'label', 'anonymous', 'share_pct', 'amount', 'unit', 'relation']
+    if full_out:
+        with open(full_out, 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(rows)
+    if public_out:                                    # shares only: no amounts in the public repository
+        pub = [c for c in cols if c not in ('amount', 'unit', 'page', 'via')]
+        with open(public_out, 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=pub, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+    return rows, coverage
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'fetch'
     if cmd == 'fetch':
         fetch()
+    elif cmd == 'parse':
+        rows, cov = parse(sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else None, sys.argv[4] if len(sys.argv) > 4 else None)
+        for c in cov:
+            print(*c)
+        print('rows', len(rows))
     else:
         sys.exit('unknown command ' + cmd)
