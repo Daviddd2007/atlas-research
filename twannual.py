@@ -156,6 +156,61 @@ def fetch():
         print(' ', *s)
 
 
+# ---------- financial reports: the 主要客戶資訊 note ----------
+# Where the annual report has no readable list, the consolidated financial statements for the fourth quarter (the
+# annual statements, file suffix AI1) carry the same information in the segment note on major customers.
+FIN_TEXT = os.environ.get('TW_FIN_TEXT_DIR') or os.path.join(ROOT, 'data', 'tw_fin_text')
+NOTE_RE = re.compile(r'主要客戶資訊|主要客戶之資訊|重要客戶資訊|單一客戶|來自單一外部客戶|佔.{0,6}營業收入.{0,6}10%以上之客戶|主要客戶')
+
+
+def find_fin(code, roc):
+    r = get(DOC, step=1, colorchange=1, co_id=code, year=roc, mtype='A')
+    time.sleep(3)
+    if r is None:
+        return []
+    html = decode(r)
+    allf = sorted(set(re.findall(r'(\d{6}_' + code + r'_[A-Z]{2}\d\.pdf)', html)))
+    print(f'{code} {roc}: financial files {allf}', flush=True)
+    return [f for f in allf if f.endswith('_AI1.pdf') and f[4:6] == '04']
+
+
+def extract_fin(path):
+    import pdfplumber
+    from pypdf import PdfReader
+    reader = PdfReader(path)
+    hits = [i for i, p in enumerate(reader.pages) if NOTE_RE.search(re.sub(r'\s+', '', p.extract_text() or '')) and '目錄' not in re.sub(r'\s+', '', p.extract_text() or '')[:200]]
+    out = []
+    with pdfplumber.open(path) as pdf:
+        for j in sorted({j for i in hits[-4:] for j in (i, i + 1)}):        # the note sits near the end of the notes
+            if j < len(pdf.pages):
+                p = pdf.pages[j].dedupe_chars()
+                out.append({'page': j + 1, 'hit': j in hits, 'text': p.extract_text() or '', 'tables': p.extract_tables()})
+    return out
+
+
+def fin(codes_arg):
+    os.makedirs(FIN_TEXT, exist_ok=True)
+    this = time.gmtime().tm_year - 1911
+    for code in codes_arg:
+        for roc in (this - 1,):                       # statements for the last full year (民國114年 = 2025)
+            for name in find_fin(code, roc):
+                path = os.path.join(DATA, name)
+                if not (os.path.exists(path) and os.path.getsize(path) > 10000):
+                    r = get(DOC, step=9, kind='A', co_id=code, filename=name)
+                    time.sleep(3)
+                    m = re.search(r"href=['\"]?(/pdf/[^'\" >]+\.pdf)", decode(r), re.I) if r is not None else None
+                    pdf = get('https://doc.twse.com.tw' + m.group(1)) if m else None
+                    time.sleep(3)
+                    if pdf is None or pdf.content[:4] != b'%PDF':
+                        print(f'  {name}: download failed', flush=True); continue
+                    os.makedirs(DATA, exist_ok=True)
+                    open(path, 'wb').write(pdf.content)
+                pages = extract_fin(path)
+                print(f'  {name}: {len(pages)} pages kept', flush=True)
+                json.dump({'code': code, 'file': name, 'fiscal_year': str(roc + 1911), 'pages': pages},
+                          open(os.path.join(FIN_TEXT, f'{code}_{roc + 1911}.json'), 'w'), ensure_ascii=False)
+
+
 # ---------- parse ----------
 
 SKIP = re.compile(r'^(其他|其它|他|合計|總計|淨額|小計|營業收入|-)$|^(銷貨|進貨)|成本$|淨額$|利額$|總額$')
@@ -338,6 +393,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'fetch'
     if cmd == 'fetch':
         fetch()
+    elif cmd == 'fin':
+        fin(sys.argv[2].split(','))
     elif cmd == 'parse':
         rows, cov = parse(sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else None, sys.argv[4] if len(sys.argv) > 4 else None)
         for c in cov:
