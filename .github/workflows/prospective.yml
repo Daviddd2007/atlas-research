@@ -48,6 +48,10 @@ jobs:
           fi
       - name: Score releases and make the next set
         run: python prospective_run.py ${{ github.event.inputs.mode == 'selftest' && 'selftest' || '' }}
+      - name: U.S. customs statistics (Census) and checks against revenue
+        run: |
+          python trade.py fetch || echo "::warning::census fetch failed"
+          python trade.py checks || echo "::warning::trade checks failed"
       - name: Monthly revenue nowcast (predict on the last weekday, score after the 15th)
         run: |
           python nowcast.py panel

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: 'train, holdout-inputs, holdout, seen, revenue, anon-data, anon-data-v2, anon-data-v2-add or nowcast-panel'
+        description: 'train, holdout-inputs, holdout, seen, revenue, anon-data, anon-data-v2, anon-data-v2-add, trade or nowcast-panel'
         required: true
 permissions:
   contents: write

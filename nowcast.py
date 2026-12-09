@@ -102,6 +102,10 @@ def augment(panel):
     dg = {m: tsmc.get(m - 1, np.nan) - tsmc.get(m - 2, np.nan) for m in p['_m'].unique()}
     linked = (p['linked_hubs'].fillna('').astype(str).str.len() > 0) & (p['symbol'] != '2330.TW')
     p['g'] = np.where(linked, p['_m'].map(dg).fillna(0.0), 0.0)        # not yet public counts as no news
+    if os.path.exists(os.path.join(RES, 'us_imports.csv')):            # amendment 1.2: customs signal, month m-2
+        import trade
+        xs = trade.signal()
+        p['x'] = [xs.get((s, m), 0.0) for s, m in zip(p['symbol'], p['_m'])]
     return p.drop(columns=['_m'])
 
 
@@ -120,6 +124,9 @@ def fit(panel, month):
         ph = np.linalg.lstsq(X, da, rcond=None)[0]
         ph2 = np.linalg.lstsq(np.column_stack([X, a['g']]), da, rcond=None)[0]
         out.update({'phi1': float(ph[0]), 'phi2': float(ph[1]), 'phi1_L2': float(ph2[0]), 'phi2_L2': float(ph2[1]), 'c_L2': float(ph2[2]), 'n_A1': len(a)})
+        if 'x' in a:                                       # amendment 1.2: C1
+            ph3 = np.linalg.lstsq(np.column_stack([X, a['x'].fillna(0.0)]), da, rcond=None)[0]
+            out.update({'phi1_C1': float(ph3[0]), 'phi2_C1': float(ph3[1]), 'gamma_C1': float(ph3[2])})
     return out
 
 
@@ -133,6 +140,8 @@ def predict_rows(rows, c):
         out['pred_N3'] = (out['y_lag'] + out['y_lag2'] + out['y_lag3']) / 3
         out['pred_A1'] = out['y_lag'] + c['phi1'] * d1 + c['phi2'] * d2
         out['pred_L2'] = out['y_lag'] + c['phi1_L2'] * d1 + c['phi2_L2'] * d2 + c['c_L2'] * out['g']
+        if 'gamma_C1' in c and 'x' in out:
+            out['pred_C1'] = out['y_lag'] + c['phi1_C1'] * d1 + c['phi2_C1'] * d2 + c['gamma_C1'] * out['x']
     return out
 
 
@@ -165,7 +174,7 @@ def predict_cmd(force=False, dry=False):
     for k, v in c.items():
         if k != 'month': pr[f'coef_{k}'] = v
     if dry:
-        print(pr[['symbol', 'y_lag', 'r', 'h', 'g', 'pred_N0', 'pred_A1', 'pred_L2']].round(3).to_string(index=False)); print(c); return
+        print(pr[[c_ for c_ in ['symbol', 'y_lag', 'r', 'h', 'g', 'x', 'pred_N0', 'pred_A1', 'pred_L2', 'pred_C1'] if c_ in pr]].round(3).to_string(index=False)); print(c); return
     os.makedirs(NDIR, exist_ok=True)
     pr.to_csv(path, index=False)
     print('predictions for', m, len(pr), 'firms', c)
@@ -184,7 +193,7 @@ def score_cmd():
             continue
         pr = pd.read_csv(f)
         pr['y'] = [y.get((s, m), np.nan) for s in pr['symbol']]
-        models = [m_ for m_ in ('N0', 'P1', 'L1', 'N3', 'A1', 'L2') if f'pred_{m_}' in pr]
+        models = [m_ for m_ in ('N0', 'P1', 'L1', 'N3', 'A1', 'L2', 'C1') if f'pred_{m_}' in pr]
         x = pr.dropna(subset=['y'] + [f'pred_{m_}' for m_ in models])     # every model scored on the same firms
         if len(x) < 0.9 * len(pr):
             print(month, 'waiting: revenue for', len(x), 'of', len(pr), 'firms'); continue

@@ -130,6 +130,8 @@ if __name__ == '__main__':
     elif phase == 'prospective': prospective(sys.argv[2])
     elif phase == 'anon-data':
         import runpy; runpy.run_path(os.path.join(ROOT, 'anon_data.py'), run_name='__main__')
+    elif phase == 'trade':
+        import trade; trade.fetch(); trade.checks()
     elif phase == 'anon-data-v2-add':
         import anon_data, pandas as _pd
         _pd.DataFrame(anon_data.tw({'tw-2330': '2330', 'tw-2356': '2356', 'tw-2379': '2379', 'tw-3034': '3034'})).to_csv(
