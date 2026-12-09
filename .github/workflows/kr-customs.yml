@@ -1,0 +1,52 @@
+name: Korea customs releases
+# The Korea Customs Service (관세청) publishes provisional export/import figures for days 1–10 and 1–20 of each month
+# and for the whole month, then final monthly figures, as press releases on www.korea.kr. This job keeps the totals,
+# major items and major countries in results/kr_customs.csv (text reused under KOGL type 1; source: 관세청, 정책브리핑).
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'releases published since (YYYY-MM-DD)'
+        required: false
+        default: '2024-01-01'
+  schedule:
+    - cron: '41 3 * * *'
+permissions:
+  contents: write
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pdfplumber beautifulsoup4
+      - name: Restore downloaded releases
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/kr_customs
+            data/kr_customs_text
+          key: kr-customs-${{ github.run_id }}
+          restore-keys: kr-customs-
+      - name: Fetch new releases
+        run: python krcustoms.py fetch --since ${{ github.event.inputs.since || '2024-01-01' }}
+      - name: Parse
+        run: python krcustoms.py parse
+      - name: Keep downloaded releases
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/kr_customs
+            data/kr_customs_text
+          key: kr-customs-${{ github.run_id }}
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/kr_customs.csv
+          git diff --cached --quiet || git commit -m "Korea customs releases ($(date -u +%F))"
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
