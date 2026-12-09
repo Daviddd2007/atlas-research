@@ -18,7 +18,7 @@ import anon
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SYMBOL = {**anon.SYMBOL, 'hp': 'HPQ', 'cisco': 'CSCO', 'qualcomm': 'QCOM', 'mediatek': '2454.TW', 'oracle': 'ORCL', 'microsoft': 'MSFT',
           'amazon': 'AMZN', 'alphabet': 'GOOGL', 'meta': 'META'}
-ALSO = {'3711.TW': ['ASX']}            # ASE Technology also trades in New York; filings name either listing
+ALSO = {'3711.TW': ['ASX'], '2330.TW': ['TSM']}   # also traded in New York; filings name either listing
 
 
 SET = {'v2': ('slots_v2.csv', 'candidates_v2.csv', ['anon_financials_v2.csv'], ''),

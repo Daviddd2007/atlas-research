@@ -41,3 +41,17 @@ Notes, as computed:
 - Wiwynn's 客戶N went from 16% to 41% of sales and Wistron's 客戶戊 from 7% to 21%. Purchases that grew six- to sevenfold match no candidate's growth, so the growth test sends almost all probability to **other**. This is how the registered rule behaves when a customer moves volume between suppliers; it is reported as it came out.
 - TSMC has no cost-of-revenue figure in SEC company facts, so it counts in **other** for the seven packaging and test slots.
 - The first computation loaded figures with the ledger taking precedence per company; the loader was changed to per company and metric, as version 1's clarification 1 intends, before this set was committed. The change made no difference to any posterior.
+
+## Set 2026-12-09-2 (design section 10: TSMC and Inventec, 2025 financial statements)
+
+| Slot | Highest posteriors |
+|---|---|
+| TSMC 甲客戶, 19.09% (12.17% in 2024) | NVIDIA 0.85, other 0.10, Apple 0.03 |
+| TSMC 乙客戶, 16.94% (21.57% in 2024) | Apple 0.50, Intel 0.33, other 0.13 |
+| Inventec A, B, C | near-uniform (highest 0.22) |
+
+Notes, as computed:
+- TSMC's 甲客戶 doubled its purchases (US$23.4 billion in 2025); among candidates large enough to hold it, only NVIDIA's cost of revenue grew at a similar pace (+91% against +113%), and NVIDIA's 10-K names TSMC. AMD, Qualcomm, Broadcom, MediaTek and Marvell are too small for either TSMC slot.
+- 乙客戶's purchases were flat, which fits Apple (+5%) and Intel (−4%); Apple is larger relative to the slot, so it leads.
+- The first computation of this set looked up mirror disclosures under TSMC's Taipei symbol only, while filings name it by its New York symbol (TSM). Corrected before committing, as was already done for ASE (ASX). Before the correction: 甲客戶 NVIDIA 0.71, other 0.21, Apple 0.06; 乙客戶 Apple 0.49, Intel 0.33, other 0.14. The 2026-12-09 set does not change with the correction (it reproduces byte for byte).
+- Publication dates are the statutory deadline, 2026-03-31, because the document server does not show the filing date.

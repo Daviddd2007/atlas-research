@@ -1,0 +1,6 @@
+slot,top3,slot_usd_m,named_candidates,max_posterior
+tw2330-fy25-1,"nvidia 0.85, other 0.10, apple 0.03",23371,8,0.85
+tw2330-fy25-2,"apple 0.50, intel 0.33, other 0.13",20739,8,0.496
+tw2356-fy25-3,"cisco 0.22, apple 0.20, hp 0.20",1902,10,0.215
+tw2356-fy25-1,"hp 0.16, apple 0.16, dell 0.16",11123,10,0.159
+tw2356-fy25-2,"dell 0.13, amazon 0.12, alphabet 0.11",3150,10,0.125
