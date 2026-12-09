@@ -18,3 +18,26 @@ Index files: `sets.csv` lists every inference set; `slots.csv` labels each slot;
 Version 1 uses only size, growth and mirror disclosures. They rule candidates out (Marvell, AMD and Broadcom for SK hynix's customer A; CoreWeave and Wiwynn for every NVIDIA slot) but rarely single one out. SK hynix's customer A is the exception: NVIDIA is the only candidate that is large enough, grew at the same rate (log growth 0.65 against the slot's 0.72) and names SK hynix as a supplier. The probabilities are stated as computed and will be scored against the identities when they become public.
 
 Planned evidence for later versions, each registered before use: the supplier's own product mix, contract filings that name the counterparty (DART 단일판매·공급계약체결), and Taiwan financial-statement notes (客戶甲、乙、丙).
+
+## Set 2026-12-09 (version 2: Taiwan annual reports, version 1 rules)
+
+30 customer slots printed as codes in the annual reports that 12 Taiwan suppliers filed in 2026 (`slots_v2.csv`, design sections 7–9). Slot amounts are share × the supplier's 2025 revenue from MOPS; for every supplier that sum is within 1.3% of the net-sales total printed in its own report.
+
+| Slot | Highest posteriors |
+|---|---|
+| Hon Hai 戊客戶, 44.11% | Apple 0.70, other 0.22, Amazon 0.08 |
+| King Yuan 甲客戶, 36% | NVIDIA 0.46, other 0.17, AMD 0.12 |
+| Kinsus 客戶A, 19.51% | NVIDIA 0.44, other 0.17, AMD 0.12 |
+| Unimicron 辛, 28% | NVIDIA 0.33, AMD 0.16, Marvell 0.10 |
+| ASE Technology 甲公司, 25% | Broadcom 0.30, Qualcomm 0.28, Intel 0.11 |
+| Wiwynn 客戶N, 41.48% | other 0.96 |
+| Wistron 客戶戊, 21.21% | other 0.89 |
+| Largan's four codes | other 0.43–0.64; Apple and Samsung share the rest |
+| Quanta A, B, C; Pegatron; Compal; Lite-On; the other Wistron and Wiwynn codes | near-uniform: the evidence does not separate the candidates |
+
+Notes, as computed:
+- Hon Hai's slot is large enough that only Apple's cost of revenue and the cloud providers' capital expenditure can hold it, and its decline from 54% to 44% fits Apple's growth better.
+- NVIDIA leads where it names the supplier in its 10-K (King Yuan, Kinsus, Unimicron; mirror disclosure) and is large enough.
+- Wiwynn's 客戶N went from 16% to 41% of sales and Wistron's 客戶戊 from 7% to 21%. Purchases that grew six- to sevenfold match no candidate's growth, so the growth test sends almost all probability to **other**. This is how the registered rule behaves when a customer moves volume between suppliers; it is reported as it came out.
+- TSMC has no cost-of-revenue figure in SEC company facts, so it counts in **other** for the seven packaging and test slots.
+- The first computation loaded figures with the ledger taking precedence per company; the loader was changed to per company and metric, as version 1's clarification 1 intends, before this set was committed. The change made no difference to any posterior.
