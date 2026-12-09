@@ -52,9 +52,20 @@ def form(funid):
     if html is None:
         raise SystemExit(f'form {funid} not reachable')
     soup = BeautifulSoup(html, 'html.parser')
-    pos = lambda name: {label(i.parent.get_text(' ')): n for n, i in enumerate(soup.select(f'input[name={name}]'))}
-    ymt = soup.select_one('select[name=ymt]')
-    latest = next((o['value'] for o in ymt.select('option') if re.fullmatch(r'\d{5}', o.get('value', ''))), None) if ymt else None
+    # the boxes are drawn by script: lcheckhtml="<input name=fldchk ... value='...'>"; ltree[lcnt]=insertTree(lattr,ltree[..],"南韓",...)
+    boxes = {'fldchk': {}, 'codchk0': {}}
+    for m in re.finditer(r'lcheckhtml="<input name=(fldchk|codchk0) type=checkbox[^"]*";\s*ltree\[lcnt\]=insertTree\([^,]+,[^,]+,"([^"]*)"', html):
+        boxes[m.group(1)].setdefault(label(m.group(2)), len(boxes[m.group(1)]))
+    def pos(name):
+        if boxes[name]:
+            return boxes[name]
+        return {label(i.parent.get_text(' ')): n for n, i in enumerate(soup.select(f'input[name={name}]'))}
+    # the month list is drawn by script; the submit code carries the range on offer: openUrl(220,21,'1','i9204','9000','11511',...)
+    m = re.search(r"openUrl\(\s*\d+\s*,\s*\d+\s*,\s*'\d+'\s*,\s*'" + funid + r"'\s*,\s*'(\d+)'\s*,\s*'(\d{5})'", html)
+    latest = m.group(2) if m else None
+    if not latest:
+        ymt = soup.select_one('select[name=ymt]')
+        latest = next((o['value'] for o in ymt.select('option') if re.fullmatch(r'\d{5}', o.get('value', ''))), None) if ymt else None
     return pos('fldchk'), pos('codchk0'), latest
 
 
