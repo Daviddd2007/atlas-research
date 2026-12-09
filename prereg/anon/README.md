@@ -36,7 +36,7 @@ Planned evidence for later versions, each registered before use: the supplier's 
 | Quanta A, B, C; Pegatron; Compal; Lite-On; the other Wistron and Wiwynn codes | near-uniform: the evidence does not separate the candidates |
 
 Notes, as computed:
-- Hon Hai's slot is large enough that only Apple's cost of revenue and the cloud providers' capital expenditure can hold it, and its decline from 54% to 44% fits Apple's growth better.
+- Hon Hai's slot (US$115 billion) is large enough that only Apple's cost of revenue (x = 0.52) and Amazon's and Microsoft's capital expenditure (x = 0.87 and 0.99) can hold it. Its dollar amount was about flat from 2024 to 2025 (the share fell from 54% to 44% as revenue grew), like Apple's cost of revenue (+5%), while those capital budgets grew 59% and 80%.
 - NVIDIA leads where it names the supplier in its 10-K (King Yuan, Kinsus, Unimicron; mirror disclosure) and is large enough.
 - Wiwynn's 客戶N went from 16% to 41% of sales and Wistron's 客戶戊 from 7% to 21%. Purchases that grew six- to sevenfold match no candidate's growth, so the growth test sends almost all probability to **other**. This is how the registered rule behaves when a customer moves volume between suppliers; it is reported as it came out.
 - TSMC has no cost-of-revenue figure in SEC company facts, so it counts in **other** for the seven packaging and test slots.
