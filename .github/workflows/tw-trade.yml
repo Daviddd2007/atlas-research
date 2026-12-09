@@ -1,0 +1,32 @@
+name: Taiwan trade by country and commodity
+# Taiwan's monthly imports and exports by country and commodity group from the Ministry of Finance statistics
+# database (web02.mof.gov.tw), kept in results/tw_trade.csv. The Ministry publishes about a week after each month.
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'first month (YYYY-MM)'
+        required: false
+        default: '2024-01'
+  schedule:
+    - cron: '13 4 * * *'
+permissions:
+  contents: write
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: python twtrade.py fetch --since ${{ github.event.inputs.since || '2024-01' }}
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/tw_trade.csv
+          git diff --cached --quiet || git commit -m "Taiwan trade by country and commodity ($(date -u +%F))"
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
