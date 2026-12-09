@@ -192,9 +192,16 @@ def parse_table(tab, context):
     head_text = ''.join(cols) + context
     side = 'customer' if '銷貨' in ''.join(cols) else 'supplier' if '進貨' in ''.join(cols) else ('customer' if '銷貨' in context[-200:] else 'supplier' if '進貨' in context[-200:] else None)
     out = []
+    ordered = [y for _, y in sorted(years)]
+    if len(ordered) != len(starts):                  # merged header cells: take the year line printed above the table
+        for line in context.split('\n'):
+            ys = [year_of(m.group(0)) for m in re.finditer(r'\d{3}\s*年(度)?(截至[^\s]*)?', line)]
+            if len(ys) == len(starts) and not re.search(r'\d{1,3},\d{3}', line):
+                ordered = ys
     for g, st in enumerate(starts):
         end = starts[g + 1] if g + 1 < len(starts) else len(cols)
-        yr = min(years, key=lambda y: abs(y[0] - st) if y[0] <= st + 1 else 99)[1]
+        # one year label per column group, left to right; fall back to the nearest label when cells are merged oddly
+        yr = ordered[g] if len(ordered) == len(starts) else min(years, key=lambda y: abs(y[0] - st) if y[0] <= st + 1 else 99)[1]
         pct_col = next((j for j in range(st, end) if '比率' in cols[j] or '%' in cols[j]), None)
         amt_col = next((j for j in range(st, end) if '金額' in cols[j]), None)
         if pct_col is None:
@@ -252,6 +259,30 @@ def parse_text(text):
     return out
 
 
+CUST_H = re.compile(r'銷貨客戶|主要銷貨|[占佔]銷貨(總額|淨額)?百分之十|[占佔]銷貨總額|銷貨百分之十|主要客戶')
+SUPP_H = re.compile(r'進貨廠商|供應商|主要進貨|[占佔]進貨(總額|淨額)?百分之十|[占佔]進貨總額|進貨百分之十')
+
+
+def side_before(text, rows):
+    """The list heading nearest above a table's first row in the page text (a table's own column header can be wrong)."""
+    r = next((r for r in rows if r['amount']), None)
+    if not r:
+        return None
+    pos = text.find(f"{int(r['amount']):,}")
+    if pos < 0:
+        return None
+    for line in reversed(text[:pos].split('\n')[:-1]):
+        flat = clean(line)
+        if re.search(r'\d{1,3},\d{3}', line) or not re.search(r'名單|資料|百分之十|10%|如下|客戶名稱|廠商名稱|供應商名稱', flat):
+            continue
+        c, s_ = CUST_H.search(flat), SUPP_H.search(flat)
+        if c and not s_:
+            return 'customer'
+        if s_ and not c:
+            return 'supplier'
+    return None
+
+
 def unit_of(text):
     m = re.search(r'單\s*位\s*[:：]\s*(新台幣|新臺幣)?\s*(仟元|千元|佰萬元|百萬元|億元|元)', text)
     return {'仟元': 'TWD thousand', '千元': 'TWD thousand', '佰萬元': 'TWD million', '百萬元': 'TWD million', '億元': 'TWD 100 million', '元': 'TWD'}[m.group(2)] if m else ''
@@ -265,8 +296,12 @@ def parse(text_dir=None, full_out=None, public_out=None):
         got = []
         for p in d['pages']:
             unit = unit_of(p['text'])
-            for k, tab in enumerate(p['tables'] or []):
-                for r in parse_table(tab, p['text'][:2000]):
+            for tab in p['tables'] or []:
+                rs = parse_table(tab, p['text'])
+                side = side_before(p['text'], rs)
+                for r in rs:
+                    if side:
+                        r['side'] = side
                     got.append({'code': d['code'], 'report': d['file'], 'report_fy': d['fiscal_year'], 'page': p['page'], 'unit': unit, 'via': 'table', **r})
         for side in ('customer', 'supplier'):            # text fallback, per side, only where the tables gave nothing
             if any(r['side'] == side for r in got):
