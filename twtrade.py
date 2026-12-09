@@ -22,7 +22,8 @@ ITEMS = {'總計': 'total', '自動資料處理機及其附屬單元': 'adp_mach
          '交換器及路由器': 'switches_routers', '手機及網通產品之零件': 'phone_network_parts', '儲存媒體': 'storage_media',
          '電子零組件(不含積體電路)': 'electronic_components_ex_ic', '印刷電路': 'printed_circuits', '積體電路': 'integrated_circuits',
          '記憶體': 'memory', 'DRAM': 'dram'}
-FIELDS = ['flow', 'country', 'country_zh', 'item', 'item_zh', 'period', 'usd_thousand', 'query', 'url']
+FIELDS = ['flow', 'country', 'country_zh', 'item', 'item_zh', 'period', 'usd_thousand', 'query']
+FORM = BASE + 'WebMain.aspx?sys=210&kind=21&type=1&funid='   # where each query can be run by hand
 
 
 def label(s):
@@ -132,7 +133,7 @@ def fetch(since='2024-01', out_csv=None):
                 print('no rows', flow, zh, file=sys.stderr)
             for period, name, v in got:
                 rows.append({'flow': flow, 'country': code, 'country_zh': zh, 'item': ITEMS.get(name, ''), 'item_zh': name, 'period': period,
-                             'usd_thousand': int(v) if v == int(v) else v, 'query': funid, 'url': BASE + q})
+                             'usd_thousand': int(v) if v == int(v) else v, 'query': funid})
         print(flow, 'latest', latest, len(rows), 'rows so far')
     rows.sort(key=lambda r: (r['flow'], r['country'], r['item'], r['period']))
     os.makedirs(os.path.dirname(out_csv), exist_ok=True)
