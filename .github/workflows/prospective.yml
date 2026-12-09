@@ -49,6 +49,8 @@ jobs:
       - name: Score releases and make the next set
         run: python prospective_run.py ${{ github.event.inputs.mode == 'selftest' && 'selftest' || '' }}
       - name: U.S. customs statistics (Census) and checks against revenue
+        env:
+          CENSUS_KEY: ${{ secrets.CENSUS_KEY }}
         run: |
           python trade.py fetch || echo "::warning::census fetch failed"
           python trade.py checks || echo "::warning::trade checks failed"
