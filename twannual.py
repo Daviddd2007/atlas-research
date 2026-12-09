@@ -211,6 +211,69 @@ def fin(codes_arg):
                           open(os.path.join(FIN_TEXT, f'{code}_{roc + 1911}.json'), 'w'), ensure_ascii=False)
 
 
+def parse_note(text):
+    """Rows of the major-customer note: a label, then one amount (and maybe a share) per year column.
+    A heading such as 地區別及主要客戶資訊 can introduce the geographic table first, so each heading is tried in turn and the
+    first one whose rows look like customers is kept."""
+    for m in re.finditer(r'主要客戶資訊|重要客戶資訊|主要客戶之資訊', text):
+        rows = note_rows(text[m.start():])
+        if rows and any(r['anonymous'] or '客戶' in r['label'] for r in rows):
+            return rows
+    return []
+
+
+def note_rows(text):
+    lines, periods, out = text.split('\n'), None, []
+    for line in lines[1:400]:
+        flat = clean(line)
+        ys = re.findall(r'(\d{3})(?:年度|\.12\.31|年)', flat)
+        if periods is None and len(ys) >= 2:
+            periods = [int(y) + 1911 for y in ys]
+            continue
+        if periods is None:
+            continue
+        amts = re.findall(r'\$?\s*\(?(\d{1,3}(?:,\d{3})+)\)?', line)
+        lab = re.match(r'^\s*([^\d$\s][^$]*?)\s*\$?\s*\d', line)
+        if not amts or not lab:
+            if out and re.match(r'^\s*\$', line):     # the total line closes the table
+                break
+            continue
+        label = clean(lab.group(1))
+        if len(amts) != len(periods) or SKIP.match(label) or len(label) > 12:
+            continue
+        pcts = re.findall(r'(\d{1,3}(?:\.\d+)?)\s*[%％]', line)
+        for k, yr in enumerate(periods):
+            out.append({'side': 'customer', 'period_kind': 'FY', 'year': yr, 'rank': None, 'label': label, 'anonymous': bool(ANON.match(label)),
+                        'share_pct': float(pcts[k]) if len(pcts) == len(periods) else '', 'amount': amts[k].replace(',', ''), 'relation': ''})
+    for yr in {r['year'] for r in out}:
+        for i, r in enumerate([r for r in out if r['year'] == yr]):
+            r['rank'] = i + 1
+    return out
+
+
+def parse_fin(text_dir=None, full_out=None, public_out=None):
+    text_dir = text_dir or FIN_TEXT
+    rows = []
+    for f in sorted(glob.glob(os.path.join(text_dir, '*.json'))):
+        d = json.load(open(f))
+        got = []
+        for p in d['pages']:
+            got = parse_note(p['text']) or got
+            if got:
+                break
+        none = any(re.search(r'無.{0,20}單一客戶|無其他來自單一客戶|未達.{0,10}10%', clean(p['text'])) for p in d['pages'])
+        rows += [{'code': d['code'], 'report': d['file'], 'report_fy': d['fiscal_year'], 'source': 'financial statements', **r} for r in got]
+        print(d['code'], d['file'], len(got), 'none>10%' if none and not got else '')
+    cols = ['code', 'report', 'report_fy', 'source', 'side', 'period_kind', 'year', 'rank', 'label', 'anonymous', 'share_pct', 'amount', 'relation']
+    if full_out:
+        with open(full_out, 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(rows)
+    if public_out:
+        with open(public_out, 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=[c for c in cols if c != 'amount'], extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+    return rows
+
+
 # ---------- parse ----------
 
 SKIP = re.compile(r'^(其他|其它|他|合計|總計|淨額|小計|營業收入|-)$|^(銷貨|進貨)|成本$|淨額$|利額$|總額$')
@@ -395,6 +458,8 @@ if __name__ == '__main__':
         fetch()
     elif cmd == 'fin':
         fin(sys.argv[2].split(','))
+    elif cmd == 'parse-fin':
+        parse_fin(sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else None, sys.argv[4] if len(sys.argv) > 4 else None)
     elif cmd == 'parse':
         rows, cov = parse(sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else None, sys.argv[4] if len(sys.argv) > 4 else None)
         for c in cov:

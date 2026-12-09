@@ -12,3 +12,7 @@ Not covered:
 - Delta Electronics (2308) states that no customer or supplier reached 10%.
 
 Codes are the company's own and hold within one report; across reports the same code need not mean the same counterparty.
+
+## Financial-statement notes
+
+`tw_major_customers_fin.csv` adds, for companies whose annual report gave no readable list, the major-customer note of their 2025 consolidated financial statements (file suffix AI1, fourth quarter): TSMC (2330), Inventec (2356), Realtek (2379) and Novatek (3034). Yageo (2327) states that no customer reached 10%. The note prints a share for TSMC only; for the others the share is the note's amount over the company's 2025 revenue from MOPS (computed where it is used).
