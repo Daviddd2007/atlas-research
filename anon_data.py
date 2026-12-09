@@ -21,13 +21,17 @@ CONCEPTS = {
               ('ifrs-full', 'PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities'), ('ifrs-full', 'PurchaseOfPropertyPlantAndEquipment')],
 }
 TW_ODM = {'foxconn': '2317', 'qct': '2382', 'wistron': '3231', 'wiwynn': '6669'}
+# version 2 (Taiwan slots): more candidates and every slot's supplier. Version 1's output files stay as they were.
+SEC_TICKERS_V2 = {**SEC_TICKERS, 'hp': 'HPQ', 'cisco': 'CSCO', 'qualcomm': 'QCOM'}
+TW_V2 = {**TW_ODM, 'tw-4938': '4938', 'tw-2324': '2324', 'lite-on': '2301', 'tw-3711': '3711', 'kyec': '2449', 'unimicron': '3037',
+         'kinsus': '3189', 'tw-3008': '3008', 'mediatek': '2454'}
 
 
-def sec():
+def sec(tickers=SEC_TICKERS):
     tick = requests.get('https://www.sec.gov/files/company_tickers.json', headers=UA, timeout=30).json()
     cik = {v['ticker'].upper(): int(v['cik_str']) for v in tick.values()}
     rows = []
-    for cid, t in SEC_TICKERS.items():
+    for cid, t in tickers.items():
         j = requests.get(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik[t]:010d}.json', headers=UA, timeout=60).json()
         time.sleep(0.3)
         for metric, cands in CONCEPTS.items():
@@ -54,10 +58,10 @@ def sec():
     return rows
 
 
-def tw():
+def tw(codes=TW_ODM):
     m = pd.read_csv(os.path.join(ROOT, 'data', 'revenue', 'mops_sii.csv'), dtype={'code': str})
     rows = []
-    for cid, code in TW_ODM.items():
+    for cid, code in codes.items():
         x = m[m['code'] == code].copy()
         x['year'] = x['ym'].str[:4].astype(int)
         for y, g in x.groupby('year'):
@@ -82,7 +86,9 @@ def fx():
 
 
 if __name__ == '__main__':
-    out = pd.DataFrame(sec() + tw())
-    out.to_csv(os.path.join(ROOT, 'results', 'anon_financials.csv'), index=False)
-    f = fx(); f.to_csv(os.path.join(ROOT, 'results', 'fx_daily.csv'), index=False)
+    import sys
+    v2 = len(sys.argv) > 1 and sys.argv[1] == 'v2'
+    out = pd.DataFrame(sec(SEC_TICKERS_V2 if v2 else SEC_TICKERS) + tw(TW_V2 if v2 else TW_ODM))
+    out.to_csv(os.path.join(ROOT, 'results', 'anon_financials_v2.csv' if v2 else 'anon_financials.csv'), index=False)
+    f = fx(); f.to_csv(os.path.join(ROOT, 'results', 'fx_daily_v2.csv' if v2 else 'fx_daily.csv'), index=False)
     print('financials', len(out), 'fx days', len(f))

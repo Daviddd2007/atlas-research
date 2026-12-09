@@ -130,5 +130,8 @@ if __name__ == '__main__':
     elif phase == 'prospective': prospective(sys.argv[2])
     elif phase == 'anon-data':
         import runpy; runpy.run_path(os.path.join(ROOT, 'anon_data.py'), run_name='__main__')
+    elif phase == 'anon-data-v2':
+        sys.argv = ['anon_data.py', 'v2']
+        import runpy; runpy.run_path(os.path.join(ROOT, 'anon_data.py'), run_name='__main__')
     elif phase == 'nowcast-panel':
         import nowcast; nowcast.panel_cmd()
