@@ -1,0 +1,47 @@
+slot,candidate,base,reason
+tw2330-fy25-1,apple,cost_of_revenue,in-house chips
+tw2330-fy25-1,nvidia,cost_of_revenue,GPUs
+tw2330-fy25-1,amd,cost_of_revenue,CPUs and GPUs
+tw2330-fy25-1,qualcomm,cost_of_revenue,mobile chips
+tw2330-fy25-1,broadcom,cost_of_revenue,networking and custom chips
+tw2330-fy25-1,intel,cost_of_revenue,CPUs and outsourced tiles
+tw2330-fy25-1,marvell,cost_of_revenue,custom and networking chips
+tw2330-fy25-1,mediatek,revenue,mobile chips (revenue: upper bound)
+tw2330-fy25-2,apple,cost_of_revenue,in-house chips
+tw2330-fy25-2,nvidia,cost_of_revenue,GPUs
+tw2330-fy25-2,amd,cost_of_revenue,CPUs and GPUs
+tw2330-fy25-2,qualcomm,cost_of_revenue,mobile chips
+tw2330-fy25-2,broadcom,cost_of_revenue,networking and custom chips
+tw2330-fy25-2,intel,cost_of_revenue,CPUs and outsourced tiles
+tw2330-fy25-2,marvell,cost_of_revenue,custom and networking chips
+tw2330-fy25-2,mediatek,revenue,mobile chips (revenue: upper bound)
+tw2356-fy25-1,apple,cost_of_revenue,hardware brand
+tw2356-fy25-1,hp,cost_of_revenue,PC and printer brand
+tw2356-fy25-1,dell,cost_of_revenue,PC and server brand
+tw2356-fy25-1,cisco,cost_of_revenue,networking hardware
+tw2356-fy25-1,nvidia,cost_of_revenue,GPU boards and systems
+tw2356-fy25-1,microsoft,capex,cloud servers; Surface and Xbox
+tw2356-fy25-1,amazon,capex,cloud servers
+tw2356-fy25-1,alphabet,capex,cloud servers
+tw2356-fy25-1,meta,capex,data-centre servers
+tw2356-fy25-1,oracle,capex,cloud servers
+tw2356-fy25-2,apple,cost_of_revenue,hardware brand
+tw2356-fy25-2,hp,cost_of_revenue,PC and printer brand
+tw2356-fy25-2,dell,cost_of_revenue,PC and server brand
+tw2356-fy25-2,cisco,cost_of_revenue,networking hardware
+tw2356-fy25-2,nvidia,cost_of_revenue,GPU boards and systems
+tw2356-fy25-2,microsoft,capex,cloud servers; Surface and Xbox
+tw2356-fy25-2,amazon,capex,cloud servers
+tw2356-fy25-2,alphabet,capex,cloud servers
+tw2356-fy25-2,meta,capex,data-centre servers
+tw2356-fy25-2,oracle,capex,cloud servers
+tw2356-fy25-3,apple,cost_of_revenue,hardware brand
+tw2356-fy25-3,hp,cost_of_revenue,PC and printer brand
+tw2356-fy25-3,dell,cost_of_revenue,PC and server brand
+tw2356-fy25-3,cisco,cost_of_revenue,networking hardware
+tw2356-fy25-3,nvidia,cost_of_revenue,GPU boards and systems
+tw2356-fy25-3,microsoft,capex,cloud servers; Surface and Xbox
+tw2356-fy25-3,amazon,capex,cloud servers
+tw2356-fy25-3,alphabet,capex,cloud servers
+tw2356-fy25-3,meta,capex,data-centre servers
+tw2356-fy25-3,oracle,capex,cloud servers

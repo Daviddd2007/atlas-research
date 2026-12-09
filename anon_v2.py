@@ -3,7 +3,8 @@
 Version 1 rules (E1 size, E2 growth, E3 mirror, other, joint inference within a supplier) applied to the slots in
 prereg/anon/slots_v2.csv with the candidates in prereg/anon/candidates_v2.csv.
 
-    python anon_v2.py <inference date YYYY-MM-DD>
+    python anon_v2.py <inference date YYYY-MM-DD>            slots_v2.csv (design sections 7-9)
+    python anon_v2.py <inference date YYYY-MM-DD> v2b        slots_v2b.csv (design section 10)
 """
 import itertools
 import os
@@ -20,9 +21,14 @@ SYMBOL = {**anon.SYMBOL, 'hp': 'HPQ', 'cisco': 'CSCO', 'qualcomm': 'QCOM', 'medi
 ALSO = {'3711.TW': ['ASX']}            # ASE Technology also trades in New York; filings name either listing
 
 
+SET = {'v2': ('slots_v2.csv', 'candidates_v2.csv', ['anon_financials_v2.csv'], ''),
+       'v2b': ('slots_v2b.csv', 'candidates_v2b.csv', ['anon_financials_v2.csv', 'anon_financials_v2_add.csv'], '-2')}
+WHICH = 'v2'
+
+
 def load(asof):
     led = pd.read_csv(os.path.join(ROOT, 'anon', 'ledger_extract.csv'))
-    fin = pd.read_csv(os.path.join(ROOT, 'results', 'anon_financials_v2.csv'))
+    fin = pd.concat([pd.read_csv(os.path.join(ROOT, 'results', f)) for f in SET[WHICH][2]], ignore_index=True)
     fx = pd.read_csv(os.path.join(ROOT, 'results', 'fx_daily_v2.csv'), parse_dates=['date']).set_index('date')
     a = led[led['company_id'].notna()].rename(columns={'published_at': 'filed'})[['company_id', 'metric', 'value', 'unit', 'period_start', 'period_end', 'filed', 'fact_id']]
     a['source'] = 'atlas-ledger'
@@ -60,8 +66,8 @@ def supplier_revenue(F, sid, year):
 
 def likelihoods(asof):
     F, fx = load(asof)
-    S = pd.read_csv(os.path.join(ROOT, 'prereg', 'anon', 'slots_v2.csv'), dtype={'share_pct_prev': str})
-    C = pd.read_csv(os.path.join(ROOT, 'prereg', 'anon', 'candidates_v2.csv'))
+    S = pd.read_csv(os.path.join(ROOT, 'prereg', 'anon', SET[WHICH][0]), dtype={'share_pct_prev': str})
+    C = pd.read_csv(os.path.join(ROOT, 'prereg', 'anon', SET[WHICH][1]))
     rows, info = [], {}
     for s in S.itertuples():
         rev = supplier_revenue(F, s.supplier_id, 2025)
@@ -129,13 +135,14 @@ def posterior(T):
 
 if __name__ == '__main__':
     asof = sys.argv[1]
+    WHICH = sys.argv[2] if len(sys.argv) > 2 else 'v2'
     T, info, missing = likelihoods(asof)
     P = posterior(T)
     P.insert(0, 'inference_date', asof)
     cols = ['inference_date', 'slot', 'supplier', 'label', 'candidate', 'base', 'slot_usd_m', 'base_period', 'base_usd_m', 'base_source', 'x', 'L1',
             'mirror', 'L3', 'status', 'g_slot', 'g_cand', 'L2', 'L', 'posterior', 'slot_published']
     P = P[[c for c in cols if c in P.columns]]
-    out = os.path.join(ROOT, 'prereg', 'anon', f'inferences_{asof}.csv')
+    out = os.path.join(ROOT, 'prereg', 'anon', f'inferences_{asof}{SET[WHICH][3]}.csv')
     P.to_csv(out, index=False)
     summ = (P.sort_values('posterior', ascending=False).groupby('slot', sort=False)
             .apply(lambda g: pd.Series({'top3': ', '.join(f'{c} {p:.2f}' for c, p in zip(g['candidate'][:3], g['posterior'][:3])),

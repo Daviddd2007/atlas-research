@@ -85,3 +85,14 @@ A code holds within one report, so a code printed for both 2024 and 2025 in the 
 ## 9. Rules
 
 Sections 3, 4 and 5 apply unchanged: E1 size, E2 growth, E3 mirror disclosure (`links/relations.csv`, `links/nvidia_suppliers.csv`), **other**, a uniform prior, joint inference within each supplier's 2025 slots, and the same resolution and scores. In addition, a slot is resolved when a later annual report of the supplier names the customer for 2025, or the customer's own filing names the supplier with an amount within 10% of the slot's.
+
+## 10. Addendum: slots from 2025 financial statements (registered 2026-12-09, before any of these was computed)
+
+Where the annual report had no readable list, the major-customer note of the 2025 consolidated financial statements (file suffix AI1, `anon/tw_major_customers_fin.csv`, commit 13879d3) gives the same kind of slot. Five slots, fixed in `slots_v2b.csv`:
+
+- TSMC (2330): 甲客戶 and 乙客戶. Group **foundry**, candidates Apple, NVIDIA, AMD, Qualcomm, Broadcom, Intel and Marvell (cost of revenue) and MediaTek (revenue, an upper bound).
+- Inventec (2356): A, B and C. Group **ODM**, the candidates of section 8.
+
+Realtek's three codes and Novatek's one are not slots, for the reason section 7 gives for MediaTek: their buyers are mostly distributors and panel makers that have no financials in the data. Yageo states that no customer reached 10%.
+
+The share of each slot is the note's amount over the company's revenue for the same year summed from MOPS monthly revenue (`results/anon_financials_v2_add.csv`); TSMC's printed percentages, rounded to whole numbers, agree with these to within half a point. The document server does not show when the statements were filed, so each slot's publication date is set to the statutory deadline, 2026-03-31; the statements were on the server before this registration. Section 9 applies unchanged. The inferences form their own set, `inferences_2026-12-09-2.csv`.
