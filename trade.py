@@ -48,6 +48,8 @@ def get_json(params):
 
 def fetch(start='2019-01'):
     key = os.environ.get('CENSUS_KEY')
+    if not key:                                   # the Census API now refuses calls without a key
+        print('no CENSUS_KEY secret: skipping the Census fetch'); return None
     rows, fetched = [], time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     years = range(int(start[:4]), time.gmtime().tm_year + 1)
     failed = []
@@ -114,6 +116,8 @@ def signal(imp=None):
 
 
 def checks():
+    if not os.path.exists(os.path.join(RES, 'us_imports.csv')):
+        print('no us_imports.csv yet: skipping checks'); return None
     """Imports in each group against the summed revenue of the group's Taiwan companies (MOPS), in U.S. dollars.
     Twelve-month sums smooth shipping timing; a month is flagged when the two year-on-year growth rates differ by more
     than 25 percentage points."""

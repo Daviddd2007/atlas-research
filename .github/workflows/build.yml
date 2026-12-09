@@ -26,7 +26,7 @@ jobs:
       - run: python build.py ${{ github.event.inputs.phase }}
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
-      CENSUS_KEY: ${{ secrets.CENSUS_KEY }}
+          CENSUS_KEY: ${{ secrets.CENSUS_KEY }}
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
