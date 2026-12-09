@@ -27,33 +27,57 @@ GROUPS = {
 }
 
 
+def get_json(params):
+    """One Census call; returns the rows, [] when Census has no data (HTTP 204), None on failure (with a diagnostic)."""
+    for attempt in range(3):
+        try:
+            r = requests.get(API, params=params, timeout=120)
+        except requests.RequestException as e:
+            print('  retry', e); time.sleep(10 * (attempt + 1)); continue
+        if r.status_code == 204 or (r.status_code == 200 and not r.text.strip()):
+            return []
+        if r.status_code == 200:
+            try:
+                return r.json()
+            except ValueError:
+                print('  not JSON:', r.headers.get('content-type'), r.text[:300].replace(chr(10), ' '))
+                return None
+        print('  retry', r.status_code, r.text[:300].replace(chr(10), ' ')); time.sleep(10 * (attempt + 1))
+    return None
+
+
 def fetch(start='2019-01'):
     key = os.environ.get('CENSUS_KEY')
     rows, fetched = [], time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    years = range(int(start[:4]), time.gmtime().tm_year + 1)
+    failed = []
     for hs in HS:
-        params = {'get': 'CTY_CODE,CTY_NAME,I_COMMODITY,GEN_VAL_MO,AIR_VAL_MO,VES_VAL_MO', 'I_COMMODITY': hs, 'time': f'from {start}'}
-        if key:
-            params['key'] = key
-        for attempt in range(3):
-            r = requests.get(API, params=params, timeout=120)
-            if r.status_code == 200:
-                break
-            print(hs, 'retry', r.status_code, r.text[:200]); time.sleep(10 * (attempt + 1))
-        else:
-            sys.exit(f'Census API failed for {hs}')
-        data = r.json()
-        head, body = data[0], data[1:]
-        ix = {k: head.index(k) for k in head}
         n = 0
-        for b in body:
-            c = COUNTRY.get(b[ix['CTY_CODE']]) or ('WORLD' if 'TOTAL FOR ALL COUNTRIES' in str(b[ix['CTY_NAME']]).upper() else None)
-            if not c:
+        for y in years:
+            params = {'get': 'CTY_CODE,CTY_NAME,I_COMMODITY,GEN_VAL_MO,AIR_VAL_MO,VES_VAL_MO,MONTH', 'I_COMMODITY': hs, 'YEAR': str(y)}
+            if key:
+                params['key'] = key
+            data = get_json(params)
+            if data is None:
+                failed.append(f'{hs} {y}'); continue
+            if not data:
                 continue
-            rows.append({'month': b[ix['time']], 'hs': hs, 'country': c, 'gen_val_usd': float(b[ix['GEN_VAL_MO']] or 0),
-                         'air_val_usd': float(b[ix['AIR_VAL_MO']] or 0), 'ves_val_usd': float(b[ix['VES_VAL_MO']] or 0), 'fetched_utc': fetched})
-            n += 1
+            head, body = data[0], data[1:]
+            ix = {k: head.index(k) for k in head}
+            for b in body:
+                c = COUNTRY.get(b[ix['CTY_CODE']]) or ('WORLD' if 'TOTAL FOR ALL COUNTRIES' in str(b[ix['CTY_NAME']]).upper() else None)
+                mo = str(b[ix['MONTH']]).zfill(2)
+                if not c or not mo.isdigit() or not 1 <= int(mo) <= 12:
+                    continue
+                rows.append({'month': f'{y}-{mo}', 'hs': hs, 'country': c, 'gen_val_usd': float(b[ix['GEN_VAL_MO']] or 0),
+                             'air_val_usd': float(b[ix['AIR_VAL_MO']] or 0), 'ves_val_usd': float(b[ix['VES_VAL_MO']] or 0), 'fetched_utc': fetched})
+                n += 1
+            time.sleep(0.5)
         print(hs, n, 'rows', flush=True)
-        time.sleep(1)
+    if failed:
+        print('failed calls:', failed)
+        if len(failed) > len(HS):
+            sys.exit('Census API failing; nothing written')
     out = pd.DataFrame(rows).drop_duplicates(['month', 'hs', 'country']).sort_values(['hs', 'country', 'month']).reset_index(drop=True)
     print('countries found:', sorted(out['country'].unique()))
     path = os.path.join(RES, 'us_imports.csv')
