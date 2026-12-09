@@ -56,3 +56,32 @@ Taiwan financial-statement notes (客戶甲、乙、丙), more U.S. 10-K custome
 1. Financials for U.S. filers and TSMC's earlier years come straight from SEC XBRL company facts, and Taiwan contract manufacturers' revenue is summed from MOPS monthly revenue (`anon_data.py`). These are the sources the Atlas ledger itself uses. Korean firms' figures and TSMC's FY2025 capex come from the ledger (`anon/ledger_extract.csv`, whose values match the ledger by fact id and checksum).
 2. A named candidate whose cost base is not available for the earlier year gets L = 0.5 on E2, as **other** does.
 3. A fiscal year counts as overlapping only if it shares more than 180 days with the slot's period.
+
+# Version 2: Taiwan annual reports (registered 2026-12-09, before any Taiwan inference was computed)
+
+## 7. Slots
+
+The customer rows printed as codes (A, 甲, 客戶L, 653021 …) for 2025 (民國114年) in the annual reports filed in 2026 by the Taiwan companies listed below, as parsed into `anon/tw_major_counterparties.csv` (commit a9a1b14). The 30 slots are fixed in `slots_v2.csv`.
+
+| Group | Suppliers |
+|---|---|
+| Contract manufacturers and ODMs | Hon Hai 2317, Quanta 2382, Wistron 3231, Wiwynn 6669, Pegatron 4938, Compal 2324, Lite-On 2301 |
+| Packaging, test and substrates | ASE Technology 3711, King Yuan 2449, Unimicron 3037, Kinsus 3189 |
+| Optics | Largan 3008 |
+
+Not included, because most of their likely buyers have no financials in the data and **other** would carry nearly all the probability: MediaTek (handset makers and distributors), Macronix, Nanya, Powerchip (memory and foundry buyers), Chroma (equipment buyers). Companies not covered by the parser are listed in `anon/tw_major_counterparties.md`.
+
+A code holds within one report, so a code printed for both 2024 and 2025 in the same report is the same customer in both years.
+
+## 8. Amounts and candidates
+
+- Slot amount = share × the supplier's 2025 revenue summed from MOPS monthly revenue (the source of version 1, clarification 1), converted at the Bank of Canada average TWD rate for 2025. The slot's growth (E2) uses the 2024 share of the same code in the same report × the supplier's 2024 revenue.
+- Candidates are fixed per slot in `candidates_v2.csv`, by group:
+  - contract manufacturers and ODMs: Apple, HP, Dell, Cisco and NVIDIA (cost of revenue); Microsoft, Amazon, Alphabet, Meta and Oracle (capital expenditure);
+  - packaging, test and substrates: NVIDIA, AMD, Apple, Qualcomm, Broadcom, Intel, Marvell and TSMC (cost of revenue); MediaTek (revenue, an upper bound);
+  - optics: Apple and Samsung Electronics (cost of revenue).
+- New financials: HP, Cisco and Qualcomm from SEC XBRL company facts; MediaTek and the suppliers' revenue from MOPS monthly revenue; Samsung from the Atlas ledger. A candidate without the needed figure joins **other**, as in version 1.
+
+## 9. Rules
+
+Sections 3, 4 and 5 apply unchanged: E1 size, E2 growth, E3 mirror disclosure (`links/relations.csv`, `links/nvidia_suppliers.csv`), **other**, a uniform prior, joint inference within each supplier's 2025 slots, and the same resolution and scores. In addition, a slot is resolved when a later annual report of the supplier names the customer for 2025, or the customer's own filing names the supplier with an amount within 10% of the slot's.
