@@ -48,3 +48,17 @@ The retrospective test (2024-01 to 2026-10) supported neither hypothesis: within
 - **A1:** ŷ = y_{i,m−1} + φ1·(y_{i,m−1} − y_{i,m−2}) + φ2·(y_{i,m−2} − y_{i,m−3}), with φ by rolling 36-month pooled OLS without intercept, as for P1.
 - **L2:** A1 + c·g_{i,m}, where g_{i,m} = y_{TSMC,m−1} − y_{TSMC,m−2} (the change in TSMC's revenue growth, public by the 10th of month m) for firms with a hub role in {UP1, UP2, DOWN1, DOWN2}, and 0 otherwise; TSMC itself gets 0. Estimated like A1.
 - **Prospective hypotheses (Holm-adjusted, after 12 months):** A1 below N0; L2 below A1.
+
+## Amendment 1.2: U.S. customs statistics (registered 2026-12-09, before any customs data was fetched or computed)
+
+One model is added. It is judged only on prospective months, read after 12 and 24 months; any replay on past months is reported as a description, not a test.
+
+- **Data:** U.S. general imports by HS code and country of origin, monthly, from the Census Bureau's international trade API (`trade.py`, saved to `results/us_imports.csv`). At the end of month m the latest published month is m−2 (Census releases a month about five weeks after it ends), so the signal for month m uses month m−2.
+- **Signal:** x_{i,m} = clipped log year-on-year growth (as for y) of the sum of the imports in firm i's group for month m−2:
+  - servers (Hon Hai 2317, Quanta 2382, Wistron 3231, Wiwynn 6669, Inventec 2356): HS 847150, 847180 and 847330 from Taiwan and Mexico;
+  - integrated circuits (TSMC 2330, UMC 2303, Powerchip 6770, MediaTek 2454, ASE Technology 3711, King Yuan 2449, Unimicron 3037, Kinsus 3189, Realtek 2379, Novatek 3034): HS 8542 from Taiwan;
+  - notebooks (Compal 2324, Pegatron 4938, Acer 2353, ASUS 2357): HS 847130 from all countries;
+  - every other firm: x = 0. A firm is used only if it is in `universe.csv`.
+- **C1:** ŷ = y_{i,m−1} + φ1·(y_{i,m−1} − y_{i,m−2}) + φ2·(y_{i,m−2} − y_{i,m−3}) + γ·x_{i,m}, estimated like A1 (rolling 36-month pooled OLS without intercept, all firms).
+- **Prospective hypothesis:** C1 below A1 in mean squared error, on the same firms and months, one-sided, read after 12 months and again after 24.
+- **Data in the record:** each prediction file stores x for every firm, and `results/us_imports.csv` keeps the values as fetched; the Atlas ledger stores every version Census publishes, so later revisions do not change what a prediction used.
