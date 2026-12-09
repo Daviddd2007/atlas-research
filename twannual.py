@@ -4,18 +4,24 @@ that list major customers and suppliers (最近二年度主要進銷貨客戶名
     python twannual.py fetch      download the latest reports and extract the relevant pages to data/tw_annual_text/
     python twannual.py parse      turn those pages into anon/tw_major_counterparties.csv (shares only, no amounts)
 
-PDFs stay in data/ (not committed). Only the derived table is committed.
+PDFs and the extracted pages are kept by the Atlas private pipeline, never in this repository; only the derived
+shares (no amounts) are committed here. TW_ANNUAL_DIR and TW_ANNUAL_TEXT_DIR override where they are written.
 """
 import csv, glob, io, json, os, re, sys, time
 
 import requests
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(ROOT, 'data', 'tw_annual')
-TEXT = os.path.join(ROOT, 'data', 'tw_annual_text')
+DATA = os.environ.get('TW_ANNUAL_DIR') or os.path.join(ROOT, 'data', 'tw_annual')
+TEXT = os.environ.get('TW_ANNUAL_TEXT_DIR') or os.path.join(ROOT, 'data', 'tw_annual_text')
 DOC = 'https://doc.twse.com.tw/server-java/t57sb01'
 UA = {'User-Agent': 'Mozilla/5.0 (Quantica Labs research; +https://atlas.quanlab.ca)', 'Referer': 'https://doc.twse.com.tw/'}
-KEYS = ['進銷貨客戶名單', '主要銷貨客戶', '主要進貨廠商', '主要進貨供應商', '百分之十以上之客戶', '百分之十以上之供應商', '占進貨總額百分之十', '占銷貨總額百分之十', '銷貨客戶名單', '進貨廠商名單', '進貨供應商名單']
+KEYS = ['進銷貨客戶名單', '主要銷貨客戶', '主要進貨廠商', '主要進貨供應商', '銷貨客戶名單', '進貨廠商名單', '進貨供應商名單', '主要客戶名單', '主要供應商名單']
+KEY_RE = re.compile(r'[占佔](全年度)?(進|銷)貨(總額|淨額)(百分之十|10%|10％)以上|百分之十以上之(客戶|供應商|廠商)|主要(進|銷)貨(客戶|廠商|供應商)')
+
+
+def is_hit(flat):
+    return (any(k in flat for k in KEYS) or KEY_RE.search(flat)) and '目錄' not in flat[:200] and not re.search(r'[.．…]{6,}', flat)
 
 
 def codes():
@@ -48,8 +54,8 @@ def decode(r):
 def find_reports(code):
     """Annual-report PDF names listed for the code, newest first. The listing is per ROC year of the report's data."""
     names = set()
-    this = time.gmtime().tm_year - 1911
-    for roc in (this - 1, this - 2):
+    this = time.gmtime().tm_year - 1911              # the listing year is the year the report was filed
+    for roc in (this, this - 1):
         r = get(DOC, step=1, colorchange=1, co_id=code, year=roc, mtype='F')
         time.sleep(3)
         if r is None:
@@ -101,14 +107,18 @@ def extract(path):
             flat = re.sub(r'\s+', '', page.extract_text() or '')
         except Exception:
             continue
-        if any(k in flat for k in KEYS) and '目錄' not in flat[:200] and not re.search(r'[.．…]{6,}', flat):
+        if is_hit(flat):
             hits.append(i)
     if not hits:                                      # some reports only extract cleanly with pdfminer
         with pdfplumber.open(path) as pdf:
             for i, page in enumerate(pdf.pages):
                 flat = re.sub(r'\s+', '', page.extract_text() or '')
-                if any(k in flat for k in KEYS) and '目錄' not in flat[:200] and not re.search(r'[.．…]{6,}', flat):
+                if is_hit(flat):
                     hits.append(i)
+    if not hits:                                      # say why, so the keywords can be fixed
+        cjk = sum(1 for p in reader.pages[:40] if re.search(r'[\u4e00-\u9fff]{20,}', p.extract_text() or ''))
+        frag = [k for k in ('進貨', '銷貨', '客戶', '百分之十', '10%') if any(k in (p.extract_text() or '') for p in reader.pages)]
+        print(f'  no list page: {len(reader.pages)} pages, {cjk}/40 with Chinese text, fragments {frag}', flush=True)
     want = sorted({j for i in hits[:4] for j in (i, i + 1)})
     out = []
     with pdfplumber.open(path) as pdf:

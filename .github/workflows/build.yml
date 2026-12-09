@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: 'train, holdout-inputs, holdout, seen, revenue, anon-data, nowcast-panel or tw-annual'
+        description: 'train, holdout-inputs, holdout, seen, revenue, anon-data or nowcast-panel'
         required: true
 permissions:
   contents: write
@@ -16,37 +16,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests pandas lxml numpy pdfplumber pypdf
+      - run: pip install requests pandas lxml numpy
       - name: Restore downloaded data
         uses: actions/cache/restore@v4
         with:
           path: data
           key: fetch-v1-${{ github.run_id }}
           restore-keys: fetch-v1-
-      - name: Restore Taiwan annual reports
-        if: github.event.inputs.phase == 'tw-annual'
-        uses: actions/cache/restore@v4
-        with:
-          path: data/tw_annual
-          key: tw-annual-${{ github.run_id }}
-          restore-keys: tw-annual-
       - run: python build.py ${{ github.event.inputs.phase }}
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
-      - name: Keep Taiwan annual reports
-        if: always() && github.event.inputs.phase == 'tw-annual'
-        uses: actions/cache/save@v4
-        with:
-          path: data/tw_annual
-          key: tw-annual-${{ github.run_id }}
-      - name: Upload extracted pages for review
-        if: always() && github.event.inputs.phase == 'tw-annual'
-        uses: actions/upload-artifact@v4
-        with:
-          name: tw-annual-text
-          path: data/tw_annual_text
-          retention-days: 5
-          if-no-files-found: ignore
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
