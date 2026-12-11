@@ -1,8 +1,15 @@
 """Taiwan annual reports (股東會年報): find each Taiwan company's report on the TWSE document server, and keep the pages
 that list major customers and suppliers (最近二年度主要進銷貨客戶名單).
 
-    python twannual.py fetch      download the latest reports and extract the relevant pages to data/tw_annual_text/
+    python twannual.py local      read reports downloaded by hand into data/tw_annual/ and extract the relevant pages to
+                                  data/tw_annual_text/ (annual reports YYYY_CODE_YYYYMMDDF04.pdf) and data/tw_fin_text/
+                                  (annual financial statements YYYY04_CODE_AI1.pdf)
     python twannual.py parse      turn those pages into anon/tw_major_counterparties.csv (shares only, no amounts)
+    python twannual.py fetch      download the reports from doc.twse.com.tw: off unless TWSE_DOC_CONSENT=granted
+
+The TWSE document server is part of MOPS (公開資訊觀測站), whose terms do not allow automated downloads without TWSE's
+consent. Until TWSE agrees in writing, the reports are downloaded by hand from the MOPS site and read with `local`;
+`fetch` and `fin` refuse to run.
 
 PDFs and the extracted pages are kept by the Atlas private pipeline, never in this repository; only the derived
 shares (no amounts) are committed here. TW_ANNUAL_DIR and TW_ANNUAL_TEXT_DIR override where they are written.
@@ -18,6 +25,15 @@ DOC = 'https://doc.twse.com.tw/server-java/t57sb01'
 UA = {'User-Agent': 'Mozilla/5.0 (Quantica Labs research; +https://atlas.quanlab.ca)', 'Referer': 'https://doc.twse.com.tw/'}
 KEYS = ['進銷貨客戶名單', '主要銷貨客戶', '主要進貨廠商', '主要進貨供應商', '銷貨客戶名單', '進貨廠商名單', '進貨供應商名單', '主要客戶名單', '主要供應商名單']
 KEY_RE = re.compile(r'[占佔](全年度)?(進|銷)貨(總額|淨額)(百分之十|10%|10％)以上|百分之十以上之(客戶|供應商|廠商)|主要(進|銷)貨(客戶|廠商|供應商)')
+
+
+def consented():
+    """True only once TWSE has agreed in writing to automated downloads; set TWSE_DOC_CONSENT=granted then, not before."""
+    if os.environ.get('TWSE_DOC_CONSENT') == 'granted':
+        return True
+    print("doc.twse.com.tw is part of MOPS, whose terms do not allow automated downloads without TWSE's consent.\n"
+          f"Download the reports by hand into {DATA} and run `python twannual.py local` instead.", flush=True)
+    return False
 
 
 def is_hit(flat):
@@ -131,6 +147,8 @@ def extract(path):
 
 
 def fetch():
+    if not consented():
+        return
     os.makedirs(TEXT, exist_ok=True)
     summary = []
     for code in codes():
@@ -189,6 +207,8 @@ def extract_fin(path):
 
 
 def fin(codes_arg):
+    if not consented():
+        return
     os.makedirs(FIN_TEXT, exist_ok=True)
     this = time.gmtime().tm_year - 1911
     for code in codes_arg:
@@ -209,6 +229,29 @@ def fin(codes_arg):
                 print(f'  {name}: {len(pages)} pages kept', flush=True)
                 json.dump({'code': code, 'file': name, 'fiscal_year': str(roc + 1911), 'pages': pages},
                           open(os.path.join(FIN_TEXT, f'{code}_{roc + 1911}.json'), 'w'), ensure_ascii=False)
+
+
+def local():
+    """Reports downloaded by hand into DATA: annual reports (YYYY_CODE_YYYYMMDDF04.pdf) and annual financial statements
+    (YYYY04_CODE_AI1.pdf), named as the MOPS site names them. Writes the same page files as fetch and fin did."""
+    os.makedirs(TEXT, exist_ok=True); os.makedirs(FIN_TEXT, exist_ok=True)
+    done = 0
+    for path in sorted(glob.glob(os.path.join(DATA, '*.pdf')) + glob.glob(os.path.join(DATA, '*.PDF'))):
+        name = os.path.basename(path)
+        a = re.fullmatch(r'(\d{4})_(\d{4,6})_\d{8}F04\.pdf', name, re.I)
+        f = re.fullmatch(r'(\d{4})04_(\d{4,6})_AI1\.pdf', name, re.I)
+        if not (a or f):
+            print('  skipped, name not recognised:', name, flush=True); continue
+        try:
+            pages = extract(path) if a else extract_fin(path)
+        except Exception as e:
+            print('  extract failed', name, e, flush=True); continue
+        year, code = (a or f)[1], (a or f)[2]
+        with open(os.path.join(TEXT if a else FIN_TEXT, f'{code}_{year}.json'), 'w') as fh:
+            json.dump({'code': code, 'file': name, 'fiscal_year': year, 'pages': pages}, fh, ensure_ascii=False)
+        done += 1
+        print(f'  {name}: {len(pages)} pages kept', flush=True)
+    print('reports read:', done, flush=True)
 
 
 def parse_note(text):
@@ -456,6 +499,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'fetch'
     if cmd == 'fetch':
         fetch()
+    elif cmd == 'local':
+        local()
     elif cmd == 'fin':
         fin(sys.argv[2].split(','))
     elif cmd == 'parse-fin':

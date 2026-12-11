@@ -4,7 +4,7 @@ on:
     inputs:
       steps:
         description: 'Which collectors to run'
-        default: 'events yahoo mops twse'
+        default: 'events yahoo revenue twse'
 permissions:
   contents: write
 jobs:

@@ -66,9 +66,14 @@ def tw(codes=TW_ODM):
         x['year'] = x['ym'].str[:4].astype(int)
         for y, g in x.groupby('year'):
             if g['ym'].nunique() == 12:
+                # months downloaded from MOPS before 2026-12 say mops; later months come from TWSE's open-data API
+                src = set(g['source']) if 'source' in g else {'mops'}
+                if src == {'mops'}: form, acc, source = 'MOPS monthly', f'MOPS t21sc03 {code}', 'mops'
+                elif src == {'twse_openapi'}: form, acc, source = 'TWSE open data monthly', f'TWSE OpenAPI t187ap05_L {code}', 'twse_openapi'
+                else: form, acc, source = 'MOPS / TWSE open data monthly', f'MOPS t21sc03 + TWSE OpenAPI t187ap05_L {code}', 'mops+twse_openapi'
                 rows.append({'company_id': cid, 'metric': 'revenue', 'value': g['revenue_k'].sum() / 1000, 'unit': 'TWD million',
-                             'period_start': f'{y}-01-01', 'period_end': f'{y}-12-31', 'filed': f'{y + 1}-01-10', 'form': 'MOPS monthly',
-                             'accession': f'MOPS t21sc03 {code}', 'concept': 'sum of monthly revenue', 'source': 'mops'})
+                             'period_start': f'{y}-01-01', 'period_end': f'{y}-12-31', 'filed': f'{y + 1}-01-10', 'form': form,
+                             'accession': acc, 'concept': 'sum of monthly revenue', 'source': source})
     return rows
 
 

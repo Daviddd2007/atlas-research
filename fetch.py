@@ -2,7 +2,8 @@
 
     python fetch.py yahoo     daily bars for every symbol in universe.csv (Yahoo chart interface, as in QL-WP-2026-03)
     python fetch.py twse      official TWSE daily closes, ex-rights reference prices and TAIEX, for Taiwan listings
-    python fetch.py mops      monthly revenue of every TWSE-listed company from MOPS, 2018 onward
+    python fetch.py revenue   monthly revenue of every TWSE-listed company from TWSE's open-data API (latest month;
+                              months downloaded earlier from MOPS are kept). Nothing is fetched from MOPS any more.
     python fetch.py events    NVIDIA earnings 8-Ks and TSMC quarterly-results 6-Ks from SEC EDGAR
 
 Files already downloaded for a finished month are kept, so reruns only fetch what is new.
@@ -134,54 +135,74 @@ def twse():
         df.to_csv(os.path.join(base, f'{c}.csv'), index=False)
         print('twse', c, len(df), 'ex-dates', int(ref.notna().sum()))
 
-# ---------- MOPS monthly revenue ----------
-def mops():
-    base = os.path.join(DATA, 'revenue'); os.makedirs(os.path.join(base, 'raw'), exist_ok=True)
+# ---------- Monthly revenue (TWSE open data) ----------
+# MOPS (公開資訊觀測站) does not allow automated downloads without TWSE's consent, so this no longer asks it for anything.
+# New months come from TWSE's open-data API, which carries the latest month's revenue for every TWSE-listed company;
+# each run keeps the fullest copy of each month it sees. Monthly tables downloaded from MOPS before this change
+# (data/revenue/raw/sii_YYYYMM.html, kept in the Actions cache) are still read. The output keeps its old name,
+# mops_sii.csv, so trade.py, nowcast.py, build.py and anon_data.py read it unchanged; its `source` column says where
+# each month came from.
+OPENAPI_REVENUE = 'https://openapi.twse.com.tw/v1/opendata/t187ap05_L'
+
+def revenue():
+    base = os.path.join(DATA, 'revenue'); raw = os.path.join(base, 'raw'); os.makedirs(raw, exist_ok=True)
+    r = get(OPENAPI_REVENUE, headers={**UA, 'Accept': 'application/json'}, pause=3)
+    rows = []
+    if r is not None:
+        try: rows = r.json()
+        except ValueError: print('twse open data: not JSON', r.text[:120])
+    else:
+        print('twse open data: no answer')
+    by_month = {}
+    for d in rows if isinstance(rows, list) else []:
+        ym = str(d.get('資料年月', '')).strip()                       # ROC year and month, e.g. 11510
+        if re.fullmatch(r'\d{5}', ym):
+            by_month.setdefault((int(ym[:3]) + 1911, int(ym[3:])), []).append(d)
+    for (y, m), rs in sorted(by_month.items()):
+        path = os.path.join(raw, f'sii_{y}{m:02d}.openapi.json')
+        old = json.load(open(path, encoding='utf-8')).get('rows', []) if os.path.exists(path) else []
+        if len(rs) >= len(old):                                       # companies keep filing until the 10th; keep the fullest copy
+            json.dump({'fetched': TODAY.isoformat(), 'source': OPENAPI_REVENUE, 'rows': rs}, open(path, 'w', encoding='utf-8'), ensure_ascii=False)
+        print('twse open data', y, m, len(rs), 'companies')
+
     out = []
-    for y, m in months():
-        if (y, m) >= (TODAY.year, TODAY.month): break
-        path = os.path.join(base, 'raw', f'sii_{y}{m:02d}.html')
-        final_after = dt.date(y + (m == 12), m % 12 + 1, 15).isoformat()   # filing deadline is the 10th of the next month
-        if os.path.exists(path):
-            head = open(path, encoding='utf-8', errors='replace').read(200000)
-            got = (re.search(r'<!-- fetched (\d{4}-\d{2}-\d{2}) -->', head) or [None, dt.date.fromtimestamp(os.path.getmtime(path)).isoformat()])[1]
-            if '營業收入' not in head or got <= final_after:
-                os.remove(path)                  # not the revenue table, or fetched before every company had filed
-        if not os.path.exists(path):
-            html = None
-            for host in ('https://mopsov.twse.com.tw', 'https://mops.twse.com.tw'):
-                r = get(f'{host}/nas/t21/sii/t21sc03_{y - 1911}_{m}_0.html', pause=3)
-                if not r: continue
-                for enc in ('utf-8', 'cp950'):
-                    text = r.content.decode(enc, errors='replace')
-                    if '營業收入' in text: html = text; break
-                if html: break
-                t = r.content[:4000].decode('utf-8', errors='replace')
-                print('  not a revenue table', host, y, m, len(r.content), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))[:160])
-            time.sleep(1.5)
-            if not html:
-                print('mops missing', y, m); continue
-            open(path, 'w', encoding='utf-8').write(f'<!-- fetched {TODAY.isoformat()} -->\n' + html)
-        html = open(path, encoding='utf-8').read()
-        n0 = len(out)
-        tables = pd.read_html(io.StringIO(html))
-        for t in tables:
+    for path in sorted(os.listdir(raw)):
+        mt = re.fullmatch(r'sii_(\d{4})(\d{2})\.html', path)
+        if not mt: continue
+        y, m = int(mt[1]), int(mt[2]); n0 = len(out)
+        html = open(os.path.join(raw, path), encoding='utf-8').read()
+        for t in pd.read_html(io.StringIO(html)):
             cols = [re.sub(r'\s+', '', ''.join(str(x) for x in c) if isinstance(c, tuple) else str(c)) for c in t.columns]
             t.columns = cols
             code = next((c for c in cols if '公司代號' in c), None)
             cur = next((c for c in cols if '當月營收' in c), None)
             if not code or not cur: continue
             name = next((c for c in cols if '公司名稱' in c), None)
-            for _, r in t.iterrows():
-                cd = str(r[code]).strip()
+            for _, row in t.iterrows():
+                cd = str(row[code]).strip()
                 if not re.fullmatch(r'\d{4}', cd): continue
-                try: v = float(str(r[cur]).replace(',', ''))
+                try: v = float(str(row[cur]).replace(',', ''))
                 except ValueError: continue
-                out.append((f'{y}-{m:02d}', cd, str(r[name]).strip() if name else '', v))
-        if len(out) == n0:
-            print('  no rows; table headers:', [list(t.columns)[:4] for t in tables[:3]])
-        print('mops', y, m, len(out) - n0, 'companies')
-    pd.DataFrame(out, columns=['ym', 'code', 'name', 'revenue_k']).drop_duplicates(['ym', 'code']).to_csv(os.path.join(base, 'mops_sii.csv'), index=False)
+                out.append((f'{y}-{m:02d}', cd, str(row[name]).strip() if name else '', v, 'mops'))
+        print('revenue (MOPS table on disk)', y, m, len(out) - n0, 'companies')
+    for path in sorted(os.listdir(raw)):
+        mt = re.fullmatch(r'sii_(\d{4})(\d{2})\.openapi\.json', path)
+        if not mt: continue
+        y, m = int(mt[1]), int(mt[2]); n0 = len(out)
+        for d in json.load(open(os.path.join(raw, path), encoding='utf-8')).get('rows', []):
+            cd = str(d.get('公司代號', '')).strip()
+            if not re.fullmatch(r'\d{4}', cd): continue
+            try: v = float(str(d.get('營業收入-當月營收', '')).replace(',', ''))
+            except ValueError: continue
+            out.append((f'{y}-{m:02d}', cd, str(d.get('公司名稱', '')).strip(), v, 'twse_openapi'))
+        print('revenue (TWSE open data)', y, m, len(out) - n0, 'companies')
+    # a month in both: the MOPS table wins (it is the filed table; the figures are the same)
+    pd.DataFrame(out, columns=['ym', 'code', 'name', 'revenue_k', 'source']).drop_duplicates(['ym', 'code'], keep='first') \
+        .sort_values(['ym', 'code']).to_csv(os.path.join(base, 'mops_sii.csv'), index=False)
+
+def mops():
+    print('`fetch.py mops` no longer downloads from MOPS (its terms do not allow automated access); running `revenue`.')
+    revenue()
 
 # ---------- Event dates from EDGAR ----------
 def submissions(cik):
@@ -222,4 +243,4 @@ def events():
     print('tsmc results 6-Ks', len(keep))
 
 if __name__ == '__main__':
-    {'yahoo': yahoo, 'twse': twse, 'mops': mops, 'events': events}[sys.argv[1]]()
+    {'yahoo': yahoo, 'twse': twse, 'revenue': revenue, 'mops': mops, 'events': events}[sys.argv[1]]()

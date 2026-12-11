@@ -68,7 +68,7 @@ jobs:
           cp data/events/*.csv events/ 2>/dev/null || true
           python fetch.py yahoo || echo "::warning::yahoo failed"
           python fetch.py twse || echo "::warning::twse failed"
-          python fetch.py mops || echo "::warning::mops failed"
+          python fetch.py revenue || echo "::warning::revenue failed"
       - name: Refresh links from new annual reports (Mondays)
         if: github.event.inputs.mode != 'selftest'
         env:
