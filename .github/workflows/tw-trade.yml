@@ -13,7 +13,33 @@ on:
 permissions:
   contents: write
 jobs:
+  # GitHub starts scheduled runs late, by hours at times, so Atlas's Cloudflare cron starts this workflow on time through
+  # workflow_dispatch. A scheduled run that finds such a run started in the last 20 hours (finished successfully or still
+  # going) skips itself; finding none, or when the check itself fails, it runs as before. Manual runs always run.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          go=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            wf=$(basename "${GITHUB_WORKFLOW_REF%@*}")
+            since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=20" \
+                  --jq '[.workflow_runs[] | select(.conclusion == "success" or .status != "completed")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -gt 0 ] 2>/dev/null; then go=false; echo "A run was started on time in the last 20 hours; this late scheduled run skips itself."; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   trade:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
