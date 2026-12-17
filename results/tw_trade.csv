@@ -67,7 +67,7 @@ export,CN,中國大陸,computer_parts,電腦之零附件,2026-06,238698,i9203
 export,CN,中國大陸,computer_parts,電腦之零附件,2026-07,272604,i9203
 export,CN,中國大陸,computer_parts,電腦之零附件,2026-08,259718,i9203
 export,CN,中國大陸,computer_parts,電腦之零附件,2026-09,283062,i9203
-export,CN,中國大陸,computer_parts,電腦之零附件,2026-10,246376,i9203
+export,CN,中國大陸,computer_parts,電腦之零附件,2026-10,246379,i9203
 export,CN,中國大陸,computer_parts,電腦之零附件,2026-11,211616,i9203
 export,CN,中國大陸,dram,DRAM,2024-01,84389,i9203
 export,CN,中國大陸,dram,DRAM,2024-02,67730,i9203
@@ -137,7 +137,7 @@ export,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體�
 export,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,406856,i9203
 export,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,423215,i9203
 export,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,403962,i9203
-export,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,429632,i9203
+export,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,431235,i9203
 export,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,394099,i9203
 export,CN,中國大陸,integrated_circuits,積體電路,2024-01,4230057,i9203
 export,CN,中國大陸,integrated_circuits,積體電路,2024-02,3055523,i9203
@@ -172,7 +172,7 @@ export,CN,中國大陸,integrated_circuits,積體電路,2026-06,5161622,i9203
 export,CN,中國大陸,integrated_circuits,積體電路,2026-07,6566633,i9203
 export,CN,中國大陸,integrated_circuits,積體電路,2026-08,7648837,i9203
 export,CN,中國大陸,integrated_circuits,積體電路,2026-09,7774548,i9203
-export,CN,中國大陸,integrated_circuits,積體電路,2026-10,7824451,i9203
+export,CN,中國大陸,integrated_circuits,積體電路,2026-10,7824467,i9203
 export,CN,中國大陸,integrated_circuits,積體電路,2026-11,7565892,i9203
 export,CN,中國大陸,laptops,手提電腦,2024-01,1361,i9203
 export,CN,中國大陸,laptops,手提電腦,2024-02,2069,i9203
@@ -310,7 +310,7 @@ export,CN,中國大陸,printed_circuits,印刷電路,2026-06,114803,i9203
 export,CN,中國大陸,printed_circuits,印刷電路,2026-07,129353,i9203
 export,CN,中國大陸,printed_circuits,印刷電路,2026-08,150155,i9203
 export,CN,中國大陸,printed_circuits,印刷電路,2026-09,130867,i9203
-export,CN,中國大陸,printed_circuits,印刷電路,2026-10,163051,i9203
+export,CN,中國大陸,printed_circuits,印刷電路,2026-10,164802,i9203
 export,CN,中國大陸,printed_circuits,印刷電路,2026-11,138562,i9203
 export,CN,中國大陸,semiconductor_equipment,半導體設備,2024-01,163065,i9203
 export,CN,中國大陸,semiconductor_equipment,半導體設備,2024-02,68678,i9203
@@ -345,7 +345,7 @@ export,CN,中國大陸,semiconductor_equipment,半導體設備,2026-06,242374,i9
 export,CN,中國大陸,semiconductor_equipment,半導體設備,2026-07,265985,i9203
 export,CN,中國大陸,semiconductor_equipment,半導體設備,2026-08,239610,i9203
 export,CN,中國大陸,semiconductor_equipment,半導體設備,2026-09,226215,i9203
-export,CN,中國大陸,semiconductor_equipment,半導體設備,2026-10,351780,i9203
+export,CN,中國大陸,semiconductor_equipment,半導體設備,2026-10,353148,i9203
 export,CN,中國大陸,semiconductor_equipment,半導體設備,2026-11,392642,i9203
 export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2024-01,122599,i9203
 export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2024-02,49552,i9203
@@ -380,7 +380,7 @@ export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-06,1
 export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-07,176100,i9203
 export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-08,158234,i9203
 export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-09,157686,i9203
-export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-10,270331,i9203
+export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-10,271699,i9203
 export,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-11,321461,i9203
 export,CN,中國大陸,storage_media,儲存媒體,2024-01,295806,i9203
 export,CN,中國大陸,storage_media,儲存媒體,2024-02,263936,i9203
@@ -485,7 +485,7 @@ export,CN,中國大陸,total,總計,2026-06,9582847,i9203
 export,CN,中國大陸,total,總計,2026-07,11165220,i9203
 export,CN,中國大陸,total,總計,2026-08,12548708,i9203
 export,CN,中國大陸,total,總計,2026-09,12435729,i9203
-export,CN,中國大陸,total,總計,2026-10,12565662,i9203
+export,CN,中國大陸,total,總計,2026-10,12561887,i9203
 export,CN,中國大陸,total,總計,2026-11,12461834,i9203
 export,DE,德國,adp_machines,自動資料處理機及其附屬單元,2024-01,86073,i9203
 export,DE,德國,adp_machines,自動資料處理機及其附屬單元,2024-02,79861,i9203
@@ -555,7 +555,7 @@ export,DE,德國,computer_parts,電腦之零附件,2026-06,37982,i9203
 export,DE,德國,computer_parts,電腦之零附件,2026-07,62733,i9203
 export,DE,德國,computer_parts,電腦之零附件,2026-08,43503,i9203
 export,DE,德國,computer_parts,電腦之零附件,2026-09,66254,i9203
-export,DE,德國,computer_parts,電腦之零附件,2026-10,60255,i9203
+export,DE,德國,computer_parts,電腦之零附件,2026-10,60770,i9203
 export,DE,德國,computer_parts,電腦之零附件,2026-11,42213,i9203
 export,DE,德國,dram,DRAM,2024-01,5296,i9203
 export,DE,德國,dram,DRAM,2024-02,4915,i9203
@@ -970,7 +970,7 @@ export,DE,德國,total,總計,2026-06,768827,i9203
 export,DE,德國,total,總計,2026-07,772529,i9203
 export,DE,德國,total,總計,2026-08,785921,i9203
 export,DE,德國,total,總計,2026-09,736496,i9203
-export,DE,德國,total,總計,2026-10,816025,i9203
+export,DE,德國,total,總計,2026-10,816562,i9203
 export,DE,德國,total,總計,2026-11,895851,i9203
 export,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2024-01,672781,i9203
 export,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2024-02,366716,i9203
@@ -1040,7 +1040,7 @@ export,EU,歐盟,computer_parts,電腦之零附件,2026-06,244421,i9203
 export,EU,歐盟,computer_parts,電腦之零附件,2026-07,278462,i9203
 export,EU,歐盟,computer_parts,電腦之零附件,2026-08,276486,i9203
 export,EU,歐盟,computer_parts,電腦之零附件,2026-09,302106,i9203
-export,EU,歐盟,computer_parts,電腦之零附件,2026-10,371586,i9203
+export,EU,歐盟,computer_parts,電腦之零附件,2026-10,372101,i9203
 export,EU,歐盟,computer_parts,電腦之零附件,2026-11,466475,i9203
 export,EU,歐盟,dram,DRAM,2024-01,11564,i9203
 export,EU,歐盟,dram,DRAM,2024-02,9040,i9203
@@ -1110,7 +1110,7 @@ export,EU,歐盟,electronic_components_ex_ic,電子零組件(不含積體電路)
 export,EU,歐盟,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,44021,i9203
 export,EU,歐盟,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,48119,i9203
 export,EU,歐盟,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,42808,i9203
-export,EU,歐盟,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,46193,i9203
+export,EU,歐盟,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,46195,i9203
 export,EU,歐盟,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,52041,i9203
 export,EU,歐盟,integrated_circuits,積體電路,2024-01,250726,i9203
 export,EU,歐盟,integrated_circuits,積體電路,2024-02,223913,i9203
@@ -1285,7 +1285,7 @@ export,EU,歐盟,printed_circuits,印刷電路,2026-06,14607,i9203
 export,EU,歐盟,printed_circuits,印刷電路,2026-07,16250,i9203
 export,EU,歐盟,printed_circuits,印刷電路,2026-08,14736,i9203
 export,EU,歐盟,printed_circuits,印刷電路,2026-09,14030,i9203
-export,EU,歐盟,printed_circuits,印刷電路,2026-10,16517,i9203
+export,EU,歐盟,printed_circuits,印刷電路,2026-10,16519,i9203
 export,EU,歐盟,printed_circuits,印刷電路,2026-11,16656,i9203
 export,EU,歐盟,semiconductor_equipment,半導體設備,2024-01,72287,i9203
 export,EU,歐盟,semiconductor_equipment,半導體設備,2024-02,58598,i9203
@@ -1460,7 +1460,7 @@ export,EU,歐盟,total,總計,2026-06,4551993,i9203
 export,EU,歐盟,total,總計,2026-07,4548923,i9203
 export,EU,歐盟,total,總計,2026-08,3851419,i9203
 export,EU,歐盟,total,總計,2026-09,3874691,i9203
-export,EU,歐盟,total,總計,2026-10,5241171,i9203
+export,EU,歐盟,total,總計,2026-10,5240243,i9203
 export,EU,歐盟,total,總計,2026-11,5616042,i9203
 export,HK,香港,adp_machines,自動資料處理機及其附屬單元,2024-01,133295,i9203
 export,HK,香港,adp_machines,自動資料處理機及其附屬單元,2024-02,39624,i9203
@@ -1530,7 +1530,7 @@ export,HK,香港,computer_parts,電腦之零附件,2026-06,255303,i9203
 export,HK,香港,computer_parts,電腦之零附件,2026-07,344718,i9203
 export,HK,香港,computer_parts,電腦之零附件,2026-08,411465,i9203
 export,HK,香港,computer_parts,電腦之零附件,2026-09,405020,i9203
-export,HK,香港,computer_parts,電腦之零附件,2026-10,474722,i9203
+export,HK,香港,computer_parts,電腦之零附件,2026-10,474721,i9203
 export,HK,香港,computer_parts,電腦之零附件,2026-11,764803,i9203
 export,HK,香港,dram,DRAM,2024-01,113219,i9203
 export,HK,香港,dram,DRAM,2024-02,93655,i9203
@@ -1565,7 +1565,7 @@ export,HK,香港,dram,DRAM,2026-06,1253774,i9203
 export,HK,香港,dram,DRAM,2026-07,1598566,i9203
 export,HK,香港,dram,DRAM,2026-08,2110127,i9203
 export,HK,香港,dram,DRAM,2026-09,1513793,i9203
-export,HK,香港,dram,DRAM,2026-10,1725769,i9203
+export,HK,香港,dram,DRAM,2026-10,1728508,i9203
 export,HK,香港,dram,DRAM,2026-11,1688967,i9203
 export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,172015,i9203
 export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,115556,i9203
@@ -1600,7 +1600,7 @@ export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路)
 export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,225028,i9203
 export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,217299,i9203
 export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,218073,i9203
-export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,215539,i9203
+export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,215123,i9203
 export,HK,香港,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,203126,i9203
 export,HK,香港,integrated_circuits,積體電路,2024-01,2697164,i9203
 export,HK,香港,integrated_circuits,積體電路,2024-02,2408738,i9203
@@ -1635,7 +1635,7 @@ export,HK,香港,integrated_circuits,積體電路,2026-06,6719192,i9203
 export,HK,香港,integrated_circuits,積體電路,2026-07,6250816,i9203
 export,HK,香港,integrated_circuits,積體電路,2026-08,6807144,i9203
 export,HK,香港,integrated_circuits,積體電路,2026-09,6533152,i9203
-export,HK,香港,integrated_circuits,積體電路,2026-10,6136788,i9203
+export,HK,香港,integrated_circuits,積體電路,2026-10,6136789,i9203
 export,HK,香港,integrated_circuits,積體電路,2026-11,5468162,i9203
 export,HK,香港,laptops,手提電腦,2024-01,1702,i9203
 export,HK,香港,laptops,手提電腦,2024-02,973,i9203
@@ -1740,7 +1740,7 @@ export,HK,香港,phone_network_parts,手機及網通產品之零件,2026-06,8862
 export,HK,香港,phone_network_parts,手機及網通產品之零件,2026-07,8914,i9203
 export,HK,香港,phone_network_parts,手機及網通產品之零件,2026-08,7983,i9203
 export,HK,香港,phone_network_parts,手機及網通產品之零件,2026-09,9715,i9203
-export,HK,香港,phone_network_parts,手機及網通產品之零件,2026-10,9187,i9203
+export,HK,香港,phone_network_parts,手機及網通產品之零件,2026-10,9252,i9203
 export,HK,香港,phone_network_parts,手機及網通產品之零件,2026-11,8824,i9203
 export,HK,香港,printed_circuits,印刷電路,2024-01,27996,i9203
 export,HK,香港,printed_circuits,印刷電路,2024-02,17951,i9203
@@ -1950,7 +1950,7 @@ export,HK,香港,total,總計,2026-06,8190111,i9203
 export,HK,香港,total,總計,2026-07,8008240,i9203
 export,HK,香港,total,總計,2026-08,8600220,i9203
 export,HK,香港,total,總計,2026-09,8183679,i9203
-export,HK,香港,total,總計,2026-10,7878222,i9203
+export,HK,香港,total,總計,2026-10,7877864,i9203
 export,HK,香港,total,總計,2026-11,7444015,i9203
 export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2024-01,18384,i9203
 export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2024-02,15161,i9203
@@ -1985,7 +1985,7 @@ export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2026-06,45
 export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2026-07,556907,i9203
 export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2026-08,425730,i9203
 export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2026-09,225773,i9203
-export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2026-10,385838,i9203
+export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2026-10,385765,i9203
 export,IN,印度,adp_machines,自動資料處理機及其附屬單元,2026-11,169774,i9203
 export,IN,印度,computer_parts,電腦之零附件,2024-01,8745,i9203
 export,IN,印度,computer_parts,電腦之零附件,2024-02,7854,i9203
@@ -2020,7 +2020,7 @@ export,IN,印度,computer_parts,電腦之零附件,2026-06,15875,i9203
 export,IN,印度,computer_parts,電腦之零附件,2026-07,26109,i9203
 export,IN,印度,computer_parts,電腦之零附件,2026-08,33891,i9203
 export,IN,印度,computer_parts,電腦之零附件,2026-09,29436,i9203
-export,IN,印度,computer_parts,電腦之零附件,2026-10,21414,i9203
+export,IN,印度,computer_parts,電腦之零附件,2026-10,21487,i9203
 export,IN,印度,computer_parts,電腦之零附件,2026-11,14995,i9203
 export,IN,印度,dram,DRAM,2024-01,3365,i9203
 export,IN,印度,dram,DRAM,2024-02,1448,i9203
@@ -2405,7 +2405,7 @@ export,IN,印度,switches_routers,交換器及路由器,2026-06,16487,i9203
 export,IN,印度,switches_routers,交換器及路由器,2026-07,13720,i9203
 export,IN,印度,switches_routers,交換器及路由器,2026-08,16660,i9203
 export,IN,印度,switches_routers,交換器及路由器,2026-09,16273,i9203
-export,IN,印度,switches_routers,交換器及路由器,2026-10,14401,i9203
+export,IN,印度,switches_routers,交換器及路由器,2026-10,14470,i9203
 export,IN,印度,switches_routers,交換器及路由器,2026-11,11602,i9203
 export,IN,印度,total,總計,2024-01,635891,i9203
 export,IN,印度,total,總計,2024-02,552173,i9203
@@ -2440,7 +2440,7 @@ export,IN,印度,total,總計,2026-06,1586819,i9203
 export,IN,印度,total,總計,2026-07,1888341,i9203
 export,IN,印度,total,總計,2026-08,1606346,i9203
 export,IN,印度,total,總計,2026-09,1310929,i9203
-export,IN,印度,total,總計,2026-10,1274182,i9203
+export,IN,印度,total,總計,2026-10,1273782,i9203
 export,IN,印度,total,總計,2026-11,1262609,i9203
 export,JP,日本,adp_machines,自動資料處理機及其附屬單元,2024-01,53873,i9203
 export,JP,日本,adp_machines,自動資料處理機及其附屬單元,2024-02,40786,i9203
@@ -2615,7 +2615,7 @@ export,JP,日本,integrated_circuits,積體電路,2026-06,1473669,i9203
 export,JP,日本,integrated_circuits,積體電路,2026-07,1598282,i9203
 export,JP,日本,integrated_circuits,積體電路,2026-08,2005264,i9203
 export,JP,日本,integrated_circuits,積體電路,2026-09,1447833,i9203
-export,JP,日本,integrated_circuits,積體電路,2026-10,1885765,i9203
+export,JP,日本,integrated_circuits,積體電路,2026-10,1885668,i9203
 export,JP,日本,integrated_circuits,積體電路,2026-11,1925436,i9203
 export,JP,日本,laptops,手提電腦,2024-01,2839,i9203
 export,JP,日本,laptops,手提電腦,2024-02,8472,i9203
@@ -2930,7 +2930,7 @@ export,JP,日本,total,總計,2026-06,3306814,i9203
 export,JP,日本,total,總計,2026-07,3271100,i9203
 export,JP,日本,total,總計,2026-08,3655565,i9203
 export,JP,日本,total,總計,2026-09,3068771,i9203
-export,JP,日本,total,總計,2026-10,3667446,i9203
+export,JP,日本,total,總計,2026-10,3666905,i9203
 export,JP,日本,total,總計,2026-11,3689834,i9203
 export,KR,南韓,adp_machines,自動資料處理機及其附屬單元,2024-01,19925,i9203
 export,KR,南韓,adp_machines,自動資料處理機及其附屬單元,2024-02,10565,i9203
@@ -3105,7 +3105,7 @@ export,KR,南韓,integrated_circuits,積體電路,2026-06,2019676,i9203
 export,KR,南韓,integrated_circuits,積體電路,2026-07,2280565,i9203
 export,KR,南韓,integrated_circuits,積體電路,2026-08,2758049,i9203
 export,KR,南韓,integrated_circuits,積體電路,2026-09,2603606,i9203
-export,KR,南韓,integrated_circuits,積體電路,2026-10,2874244,i9203
+export,KR,南韓,integrated_circuits,積體電路,2026-10,2874239,i9203
 export,KR,南韓,integrated_circuits,積體電路,2026-11,3058585,i9203
 export,KR,南韓,laptops,手提電腦,2024-01,290,i9203
 export,KR,南韓,laptops,手提電腦,2024-02,73,i9203
@@ -3409,7 +3409,7 @@ export,KR,南韓,total,總計,2026-06,2954316,i9203
 export,KR,南韓,total,總計,2026-07,3159700,i9203
 export,KR,南韓,total,總計,2026-08,3690657,i9203
 export,KR,南韓,total,總計,2026-09,3609819,i9203
-export,KR,南韓,total,總計,2026-10,3848095,i9203
+export,KR,南韓,total,總計,2026-10,3848193,i9203
 export,KR,南韓,total,總計,2026-11,4632677,i9203
 export,MX,墨西哥,adp_machines,自動資料處理機及其附屬單元,2024-01,99407,i9203
 export,MX,墨西哥,adp_machines,自動資料處理機及其附屬單元,2024-02,98734,i9203
@@ -3479,7 +3479,7 @@ export,MX,墨西哥,computer_parts,電腦之零附件,2026-06,272376,i9203
 export,MX,墨西哥,computer_parts,電腦之零附件,2026-07,137718,i9203
 export,MX,墨西哥,computer_parts,電腦之零附件,2026-08,143886,i9203
 export,MX,墨西哥,computer_parts,電腦之零附件,2026-09,189519,i9203
-export,MX,墨西哥,computer_parts,電腦之零附件,2026-10,161435,i9203
+export,MX,墨西哥,computer_parts,電腦之零附件,2026-10,161408,i9203
 export,MX,墨西哥,computer_parts,電腦之零附件,2026-11,285906,i9203
 export,MX,墨西哥,dram,DRAM,2024-01,5176,i9203
 export,MX,墨西哥,dram,DRAM,2024-02,3587,i9203
@@ -3853,7 +3853,7 @@ export,MX,墨西哥,total,總計,2026-06,5279285,i9203
 export,MX,墨西哥,total,總計,2026-07,3276146,i9203
 export,MX,墨西哥,total,總計,2026-08,5183473,i9203
 export,MX,墨西哥,total,總計,2026-09,4170491,i9203
-export,MX,墨西哥,total,總計,2026-10,6685568,i9203
+export,MX,墨西哥,total,總計,2026-10,6685653,i9203
 export,MX,墨西哥,total,總計,2026-11,4583432,i9203
 export,MY,馬來西亞,adp_machines,自動資料處理機及其附屬單元,2024-01,72084,i9203
 export,MY,馬來西亞,adp_machines,自動資料處理機及其附屬單元,2024-02,263673,i9203
@@ -3993,7 +3993,7 @@ export,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體�
 export,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,106164,i9203
 export,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,111618,i9203
 export,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,111861,i9203
-export,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,113715,i9203
+export,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,113762,i9203
 export,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,114944,i9203
 export,MY,馬來西亞,integrated_circuits,積體電路,2024-01,744746,i9203
 export,MY,馬來西亞,integrated_circuits,積體電路,2024-02,735758,i9203
@@ -4163,7 +4163,7 @@ export,MY,馬來西亞,printed_circuits,印刷電路,2026-06,49756,i9203
 export,MY,馬來西亞,printed_circuits,印刷電路,2026-07,61832,i9203
 export,MY,馬來西亞,printed_circuits,印刷電路,2026-08,70988,i9203
 export,MY,馬來西亞,printed_circuits,印刷電路,2026-09,65747,i9203
-export,MY,馬來西亞,printed_circuits,印刷電路,2026-10,66191,i9203
+export,MY,馬來西亞,printed_circuits,印刷電路,2026-10,66238,i9203
 export,MY,馬來西亞,printed_circuits,印刷電路,2026-11,65103,i9203
 export,MY,馬來西亞,semiconductor_equipment,半導體設備,2024-01,18900,i9203
 export,MY,馬來西亞,semiconductor_equipment,半導體設備,2024-02,10996,i9203
@@ -4338,7 +4338,7 @@ export,MY,馬來西亞,total,總計,2026-06,3431333,i9203
 export,MY,馬來西亞,total,總計,2026-07,3487742,i9203
 export,MY,馬來西亞,total,總計,2026-08,5319431,i9203
 export,MY,馬來西亞,total,總計,2026-09,5074450,i9203
-export,MY,馬來西亞,total,總計,2026-10,4834562,i9203
+export,MY,馬來西亞,total,總計,2026-10,4837689,i9203
 export,MY,馬來西亞,total,總計,2026-11,5089319,i9203
 export,NL,荷蘭,adp_machines,自動資料處理機及其附屬單元,2024-01,489610,i9203
 export,NL,荷蘭,adp_machines,自動資料處理機及其附屬單元,2024-02,113043,i9203
@@ -4817,7 +4817,7 @@ export,NL,荷蘭,total,總計,2026-06,876581,i9203
 export,NL,荷蘭,total,總計,2026-07,804300,i9203
 export,NL,荷蘭,total,總計,2026-08,1035110,i9203
 export,NL,荷蘭,total,總計,2026-09,824698,i9203
-export,NL,荷蘭,total,總計,2026-10,1094773,i9203
+export,NL,荷蘭,total,總計,2026-10,1093223,i9203
 export,NL,荷蘭,total,總計,2026-11,1130724,i9203
 export,PH,菲律賓,adp_machines,自動資料處理機及其附屬單元,2024-01,1393,i9203
 export,PH,菲律賓,adp_machines,自動資料處理機及其附屬單元,2024-02,1428,i9203
@@ -5273,7 +5273,7 @@ export,PH,菲律賓,total,總計,2026-06,621785,i9203
 export,PH,菲律賓,total,總計,2026-07,570478,i9203
 export,PH,菲律賓,total,總計,2026-08,930441,i9203
 export,PH,菲律賓,total,總計,2026-09,434069,i9203
-export,PH,菲律賓,total,總計,2026-10,661766,i9203
+export,PH,菲律賓,total,總計,2026-10,661767,i9203
 export,PH,菲律賓,total,總計,2026-11,537855,i9203
 export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2024-01,175238,i9203
 export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2024-02,295668,i9203
@@ -5308,7 +5308,7 @@ export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2026-06
 export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2026-07,944646,i9203
 export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2026-08,287911,i9203
 export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2026-09,2120718,i9203
-export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2026-10,2295402,i9203
+export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2026-10,2295479,i9203
 export,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2026-11,914547,i9203
 export,SG,新加坡,computer_parts,電腦之零附件,2024-01,36711,i9203
 export,SG,新加坡,computer_parts,電腦之零附件,2024-02,21293,i9203
@@ -5763,7 +5763,7 @@ export,SG,新加坡,total,總計,2026-06,4776861,i9203
 export,SG,新加坡,total,總計,2026-07,4745772,i9203
 export,SG,新加坡,total,總計,2026-08,3688949,i9203
 export,SG,新加坡,total,總計,2026-09,5742231,i9203
-export,SG,新加坡,total,總計,2026-10,6414212,i9203
+export,SG,新加坡,total,總計,2026-10,6413651,i9203
 export,SG,新加坡,total,總計,2026-11,4840094,i9203
 export,TH,泰國,adp_machines,自動資料處理機及其附屬單元,2024-01,473439,i9203
 export,TH,泰國,adp_machines,自動資料處理機及其附屬單元,2024-02,756906,i9203
@@ -6222,7 +6222,7 @@ export,TH,泰國,total,總計,2026-06,1416763,i9203
 export,TH,泰國,total,總計,2026-07,1520356,i9203
 export,TH,泰國,total,總計,2026-08,1615539,i9203
 export,TH,泰國,total,總計,2026-09,4001952,i9203
-export,TH,泰國,total,總計,2026-10,3174385,i9203
+export,TH,泰國,total,總計,2026-10,3174050,i9203
 export,TH,泰國,total,總計,2026-11,3079076,i9203
 export,US,美國,adp_machines,自動資料處理機及其附屬單元,2024-01,3828500,i9203
 export,US,美國,adp_machines,自動資料處理機及其附屬單元,2024-02,3349917,i9203
@@ -6257,7 +6257,7 @@ export,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-06,15
 export,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-07,14758039,i9203
 export,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-08,14024956,i9203
 export,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-09,18367776,i9203
-export,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-10,22890107,i9203
+export,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-10,22949043,i9203
 export,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-11,22051780,i9203
 export,US,美國,computer_parts,電腦之零附件,2024-01,492730,i9203
 export,US,美國,computer_parts,電腦之零附件,2024-02,427693,i9203
@@ -6292,7 +6292,7 @@ export,US,美國,computer_parts,電腦之零附件,2026-06,1105902,i9203
 export,US,美國,computer_parts,電腦之零附件,2026-07,1194214,i9203
 export,US,美國,computer_parts,電腦之零附件,2026-08,1166204,i9203
 export,US,美國,computer_parts,電腦之零附件,2026-09,837868,i9203
-export,US,美國,computer_parts,電腦之零附件,2026-10,1311086,i9203
+export,US,美國,computer_parts,電腦之零附件,2026-10,1295529,i9203
 export,US,美國,computer_parts,電腦之零附件,2026-11,1546812,i9203
 export,US,美國,dram,DRAM,2024-01,13758,i9203
 export,US,美國,dram,DRAM,2024-02,9229,i9203
@@ -6362,7 +6362,7 @@ export,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路)
 export,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,122641,i9203
 export,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,131422,i9203
 export,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,136128,i9203
-export,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,173808,i9203
+export,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,173698,i9203
 export,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,145466,i9203
 export,US,美國,integrated_circuits,積體電路,2024-01,410473,i9203
 export,US,美國,integrated_circuits,積體電路,2024-02,372270,i9203
@@ -6397,7 +6397,7 @@ export,US,美國,integrated_circuits,積體電路,2026-06,1177465,i9203
 export,US,美國,integrated_circuits,積體電路,2026-07,1130776,i9203
 export,US,美國,integrated_circuits,積體電路,2026-08,1824826,i9203
 export,US,美國,integrated_circuits,積體電路,2026-09,1633904,i9203
-export,US,美國,integrated_circuits,積體電路,2026-10,1953931,i9203
+export,US,美國,integrated_circuits,積體電路,2026-10,1924464,i9203
 export,US,美國,integrated_circuits,積體電路,2026-11,1704498,i9203
 export,US,美國,laptops,手提電腦,2024-01,90123,i9203
 export,US,美國,laptops,手提電腦,2024-02,104364,i9203
@@ -6502,7 +6502,7 @@ export,US,美國,phone_network_parts,手機及網通產品之零件,2026-06,4964
 export,US,美國,phone_network_parts,手機及網通產品之零件,2026-07,359249,i9203
 export,US,美國,phone_network_parts,手機及網通產品之零件,2026-08,476691,i9203
 export,US,美國,phone_network_parts,手機及網通產品之零件,2026-09,720446,i9203
-export,US,美國,phone_network_parts,手機及網通產品之零件,2026-10,397090,i9203
+export,US,美國,phone_network_parts,手機及網通產品之零件,2026-10,397035,i9203
 export,US,美國,phone_network_parts,手機及網通產品之零件,2026-11,556575,i9203
 export,US,美國,printed_circuits,印刷電路,2024-01,74492,i9203
 export,US,美國,printed_circuits,印刷電路,2024-02,49888,i9203
@@ -6537,7 +6537,7 @@ export,US,美國,printed_circuits,印刷電路,2026-06,70978,i9203
 export,US,美國,printed_circuits,印刷電路,2026-07,72014,i9203
 export,US,美國,printed_circuits,印刷電路,2026-08,78023,i9203
 export,US,美國,printed_circuits,印刷電路,2026-09,89739,i9203
-export,US,美國,printed_circuits,印刷電路,2026-10,121002,i9203
+export,US,美國,printed_circuits,印刷電路,2026-10,120945,i9203
 export,US,美國,printed_circuits,印刷電路,2026-11,77282,i9203
 export,US,美國,semiconductor_equipment,半導體設備,2024-01,72785,i9203
 export,US,美國,semiconductor_equipment,半導體設備,2024-02,76591,i9203
@@ -6572,7 +6572,7 @@ export,US,美國,semiconductor_equipment,半導體設備,2026-06,136150,i9203
 export,US,美國,semiconductor_equipment,半導體設備,2026-07,109513,i9203
 export,US,美國,semiconductor_equipment,半導體設備,2026-08,125903,i9203
 export,US,美國,semiconductor_equipment,半導體設備,2026-09,162117,i9203
-export,US,美國,semiconductor_equipment,半導體設備,2026-10,133132,i9203
+export,US,美國,semiconductor_equipment,半導體設備,2026-10,133165,i9203
 export,US,美國,semiconductor_equipment,半導體設備,2026-11,140158,i9203
 export,US,美國,semiconductor_machines,生產半導體等機械,2024-01,53803,i9203
 export,US,美國,semiconductor_machines,生產半導體等機械,2024-02,61711,i9203
@@ -6607,7 +6607,7 @@ export,US,美國,semiconductor_machines,生產半導體等機械,2026-06,114902,
 export,US,美國,semiconductor_machines,生產半導體等機械,2026-07,71085,i9203
 export,US,美國,semiconductor_machines,生產半導體等機械,2026-08,77841,i9203
 export,US,美國,semiconductor_machines,生產半導體等機械,2026-09,106951,i9203
-export,US,美國,semiconductor_machines,生產半導體等機械,2026-10,100755,i9203
+export,US,美國,semiconductor_machines,生產半導體等機械,2026-10,100788,i9203
 export,US,美國,semiconductor_machines,生產半導體等機械,2026-11,97641,i9203
 export,US,美國,storage_media,儲存媒體,2024-01,122974,i9203
 export,US,美國,storage_media,儲存媒體,2024-02,121145,i9203
@@ -6642,7 +6642,7 @@ export,US,美國,storage_media,儲存媒體,2026-06,858505,i9203
 export,US,美國,storage_media,儲存媒體,2026-07,1189370,i9203
 export,US,美國,storage_media,儲存媒體,2026-08,1236968,i9203
 export,US,美國,storage_media,儲存媒體,2026-09,1087117,i9203
-export,US,美國,storage_media,儲存媒體,2026-10,1177472,i9203
+export,US,美國,storage_media,儲存媒體,2026-10,1193084,i9203
 export,US,美國,storage_media,儲存媒體,2026-11,1470282,i9203
 export,US,美國,switches_routers,交換器及路由器,2024-01,231446,i9203
 export,US,美國,switches_routers,交換器及路由器,2024-02,232307,i9203
@@ -6677,7 +6677,7 @@ export,US,美國,switches_routers,交換器及路由器,2026-06,995339,i9203
 export,US,美國,switches_routers,交換器及路由器,2026-07,975245,i9203
 export,US,美國,switches_routers,交換器及路由器,2026-08,933740,i9203
 export,US,美國,switches_routers,交換器及路由器,2026-09,973470,i9203
-export,US,美國,switches_routers,交換器及路由器,2026-10,1204055,i9203
+export,US,美國,switches_routers,交換器及路由器,2026-10,1204053,i9203
 export,US,美國,switches_routers,交換器及路由器,2026-11,1347551,i9203
 export,US,美國,total,總計,2024-01,8396552,i9203
 export,US,美國,total,總計,2024-02,7107707,i9203
@@ -6712,7 +6712,7 @@ export,US,美國,total,總計,2026-06,23283159,i9203
 export,US,美國,total,總計,2026-07,23337171,i9203
 export,US,美國,total,總計,2026-08,23664727,i9203
 export,US,美國,total,總計,2026-09,27460180,i9203
-export,US,美國,total,總計,2026-10,32932920,i9203
+export,US,美國,total,總計,2026-10,32932685,i9203
 export,US,美國,total,總計,2026-11,33006647,i9203
 export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2024-01,3034,i9203
 export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2024-02,1869,i9203
@@ -6747,7 +6747,7 @@ export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-06,16
 export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-07,15099,i9203
 export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-08,24558,i9203
 export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-09,38522,i9203
-export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-10,21604,i9203
+export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-10,21602,i9203
 export,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-11,50940,i9203
 export,VN,越南,computer_parts,電腦之零附件,2024-01,13756,i9203
 export,VN,越南,computer_parts,電腦之零附件,2024-02,13817,i9203
@@ -6782,7 +6782,7 @@ export,VN,越南,computer_parts,電腦之零附件,2026-06,47287,i9203
 export,VN,越南,computer_parts,電腦之零附件,2026-07,62018,i9203
 export,VN,越南,computer_parts,電腦之零附件,2026-08,67218,i9203
 export,VN,越南,computer_parts,電腦之零附件,2026-09,47746,i9203
-export,VN,越南,computer_parts,電腦之零附件,2026-10,49784,i9203
+export,VN,越南,computer_parts,電腦之零附件,2026-10,49785,i9203
 export,VN,越南,computer_parts,電腦之零附件,2026-11,41640,i9203
 export,VN,越南,dram,DRAM,2024-01,8922,i9203
 export,VN,越南,dram,DRAM,2024-02,5904,i9203
@@ -7179,7 +7179,7 @@ export,VN,越南,total,總計,2026-06,2289321,i9203
 export,VN,越南,total,總計,2026-07,2587401,i9203
 export,VN,越南,total,總計,2026-08,3093629,i9203
 export,VN,越南,total,總計,2026-09,3093541,i9203
-export,VN,越南,total,總計,2026-10,2902860,i9203
+export,VN,越南,total,總計,2026-10,2905079,i9203
 export,VN,越南,total,總計,2026-11,2885798,i9203
 export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2024-01,5624753,i9203
 export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2024-02,5302015,i9203
@@ -7214,7 +7214,7 @@ export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-06
 export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-07,22766030,i9203
 export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-08,23857642,i9203
 export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-09,30035593,i9203
-export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-10,37617437,i9203
+export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-10,37676375,i9203
 export,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-11,30662282,i9203
 export,WORLD,全球,computer_parts,電腦之零附件,2024-01,1162058,i9203
 export,WORLD,全球,computer_parts,電腦之零附件,2024-02,926269,i9203
@@ -7249,7 +7249,7 @@ export,WORLD,全球,computer_parts,電腦之零附件,2026-06,2637764,i9203
 export,WORLD,全球,computer_parts,電腦之零附件,2026-07,2815941,i9203
 export,WORLD,全球,computer_parts,電腦之零附件,2026-08,2940977,i9203
 export,WORLD,全球,computer_parts,電腦之零附件,2026-09,2645792,i9203
-export,WORLD,全球,computer_parts,電腦之零附件,2026-10,3629140,i9203
+export,WORLD,全球,computer_parts,電腦之零附件,2026-10,3614147,i9203
 export,WORLD,全球,computer_parts,電腦之零附件,2026-11,3939565,i9203
 export,WORLD,全球,dram,DRAM,2024-01,768800,i9203
 export,WORLD,全球,dram,DRAM,2024-02,606021,i9203
@@ -7284,7 +7284,7 @@ export,WORLD,全球,dram,DRAM,2026-06,3126997,i9203
 export,WORLD,全球,dram,DRAM,2026-07,4053872,i9203
 export,WORLD,全球,dram,DRAM,2026-08,5888562,i9203
 export,WORLD,全球,dram,DRAM,2026-09,4295889,i9203
-export,WORLD,全球,dram,DRAM,2026-10,4896870,i9203
+export,WORLD,全球,dram,DRAM,2026-10,4899608,i9203
 export,WORLD,全球,dram,DRAM,2026-11,5438382,i9203
 export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,1046896,i9203
 export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,775997,i9203
@@ -7319,7 +7319,7 @@ export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電�
 export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,1428922,i9203
 export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,1413511,i9203
 export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,1391316,i9203
-export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,1517225,i9203
+export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,1518358,i9203
 export,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,1453894,i9203
 export,WORLD,全球,integrated_circuits,積體電路,2024-01,12520080,i9203
 export,WORLD,全球,integrated_circuits,積體電路,2024-02,10811635,i9203
@@ -7354,7 +7354,7 @@ export,WORLD,全球,integrated_circuits,積體電路,2026-06,24107127,i9203
 export,WORLD,全球,integrated_circuits,積體電路,2026-07,26306461,i9203
 export,WORLD,全球,integrated_circuits,積體電路,2026-08,30763834,i9203
 export,WORLD,全球,integrated_circuits,積體電路,2026-09,29704077,i9203
-export,WORLD,全球,integrated_circuits,積體電路,2026-10,31166259,i9203
+export,WORLD,全球,integrated_circuits,積體電路,2026-10,31136705,i9203
 export,WORLD,全球,integrated_circuits,積體電路,2026-11,32036391,i9203
 export,WORLD,全球,laptops,手提電腦,2024-01,130524,i9203
 export,WORLD,全球,laptops,手提電腦,2024-02,145403,i9203
@@ -7459,7 +7459,7 @@ export,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-06,8
 export,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-07,644407,i9203
 export,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-08,726669,i9203
 export,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-09,1021822,i9203
-export,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-10,772651,i9203
+export,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-10,772661,i9203
 export,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-11,857565,i9203
 export,WORLD,全球,printed_circuits,印刷電路,2024-01,438045,i9203
 export,WORLD,全球,printed_circuits,印刷電路,2024-02,320970,i9203
@@ -7494,7 +7494,7 @@ export,WORLD,全球,printed_circuits,印刷電路,2026-06,526818,i9203
 export,WORLD,全球,printed_circuits,印刷電路,2026-07,579356,i9203
 export,WORLD,全球,printed_circuits,印刷電路,2026-08,585549,i9203
 export,WORLD,全球,printed_circuits,印刷電路,2026-09,555827,i9203
-export,WORLD,全球,printed_circuits,印刷電路,2026-10,668081,i9203
+export,WORLD,全球,printed_circuits,印刷電路,2026-10,669831,i9203
 export,WORLD,全球,printed_circuits,印刷電路,2026-11,601247,i9203
 export,WORLD,全球,semiconductor_equipment,半導體設備,2024-01,496575,i9203
 export,WORLD,全球,semiconductor_equipment,半導體設備,2024-02,370090,i9203
@@ -7529,7 +7529,7 @@ export,WORLD,全球,semiconductor_equipment,半導體設備,2026-06,877746,i9203
 export,WORLD,全球,semiconductor_equipment,半導體設備,2026-07,982477,i9203
 export,WORLD,全球,semiconductor_equipment,半導體設備,2026-08,923843,i9203
 export,WORLD,全球,semiconductor_equipment,半導體設備,2026-09,943288,i9203
-export,WORLD,全球,semiconductor_equipment,半導體設備,2026-10,1027103,i9203
+export,WORLD,全球,semiconductor_equipment,半導體設備,2026-10,1028504,i9203
 export,WORLD,全球,semiconductor_equipment,半導體設備,2026-11,1087479,i9203
 export,WORLD,全球,semiconductor_machines,生產半導體等機械,2024-01,370187,i9203
 export,WORLD,全球,semiconductor_machines,生產半導體等機械,2024-02,267667,i9203
@@ -7564,7 +7564,7 @@ export,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-06,6367
 export,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-07,709174,i9203
 export,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-08,645110,i9203
 export,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-09,701801,i9203
-export,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-10,788659,i9203
+export,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-10,790060,i9203
 export,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-11,849777,i9203
 export,WORLD,全球,storage_media,儲存媒體,2024-01,742990,i9203
 export,WORLD,全球,storage_media,儲存媒體,2024-02,638667,i9203
@@ -7599,7 +7599,7 @@ export,WORLD,全球,storage_media,儲存媒體,2026-06,2267821,i9203
 export,WORLD,全球,storage_media,儲存媒體,2026-07,2419358,i9203
 export,WORLD,全球,storage_media,儲存媒體,2026-08,2706523,i9203
 export,WORLD,全球,storage_media,儲存媒體,2026-09,2569891,i9203
-export,WORLD,全球,storage_media,儲存媒體,2026-10,2564752,i9203
+export,WORLD,全球,storage_media,儲存媒體,2026-10,2580364,i9203
 export,WORLD,全球,storage_media,儲存媒體,2026-11,3170604,i9203
 export,WORLD,全球,switches_routers,交換器及路由器,2024-01,553550,i9203
 export,WORLD,全球,switches_routers,交換器及路由器,2024-02,496707,i9203
@@ -7634,7 +7634,7 @@ export,WORLD,全球,switches_routers,交換器及路由器,2026-06,1769722,i9203
 export,WORLD,全球,switches_routers,交換器及路由器,2026-07,1721141,i9203
 export,WORLD,全球,switches_routers,交換器及路由器,2026-08,1877495,i9203
 export,WORLD,全球,switches_routers,交換器及路由器,2026-09,1973199,i9203
-export,WORLD,全球,switches_routers,交換器及路由器,2026-10,2059284,i9203
+export,WORLD,全球,switches_routers,交換器及路由器,2026-10,2059351,i9203
 export,WORLD,全球,switches_routers,交換器及路由器,2026-11,2157712,i9203
 export,WORLD,全球,total,總計,2024-01,37082467,i9203
 export,WORLD,全球,total,總計,2024-02,31417945,i9203
@@ -7669,7 +7669,7 @@ export,WORLD,全球,total,總計,2026-06,74813004,i9203
 export,WORLD,全球,total,總計,2026-07,75293589,i9203
 export,WORLD,全球,total,總計,2026-08,82381100,i9203
 export,WORLD,全球,total,總計,2026-09,87216206,i9203
-export,WORLD,全球,total,總計,2026-10,96760189,i9203
+export,WORLD,全球,total,總計,2026-10,96755313,i9203
 export,WORLD,全球,total,總計,2026-11,92731854,i9203
 import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2024-01,250836,i9204
 import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2024-02,137116,i9204
@@ -7704,7 +7704,7 @@ import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2026
 import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2026-07,328266,i9204
 import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2026-08,278922,i9204
 import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2026-09,312393,i9204
-import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2026-10,269602,i9204
+import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2026-10,269616,i9204
 import,CN,中國大陸,adp_machines,自動資料處理機及其附屬單元,2026-11,304331,i9204
 import,CN,中國大陸,computer_parts,電腦之零附件,2024-01,324093,i9204
 import,CN,中國大陸,computer_parts,電腦之零附件,2024-02,172573,i9204
@@ -7739,7 +7739,7 @@ import,CN,中國大陸,computer_parts,電腦之零附件,2026-06,512514,i9204
 import,CN,中國大陸,computer_parts,電腦之零附件,2026-07,542733,i9204
 import,CN,中國大陸,computer_parts,電腦之零附件,2026-08,884593,i9204
 import,CN,中國大陸,computer_parts,電腦之零附件,2026-09,893028,i9204
-import,CN,中國大陸,computer_parts,電腦之零附件,2026-10,722231,i9204
+import,CN,中國大陸,computer_parts,電腦之零附件,2026-10,722234,i9204
 import,CN,中國大陸,computer_parts,電腦之零附件,2026-11,814130,i9204
 import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,469196,i9204
 import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,287068,i9204
@@ -7774,7 +7774,7 @@ import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體�
 import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,794961,i9204
 import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,871475,i9204
 import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,917546,i9204
-import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,911493,i9204
+import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,911494,i9204
 import,CN,中國大陸,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,1171594,i9204
 import,CN,中國大陸,integrated_circuits,積體電路,2024-01,1653063,i9204
 import,CN,中國大陸,integrated_circuits,積體電路,2024-02,1101627,i9204
@@ -8019,7 +8019,7 @@ import,CN,中國大陸,semiconductor_equipment,半導體設備,2026-06,117521,i9
 import,CN,中國大陸,semiconductor_equipment,半導體設備,2026-07,104083,i9204
 import,CN,中國大陸,semiconductor_equipment,半導體設備,2026-08,93704,i9204
 import,CN,中國大陸,semiconductor_equipment,半導體設備,2026-09,85685,i9204
-import,CN,中國大陸,semiconductor_equipment,半導體設備,2026-10,113169,i9204
+import,CN,中國大陸,semiconductor_equipment,半導體設備,2026-10,113009,i9204
 import,CN,中國大陸,semiconductor_equipment,半導體設備,2026-11,158059,i9204
 import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2024-01,31510,i9204
 import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2024-02,27339,i9204
@@ -8054,7 +8054,7 @@ import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-06,9
 import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-07,86318,i9204
 import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-08,75926,i9204
 import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-09,61378,i9204
-import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-10,83885,i9204
+import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-10,83725,i9204
 import,CN,中國大陸,semiconductor_machines,生產半導體等機械,2026-11,120684,i9204
 import,CN,中國大陸,storage_media,儲存媒體,2024-01,75390,i9204
 import,CN,中國大陸,storage_media,儲存媒體,2024-02,49876,i9204
@@ -8159,7 +8159,7 @@ import,CN,中國大陸,total,總計,2026-06,11058265,i9204
 import,CN,中國大陸,total,總計,2026-07,11427355,i9204
 import,CN,中國大陸,total,總計,2026-08,12544084,i9204
 import,CN,中國大陸,total,總計,2026-09,13384590,i9204
-import,CN,中國大陸,total,總計,2026-10,12642109,i9204
+import,CN,中國大陸,total,總計,2026-10,12641693,i9204
 import,CN,中國大陸,total,總計,2026-11,15198467,i9204
 import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2024-01,1105,i9204
 import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2024-02,775,i9204
@@ -8194,7 +8194,7 @@ import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2026-06,19
 import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2026-07,2439,i9204
 import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2026-08,1601,i9204
 import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2026-09,1599,i9204
-import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2026-10,2119,i9204
+import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2026-10,2077,i9204
 import,DE,德國,adp_machines,自動資料處理機及其附屬單元,2026-11,3188,i9204
 import,DE,德國,computer_parts,電腦之零附件,2024-01,530,i9204
 import,DE,德國,computer_parts,電腦之零附件,2024-02,259,i9204
@@ -8624,7 +8624,7 @@ import,DE,德國,total,總計,2026-06,1352733,i9204
 import,DE,德國,total,總計,2026-07,1122193,i9204
 import,DE,德國,total,總計,2026-08,1427281,i9204
 import,DE,德國,total,總計,2026-09,1398496,i9204
-import,DE,德國,total,總計,2026-10,1152838,i9204
+import,DE,德國,total,總計,2026-10,1153189,i9204
 import,DE,德國,total,總計,2026-11,1668028,i9204
 import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2024-01,9383,i9204
 import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2024-02,5329,i9204
@@ -8659,7 +8659,7 @@ import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2026-06,21
 import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2026-07,343235,i9204
 import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2026-08,126840,i9204
 import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2026-09,52876,i9204
-import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2026-10,220505,i9204
+import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2026-10,220463,i9204
 import,EU,歐盟,adp_machines,自動資料處理機及其附屬單元,2026-11,36653,i9204
 import,EU,歐盟,computer_parts,電腦之零附件,2024-01,1455,i9204
 import,EU,歐盟,computer_parts,電腦之零附件,2024-02,907,i9204
@@ -9096,7 +9096,7 @@ import,EU,歐盟,total,總計,2026-06,4603669,i9204
 import,EU,歐盟,total,總計,2026-07,4128448,i9204
 import,EU,歐盟,total,總計,2026-08,4244391,i9204
 import,EU,歐盟,total,總計,2026-09,4317576,i9204
-import,EU,歐盟,total,總計,2026-10,4117723,i9204
+import,EU,歐盟,total,總計,2026-10,4118115,i9204
 import,EU,歐盟,total,總計,2026-11,4761943,i9204
 import,HK,香港,adp_machines,自動資料處理機及其附屬單元,2024-01,10,i9204
 import,HK,香港,adp_machines,自動資料處理機及其附屬單元,2024-02,6,i9204
@@ -9516,7 +9516,7 @@ import,HK,香港,total,總計,2026-06,150321,i9204
 import,HK,香港,total,總計,2026-07,126961,i9204
 import,HK,香港,total,總計,2026-08,136555,i9204
 import,HK,香港,total,總計,2026-09,111353,i9204
-import,HK,香港,total,總計,2026-10,191029,i9204
+import,HK,香港,total,總計,2026-10,190988,i9204
 import,HK,香港,total,總計,2026-11,197142,i9204
 import,IN,印度,adp_machines,自動資料處理機及其附屬單元,2024-01,67,i9204
 import,IN,印度,adp_machines,自動資料處理機及其附屬單元,2024-02,5,i9204
@@ -9968,7 +9968,7 @@ import,IN,印度,total,總計,2026-06,353516,i9204
 import,IN,印度,total,總計,2026-07,469937,i9204
 import,IN,印度,total,總計,2026-08,337338,i9204
 import,IN,印度,total,總計,2026-09,395667,i9204
-import,IN,印度,total,總計,2026-10,594461,i9204
+import,IN,印度,total,總計,2026-10,594454,i9204
 import,IN,印度,total,總計,2026-11,482277,i9204
 import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2024-01,2224,i9204
 import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2024-02,2382,i9204
@@ -10003,7 +10003,7 @@ import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2026-06,25
 import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2026-07,2224,i9204
 import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2026-08,2153,i9204
 import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2026-09,2300,i9204
-import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2026-10,2682,i9204
+import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2026-10,2680,i9204
 import,JP,日本,adp_machines,自動資料處理機及其附屬單元,2026-11,2533,i9204
 import,JP,日本,computer_parts,電腦之零附件,2024-01,1396,i9204
 import,JP,日本,computer_parts,電腦之零附件,2024-02,3129,i9204
@@ -10073,7 +10073,7 @@ import,JP,日本,electronic_components_ex_ic,電子零組件(不含積體電路)
 import,JP,日本,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,324976,i9204
 import,JP,日本,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,360968,i9204
 import,JP,日本,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,353568,i9204
-import,JP,日本,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,389151,i9204
+import,JP,日本,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,389152,i9204
 import,JP,日本,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,428419,i9204
 import,JP,日本,integrated_circuits,積體電路,2024-01,672577,i9204
 import,JP,日本,integrated_circuits,積體電路,2024-02,595013,i9204
@@ -10108,7 +10108,7 @@ import,JP,日本,integrated_circuits,積體電路,2026-06,1883157,i9204
 import,JP,日本,integrated_circuits,積體電路,2026-07,1499008,i9204
 import,JP,日本,integrated_circuits,積體電路,2026-08,1481065,i9204
 import,JP,日本,integrated_circuits,積體電路,2026-09,2114273,i9204
-import,JP,日本,integrated_circuits,積體電路,2026-10,1794826,i9204
+import,JP,日本,integrated_circuits,積體電路,2026-10,1794824,i9204
 import,JP,日本,integrated_circuits,積體電路,2026-11,1580453,i9204
 import,JP,日本,laptops,手提電腦,2024-01,182,i9204
 import,JP,日本,laptops,手提電腦,2024-02,220,i9204
@@ -10371,7 +10371,7 @@ import,JP,日本,storage_media,儲存媒體,2026-06,5791,i9204
 import,JP,日本,storage_media,儲存媒體,2026-07,6237,i9204
 import,JP,日本,storage_media,儲存媒體,2026-08,5358,i9204
 import,JP,日本,storage_media,儲存媒體,2026-09,10373,i9204
-import,JP,日本,storage_media,儲存媒體,2026-10,6016,i9204
+import,JP,日本,storage_media,儲存媒體,2026-10,6008,i9204
 import,JP,日本,storage_media,儲存媒體,2026-11,6185,i9204
 import,JP,日本,switches_routers,交換器及路由器,2024-01,1879,i9204
 import,JP,日本,switches_routers,交換器及路由器,2024-02,702,i9204
@@ -10406,7 +10406,7 @@ import,JP,日本,switches_routers,交換器及路由器,2026-06,568,i9204
 import,JP,日本,switches_routers,交換器及路由器,2026-07,1153,i9204
 import,JP,日本,switches_routers,交換器及路由器,2026-08,740,i9204
 import,JP,日本,switches_routers,交換器及路由器,2026-09,668,i9204
-import,JP,日本,switches_routers,交換器及路由器,2026-10,731,i9204
+import,JP,日本,switches_routers,交換器及路由器,2026-10,729,i9204
 import,JP,日本,switches_routers,交換器及路由器,2026-11,671,i9204
 import,JP,日本,total,總計,2024-01,3571866,i9204
 import,JP,日本,total,總計,2024-02,3145344,i9204
@@ -10441,7 +10441,7 @@ import,JP,日本,total,總計,2026-06,6668074,i9204
 import,JP,日本,total,總計,2026-07,5693075,i9204
 import,JP,日本,total,總計,2026-08,5702383,i9204
 import,JP,日本,total,總計,2026-09,6425589,i9204
-import,JP,日本,total,總計,2026-10,6203265,i9204
+import,JP,日本,total,總計,2026-10,6211442,i9204
 import,JP,日本,total,總計,2026-11,6534945,i9204
 import,KR,南韓,adp_machines,自動資料處理機及其附屬單元,2024-01,588,i9204
 import,KR,南韓,adp_machines,自動資料處理機及其附屬單元,2024-02,1951,i9204
@@ -10511,7 +10511,7 @@ import,KR,南韓,computer_parts,電腦之零附件,2026-06,544408,i9204
 import,KR,南韓,computer_parts,電腦之零附件,2026-07,235324,i9204
 import,KR,南韓,computer_parts,電腦之零附件,2026-08,426440,i9204
 import,KR,南韓,computer_parts,電腦之零附件,2026-09,776329,i9204
-import,KR,南韓,computer_parts,電腦之零附件,2026-10,601813,i9204
+import,KR,南韓,computer_parts,電腦之零附件,2026-10,601854,i9204
 import,KR,南韓,computer_parts,電腦之零附件,2026-11,1007289,i9204
 import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,73116,i9204
 import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,58480,i9204
@@ -10546,7 +10546,7 @@ import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路)
 import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,92474,i9204
 import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,105986,i9204
 import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,110543,i9204
-import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,103413,i9204
+import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,103412,i9204
 import,KR,南韓,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,143732,i9204
 import,KR,南韓,integrated_circuits,積體電路,2024-01,2057108,i9204
 import,KR,南韓,integrated_circuits,積體電路,2024-02,1124786,i9204
@@ -10581,7 +10581,7 @@ import,KR,南韓,integrated_circuits,積體電路,2026-06,8109998,i9204
 import,KR,南韓,integrated_circuits,積體電路,2026-07,7783200,i9204
 import,KR,南韓,integrated_circuits,積體電路,2026-08,7218652,i9204
 import,KR,南韓,integrated_circuits,積體電路,2026-09,9263335,i9204
-import,KR,南韓,integrated_circuits,積體電路,2026-10,10508148,i9204
+import,KR,南韓,integrated_circuits,積體電路,2026-10,10508103,i9204
 import,KR,南韓,integrated_circuits,積體電路,2026-11,10909624,i9204
 import,KR,南韓,laptops,手提電腦,2024-01,43,i9204
 import,KR,南韓,laptops,手提電腦,2024-02,42,i9204
@@ -10929,7 +10929,7 @@ import,KR,南韓,total,總計,2026-06,10196606,i9204
 import,KR,南韓,total,總計,2026-07,9407445,i9204
 import,KR,南韓,total,總計,2026-08,9169587,i9204
 import,KR,南韓,total,總計,2026-09,11624520,i9204
-import,KR,南韓,total,總計,2026-10,12999208,i9204
+import,KR,南韓,total,總計,2026-10,12999215,i9204
 import,KR,南韓,total,總計,2026-11,13914320,i9204
 import,MX,墨西哥,adp_machines,自動資料處理機及其附屬單元,2024-01,4759,i9204
 import,MX,墨西哥,adp_machines,自動資料處理機及其附屬單元,2024-02,3240,i9204
@@ -11034,7 +11034,7 @@ import,MX,墨西哥,electronic_components_ex_ic,電子零組件(不含積體電�
 import,MX,墨西哥,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,11059,i9204
 import,MX,墨西哥,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,10820,i9204
 import,MX,墨西哥,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,10475,i9204
-import,MX,墨西哥,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,10405,i9204
+import,MX,墨西哥,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,10406,i9204
 import,MX,墨西哥,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,10814,i9204
 import,MX,墨西哥,integrated_circuits,積體電路,2024-01,31497,i9204
 import,MX,墨西哥,integrated_circuits,積體電路,2024-02,18698,i9204
@@ -11362,7 +11362,7 @@ import,MX,墨西哥,total,總計,2026-06,275538,i9204
 import,MX,墨西哥,total,總計,2026-07,205063,i9204
 import,MX,墨西哥,total,總計,2026-08,341591,i9204
 import,MX,墨西哥,total,總計,2026-09,374454,i9204
-import,MX,墨西哥,total,總計,2026-10,546695,i9204
+import,MX,墨西哥,total,總計,2026-10,546698,i9204
 import,MX,墨西哥,total,總計,2026-11,693176,i9204
 import,MY,馬來西亞,adp_machines,自動資料處理機及其附屬單元,2024-01,7436,i9204
 import,MY,馬來西亞,adp_machines,自動資料處理機及其附屬單元,2024-02,6627,i9204
@@ -11432,7 +11432,7 @@ import,MY,馬來西亞,computer_parts,電腦之零附件,2026-06,323655,i9204
 import,MY,馬來西亞,computer_parts,電腦之零附件,2026-07,409768,i9204
 import,MY,馬來西亞,computer_parts,電腦之零附件,2026-08,874365,i9204
 import,MY,馬來西亞,computer_parts,電腦之零附件,2026-09,349125,i9204
-import,MY,馬來西亞,computer_parts,電腦之零附件,2026-10,1733982,i9204
+import,MY,馬來西亞,computer_parts,電腦之零附件,2026-10,1728150,i9204
 import,MY,馬來西亞,computer_parts,電腦之零附件,2026-11,2382918,i9204
 import,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,45223,i9204
 import,MY,馬來西亞,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,28264,i9204
@@ -11502,7 +11502,7 @@ import,MY,馬來西亞,integrated_circuits,積體電路,2026-06,484818,i9204
 import,MY,馬來西亞,integrated_circuits,積體電路,2026-07,396274,i9204
 import,MY,馬來西亞,integrated_circuits,積體電路,2026-08,654702,i9204
 import,MY,馬來西亞,integrated_circuits,積體電路,2026-09,763234,i9204
-import,MY,馬來西亞,integrated_circuits,積體電路,2026-10,531531,i9204
+import,MY,馬來西亞,integrated_circuits,積體電路,2026-10,537370,i9204
 import,MY,馬來西亞,integrated_circuits,積體電路,2026-11,481567,i9204
 import,MY,馬來西亞,laptops,手提電腦,2024-01,8,i9204
 import,MY,馬來西亞,laptops,手提電腦,2024-02,393,i9204
@@ -11710,7 +11710,7 @@ import,MY,馬來西亞,semiconductor_equipment,半導體設備,2026-06,803059,i9
 import,MY,馬來西亞,semiconductor_equipment,半導體設備,2026-07,657691,i9204
 import,MY,馬來西亞,semiconductor_equipment,半導體設備,2026-08,640989,i9204
 import,MY,馬來西亞,semiconductor_equipment,半導體設備,2026-09,650016,i9204
-import,MY,馬來西亞,semiconductor_equipment,半導體設備,2026-10,708823,i9204
+import,MY,馬來西亞,semiconductor_equipment,半導體設備,2026-10,708825,i9204
 import,MY,馬來西亞,semiconductor_equipment,半導體設備,2026-11,814545,i9204
 import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2024-01,17841,i9204
 import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2024-02,19833,i9204
@@ -11745,7 +11745,7 @@ import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2026-06,3
 import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2026-07,261435,i9204
 import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2026-08,198490,i9204
 import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2026-09,212278,i9204
-import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2026-10,307070,i9204
+import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2026-10,307072,i9204
 import,MY,馬來西亞,semiconductor_machines,生產半導體等機械,2026-11,290903,i9204
 import,MY,馬來西亞,storage_media,儲存媒體,2024-01,10667,i9204
 import,MY,馬來西亞,storage_media,儲存媒體,2024-02,11677,i9204
@@ -11850,7 +11850,7 @@ import,MY,馬來西亞,total,總計,2026-06,2639906,i9204
 import,MY,馬來西亞,total,總計,2026-07,2271400,i9204
 import,MY,馬來西亞,total,總計,2026-08,3324503,i9204
 import,MY,馬來西亞,total,總計,2026-09,2818231,i9204
-import,MY,馬來西亞,total,總計,2026-10,4208571,i9204
+import,MY,馬來西亞,total,總計,2026-10,4208590,i9204
 import,MY,馬來西亞,total,總計,2026-11,5129432,i9204
 import,NL,荷蘭,adp_machines,自動資料處理機及其附屬單元,2024-01,1932,i9204
 import,NL,荷蘭,adp_machines,自動資料處理機及其附屬單元,2024-02,1440,i9204
@@ -12269,7 +12269,7 @@ import,NL,荷蘭,total,總計,2026-06,1610209,i9204
 import,NL,荷蘭,total,總計,2026-07,858709,i9204
 import,NL,荷蘭,total,總計,2026-08,794838,i9204
 import,NL,荷蘭,total,總計,2026-09,1391987,i9204
-import,NL,荷蘭,total,總計,2026-10,588940,i9204
+import,NL,荷蘭,total,總計,2026-10,588981,i9204
 import,NL,荷蘭,total,總計,2026-11,1061587,i9204
 import,PH,菲律賓,adp_machines,自動資料處理機及其附屬單元,2024-01,15276,i9204
 import,PH,菲律賓,adp_machines,自動資料處理機及其附屬單元,2024-02,21765,i9204
@@ -12339,7 +12339,7 @@ import,PH,菲律賓,computer_parts,電腦之零附件,2026-06,104283,i9204
 import,PH,菲律賓,computer_parts,電腦之零附件,2026-07,50888,i9204
 import,PH,菲律賓,computer_parts,電腦之零附件,2026-08,276900,i9204
 import,PH,菲律賓,computer_parts,電腦之零附件,2026-09,347980,i9204
-import,PH,菲律賓,computer_parts,電腦之零附件,2026-10,155508,i9204
+import,PH,菲律賓,computer_parts,電腦之零附件,2026-10,158659,i9204
 import,PH,菲律賓,computer_parts,電腦之零附件,2026-11,355288,i9204
 import,PH,菲律賓,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,17451,i9204
 import,PH,菲律賓,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,13474,i9204
@@ -12409,7 +12409,7 @@ import,PH,菲律賓,integrated_circuits,積體電路,2026-06,96002,i9204
 import,PH,菲律賓,integrated_circuits,積體電路,2026-07,102464,i9204
 import,PH,菲律賓,integrated_circuits,積體電路,2026-08,187478,i9204
 import,PH,菲律賓,integrated_circuits,積體電路,2026-09,117252,i9204
-import,PH,菲律賓,integrated_circuits,積體電路,2026-10,110532,i9204
+import,PH,菲律賓,integrated_circuits,積體電路,2026-10,107816,i9204
 import,PH,菲律賓,integrated_circuits,積體電路,2026-11,107004,i9204
 import,PH,菲律賓,laptops,手提電腦,2024-03,2,i9204
 import,PH,菲律賓,laptops,手提電腦,2024-07,10,i9204
@@ -12697,7 +12697,7 @@ import,PH,菲律賓,total,總計,2026-06,381527,i9204
 import,PH,菲律賓,total,總計,2026-07,322509,i9204
 import,PH,菲律賓,total,總計,2026-08,674382,i9204
 import,PH,菲律賓,total,總計,2026-09,685706,i9204
-import,PH,菲律賓,total,總計,2026-10,433359,i9204
+import,PH,菲律賓,total,總計,2026-10,433333,i9204
 import,PH,菲律賓,total,總計,2026-11,638793,i9204
 import,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2024-01,25797,i9204
 import,SG,新加坡,adp_machines,自動資料處理機及其附屬單元,2024-02,15473,i9204
@@ -13005,7 +13005,7 @@ import,SG,新加坡,semiconductor_equipment,半導體設備,2026-06,671974,i9204
 import,SG,新加坡,semiconductor_equipment,半導體設備,2026-07,653225,i9204
 import,SG,新加坡,semiconductor_equipment,半導體設備,2026-08,415352,i9204
 import,SG,新加坡,semiconductor_equipment,半導體設備,2026-09,477119,i9204
-import,SG,新加坡,semiconductor_equipment,半導體設備,2026-10,784409,i9204
+import,SG,新加坡,semiconductor_equipment,半導體設備,2026-10,784226,i9204
 import,SG,新加坡,semiconductor_equipment,半導體設備,2026-11,670822,i9204
 import,SG,新加坡,semiconductor_machines,生產半導體等機械,2024-01,108173,i9204
 import,SG,新加坡,semiconductor_machines,生產半導體等機械,2024-02,57638,i9204
@@ -13040,7 +13040,7 @@ import,SG,新加坡,semiconductor_machines,生產半導體等機械,2026-06,5040
 import,SG,新加坡,semiconductor_machines,生產半導體等機械,2026-07,482864,i9204
 import,SG,新加坡,semiconductor_machines,生產半導體等機械,2026-08,314941,i9204
 import,SG,新加坡,semiconductor_machines,生產半導體等機械,2026-09,349689,i9204
-import,SG,新加坡,semiconductor_machines,生產半導體等機械,2026-10,605618,i9204
+import,SG,新加坡,semiconductor_machines,生產半導體等機械,2026-10,605435,i9204
 import,SG,新加坡,semiconductor_machines,生產半導體等機械,2026-11,559492,i9204
 import,SG,新加坡,storage_media,儲存媒體,2024-01,6465,i9204
 import,SG,新加坡,storage_media,儲存媒體,2024-02,3890,i9204
@@ -13145,7 +13145,7 @@ import,SG,新加坡,total,總計,2026-06,2235889,i9204
 import,SG,新加坡,total,總計,2026-07,2290901,i9204
 import,SG,新加坡,total,總計,2026-08,1757378,i9204
 import,SG,新加坡,total,總計,2026-09,2069578,i9204
-import,SG,新加坡,total,總計,2026-10,2484622,i9204
+import,SG,新加坡,total,總計,2026-10,2484621,i9204
 import,SG,新加坡,total,總計,2026-11,3017187,i9204
 import,TH,泰國,adp_machines,自動資料處理機及其附屬單元,2024-01,26754,i9204
 import,TH,泰國,adp_machines,自動資料處理機及其附屬單元,2024-02,41017,i9204
@@ -13619,7 +13619,7 @@ import,TH,泰國,total,總計,2026-06,748113,i9204
 import,TH,泰國,total,總計,2026-07,972144,i9204
 import,TH,泰國,total,總計,2026-08,829701,i9204
 import,TH,泰國,total,總計,2026-09,793979,i9204
-import,TH,泰國,total,總計,2026-10,819476,i9204
+import,TH,泰國,total,總計,2026-10,819399,i9204
 import,TH,泰國,total,總計,2026-11,1000830,i9204
 import,US,美國,adp_machines,自動資料處理機及其附屬單元,2024-01,52626,i9204
 import,US,美國,adp_machines,自動資料處理機及其附屬單元,2024-02,22640,i9204
@@ -13654,7 +13654,7 @@ import,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-06,62
 import,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-07,62445,i9204
 import,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-08,117196,i9204
 import,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-09,49852,i9204
-import,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-10,74349,i9204
+import,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-10,74411,i9204
 import,US,美國,adp_machines,自動資料處理機及其附屬單元,2026-11,146903,i9204
 import,US,美國,computer_parts,電腦之零附件,2024-01,5771,i9204
 import,US,美國,computer_parts,電腦之零附件,2024-02,2626,i9204
@@ -13724,7 +13724,7 @@ import,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路)
 import,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,11444,i9204
 import,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,12455,i9204
 import,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,10713,i9204
-import,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,14136,i9204
+import,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,14140,i9204
 import,US,美國,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,15345,i9204
 import,US,美國,integrated_circuits,積體電路,2024-01,462945,i9204
 import,US,美國,integrated_circuits,積體電路,2024-02,333650,i9204
@@ -13759,7 +13759,7 @@ import,US,美國,integrated_circuits,積體電路,2026-06,1001111,i9204
 import,US,美國,integrated_circuits,積體電路,2026-07,1096875,i9204
 import,US,美國,integrated_circuits,積體電路,2026-08,1029083,i9204
 import,US,美國,integrated_circuits,積體電路,2026-09,972197,i9204
-import,US,美國,integrated_circuits,積體電路,2026-10,1090999,i9204
+import,US,美國,integrated_circuits,積體電路,2026-10,1088359,i9204
 import,US,美國,integrated_circuits,積體電路,2026-11,1092017,i9204
 import,US,美國,laptops,手提電腦,2024-01,30,i9204
 import,US,美國,laptops,手提電腦,2024-02,21,i9204
@@ -13957,7 +13957,7 @@ import,US,美國,semiconductor_equipment,半導體設備,2026-06,1007005,i9204
 import,US,美國,semiconductor_equipment,半導體設備,2026-07,805876,i9204
 import,US,美國,semiconductor_equipment,半導體設備,2026-08,516811,i9204
 import,US,美國,semiconductor_equipment,半導體設備,2026-09,630604,i9204
-import,US,美國,semiconductor_equipment,半導體設備,2026-10,903572,i9204
+import,US,美國,semiconductor_equipment,半導體設備,2026-10,903558,i9204
 import,US,美國,semiconductor_equipment,半導體設備,2026-11,698813,i9204
 import,US,美國,semiconductor_machines,生產半導體等機械,2024-01,190585,i9204
 import,US,美國,semiconductor_machines,生產半導體等機械,2024-02,163183,i9204
@@ -13992,7 +13992,7 @@ import,US,美國,semiconductor_machines,生產半導體等機械,2026-06,519160,
 import,US,美國,semiconductor_machines,生產半導體等機械,2026-07,613421,i9204
 import,US,美國,semiconductor_machines,生產半導體等機械,2026-08,355452,i9204
 import,US,美國,semiconductor_machines,生產半導體等機械,2026-09,358868,i9204
-import,US,美國,semiconductor_machines,生產半導體等機械,2026-10,658769,i9204
+import,US,美國,semiconductor_machines,生產半導體等機械,2026-10,658755,i9204
 import,US,美國,semiconductor_machines,生產半導體等機械,2026-11,590119,i9204
 import,US,美國,storage_media,儲存媒體,2024-01,3824,i9204
 import,US,美國,storage_media,儲存媒體,2024-02,3179,i9204
@@ -14097,7 +14097,7 @@ import,US,美國,total,總計,2026-06,5792739,i9204
 import,US,美國,total,總計,2026-07,4882338,i9204
 import,US,美國,total,總計,2026-08,5389068,i9204
 import,US,美國,total,總計,2026-09,4808694,i9204
-import,US,美國,total,總計,2026-10,5358123,i9204
+import,US,美國,total,總計,2026-10,5354695,i9204
 import,US,美國,total,總計,2026-11,5137898,i9204
 import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2024-01,13881,i9204
 import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2024-02,15138,i9204
@@ -14132,7 +14132,7 @@ import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-06,42
 import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-07,461397,i9204
 import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-08,513518,i9204
 import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-09,592949,i9204
-import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-10,575055,i9204
+import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-10,575041,i9204
 import,VN,越南,adp_machines,自動資料處理機及其附屬單元,2026-11,458681,i9204
 import,VN,越南,computer_parts,電腦之零附件,2024-01,41557,i9204
 import,VN,越南,computer_parts,電腦之零附件,2024-02,36267,i9204
@@ -14167,7 +14167,7 @@ import,VN,越南,computer_parts,電腦之零附件,2026-06,583442,i9204
 import,VN,越南,computer_parts,電腦之零附件,2026-07,252541,i9204
 import,VN,越南,computer_parts,電腦之零附件,2026-08,563209,i9204
 import,VN,越南,computer_parts,電腦之零附件,2026-09,623040,i9204
-import,VN,越南,computer_parts,電腦之零附件,2026-10,600758,i9204
+import,VN,越南,computer_parts,電腦之零附件,2026-10,604858,i9204
 import,VN,越南,computer_parts,電腦之零附件,2026-11,833202,i9204
 import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,11423,i9204
 import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,6063,i9204
@@ -14202,7 +14202,7 @@ import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路)
 import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,42000,i9204
 import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,57411,i9204
 import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,40582,i9204
-import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,58290,i9204
+import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,58292,i9204
 import,VN,越南,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,90794,i9204
 import,VN,越南,integrated_circuits,積體電路,2024-01,83982,i9204
 import,VN,越南,integrated_circuits,積體電路,2024-02,43620,i9204
@@ -14237,7 +14237,7 @@ import,VN,越南,integrated_circuits,積體電路,2026-06,285371,i9204
 import,VN,越南,integrated_circuits,積體電路,2026-07,155263,i9204
 import,VN,越南,integrated_circuits,積體電路,2026-08,306565,i9204
 import,VN,越南,integrated_circuits,積體電路,2026-09,389989,i9204
-import,VN,越南,integrated_circuits,積體電路,2026-10,348121,i9204
+import,VN,越南,integrated_circuits,積體電路,2026-10,344004,i9204
 import,VN,越南,integrated_circuits,積體電路,2026-11,280940,i9204
 import,VN,越南,laptops,手提電腦,2024-01,4608,i9204
 import,VN,越南,laptops,手提電腦,2024-02,3194,i9204
@@ -14587,7 +14587,7 @@ import,VN,越南,total,總計,2026-06,3471132,i9204
 import,VN,越南,total,總計,2026-07,3650449,i9204
 import,VN,越南,total,總計,2026-08,3263784,i9204
 import,VN,越南,total,總計,2026-09,3762655,i9204
-import,VN,越南,total,總計,2026-10,4877371,i9204
+import,VN,越南,total,總計,2026-10,4877304,i9204
 import,VN,越南,total,總計,2026-11,4712545,i9204
 import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2024-01,688205,i9204
 import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2024-02,416540,i9204
@@ -14622,7 +14622,7 @@ import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-06
 import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-07,3841468,i9204
 import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-08,3771008,i9204
 import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-09,2867576,i9204
-import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-10,4015518,i9204
+import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-10,4015661,i9204
 import,WORLD,全球,adp_machines,自動資料處理機及其附屬單元,2026-11,5007929,i9204
 import,WORLD,全球,computer_parts,電腦之零附件,2024-01,522160,i9204
 import,WORLD,全球,computer_parts,電腦之零附件,2024-02,319427,i9204
@@ -14657,7 +14657,7 @@ import,WORLD,全球,computer_parts,電腦之零附件,2026-06,2743228,i9204
 import,WORLD,全球,computer_parts,電腦之零附件,2026-07,1658844,i9204
 import,WORLD,全球,computer_parts,電腦之零附件,2026-08,3195514,i9204
 import,WORLD,全球,computer_parts,電腦之零附件,2026-09,3173624,i9204
-import,WORLD,全球,computer_parts,電腦之零附件,2026-10,3934561,i9204
+import,WORLD,全球,computer_parts,電腦之零附件,2026-10,3936024,i9204
 import,WORLD,全球,computer_parts,電腦之零附件,2026-11,5587006,i9204
 import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2024-01,866824,i9204
 import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2024-02,598554,i9204
@@ -14692,7 +14692,7 @@ import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電�
 import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-07,1520945,i9204
 import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-08,1681718,i9204
 import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-09,1688330,i9204
-import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,1723022,i9204
+import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-10,1722947,i9204
 import,WORLD,全球,electronic_components_ex_ic,電子零組件(不含積體電路),2026-11,2118776,i9204
 import,WORLD,全球,integrated_circuits,積體電路,2024-01,7656637,i9204
 import,WORLD,全球,integrated_circuits,積體電路,2024-02,5241152,i9204
@@ -14727,7 +14727,7 @@ import,WORLD,全球,integrated_circuits,積體電路,2026-06,20012374,i9204
 import,WORLD,全球,integrated_circuits,積體電路,2026-07,19556125,i9204
 import,WORLD,全球,integrated_circuits,積體電路,2026-08,19724656,i9204
 import,WORLD,全球,integrated_circuits,積體電路,2026-09,23191887,i9204
-import,WORLD,全球,integrated_circuits,積體電路,2026-10,24334096,i9204
+import,WORLD,全球,integrated_circuits,積體電路,2026-10,24330415,i9204
 import,WORLD,全球,integrated_circuits,積體電路,2026-11,25944881,i9204
 import,WORLD,全球,laptops,手提電腦,2024-01,120058,i9204
 import,WORLD,全球,laptops,手提電腦,2024-02,56099,i9204
@@ -14867,7 +14867,7 @@ import,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-06,3
 import,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-07,306331,i9204
 import,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-08,286440,i9204
 import,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-09,265871,i9204
-import,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-10,251608,i9204
+import,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-10,251755,i9204
 import,WORLD,全球,phone_network_parts,手機及網通產品之零件,2026-11,294806,i9204
 import,WORLD,全球,printed_circuits,印刷電路,2024-01,413164,i9204
 import,WORLD,全球,printed_circuits,印刷電路,2024-02,290195,i9204
@@ -14902,7 +14902,7 @@ import,WORLD,全球,printed_circuits,印刷電路,2026-06,779122,i9204
 import,WORLD,全球,printed_circuits,印刷電路,2026-07,800227,i9204
 import,WORLD,全球,printed_circuits,印刷電路,2026-08,916045,i9204
 import,WORLD,全球,printed_circuits,印刷電路,2026-09,908223,i9204
-import,WORLD,全球,printed_circuits,印刷電路,2026-10,1007099,i9204
+import,WORLD,全球,printed_circuits,印刷電路,2026-10,1007021,i9204
 import,WORLD,全球,printed_circuits,印刷電路,2026-11,1286690,i9204
 import,WORLD,全球,semiconductor_equipment,半導體設備,2024-01,1324797,i9204
 import,WORLD,全球,semiconductor_equipment,半導體設備,2024-02,921142,i9204
@@ -14937,7 +14937,7 @@ import,WORLD,全球,semiconductor_equipment,半導體設備,2026-06,6113664,i920
 import,WORLD,全球,semiconductor_equipment,半導體設備,2026-07,4674593,i9204
 import,WORLD,全球,semiconductor_equipment,半導體設備,2026-08,4109912,i9204
 import,WORLD,全球,semiconductor_equipment,半導體設備,2026-09,4822561,i9204
-import,WORLD,全球,semiconductor_equipment,半導體設備,2026-10,4916359,i9204
+import,WORLD,全球,semiconductor_equipment,半導體設備,2026-10,4915977,i9204
 import,WORLD,全球,semiconductor_equipment,半導體設備,2026-11,5213525,i9204
 import,WORLD,全球,semiconductor_machines,生產半導體等機械,2024-01,989603,i9204
 import,WORLD,全球,semiconductor_machines,生產半導體等機械,2024-02,706353,i9204
@@ -14972,7 +14972,7 @@ import,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-06,4454
 import,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-07,3431707,i9204
 import,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-08,2773335,i9204
 import,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-09,3447619,i9204
-import,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-10,3527667,i9204
+import,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-10,3527285,i9204
 import,WORLD,全球,semiconductor_machines,生產半導體等機械,2026-11,3752980,i9204
 import,WORLD,全球,storage_media,儲存媒體,2024-01,188824,i9204
 import,WORLD,全球,storage_media,儲存媒體,2024-02,149433,i9204
@@ -15007,7 +15007,7 @@ import,WORLD,全球,storage_media,儲存媒體,2026-06,1552072,i9204
 import,WORLD,全球,storage_media,儲存媒體,2026-07,1292935,i9204
 import,WORLD,全球,storage_media,儲存媒體,2026-08,1591829,i9204
 import,WORLD,全球,storage_media,儲存媒體,2026-09,2055948,i9204
-import,WORLD,全球,storage_media,儲存媒體,2026-10,1933121,i9204
+import,WORLD,全球,storage_media,儲存媒體,2026-10,1933113,i9204
 import,WORLD,全球,storage_media,儲存媒體,2026-11,2861657,i9204
 import,WORLD,全球,switches_routers,交換器及路由器,2024-01,268857,i9204
 import,WORLD,全球,switches_routers,交換器及路由器,2024-02,138879,i9204
@@ -15042,7 +15042,7 @@ import,WORLD,全球,switches_routers,交換器及路由器,2026-06,1246067,i9204
 import,WORLD,全球,switches_routers,交換器及路由器,2026-07,2250644,i9204
 import,WORLD,全球,switches_routers,交換器及路由器,2026-08,1255682,i9204
 import,WORLD,全球,switches_routers,交換器及路由器,2026-09,1556402,i9204
-import,WORLD,全球,switches_routers,交換器及路由器,2026-10,3112731,i9204
+import,WORLD,全球,switches_routers,交換器及路由器,2026-10,3112729,i9204
 import,WORLD,全球,switches_routers,交換器及路由器,2026-11,2901828,i9204
 import,WORLD,全球,total,總計,2024-01,34586847,i9204
 import,WORLD,全球,total,總計,2024-02,23515662,i9204
@@ -15077,5 +15077,5 @@ import,WORLD,全球,total,總計,2026-06,62615103,i9204
 import,WORLD,全球,total,總計,2026-07,58102215,i9204
 import,WORLD,全球,total,總計,2026-08,59975453,i9204
 import,WORLD,全球,total,總計,2026-09,63552728,i9204
-import,WORLD,全球,total,總計,2026-10,68885416,i9204
+import,WORLD,全球,total,總計,2026-10,68894785,i9204
 import,WORLD,全球,total,總計,2026-11,76835466,i9204
